@@ -41,6 +41,7 @@ variables:
     - if [ "$(lsb_release -i|cut -c 17-)" == "CentOS" ]; then export NWCHEM_TOP=$HOME/$CI_PROJECT_DIR ; fi
     - cd $NWCHEM_TOP/src
     - rm -rf tools/ga-* ||true
+    - rm -rf libext/libext_utils/cmake*macos* || true
     - make nwchem_config
     - make -j3
     - ../contrib/getmem.nwchem 
@@ -70,11 +71,13 @@ variables:
     - env|egrep  LD_LIBR || true
     - cd $NWCHEM_TOP/QA
     - NNPROCS=1
-    - if [ "$(uname -s)" == "Darwin" ]; then NNPROCS=2; fi
+    - if [ "$(uname -s)" == "Darwin" ]; then NNPROCS=3; fi
     - if [ "$(uname -s)" == "Linux" ]; then NNPROCS=3; fi
     - if [ "$USE_CENTOS" == "1" ]; then NNPROCS=3; fi
-    - env | grep CI_ || mtrue
-    - if [[ "$NWCHEM_TARGET" != "LINUX"  && "$FC" != "ifx" && ( "$CI_RUNNER_TAGS" == "ubuntu_xenial" ||  "$CI_RUNNER_TAGS" == "ubuntu_bionic" ) ]]; then ./doqmtests.mpi $NNPROCS  ; else ./doqmtests.mpi $NNPROCS fast ; fi
+    - env | grep CI_ || true
+    - env | grep PATH || true
+    - which mpirun || true
+    - if [[ "$NWCHEM_TARGET" != "LINUX"  && "$FC" != "ifx" && ( "$CI_RUNNER_TAGS" == "ubuntu_xenial" || "$CI_RUNNER_TAGS" == "ubuntu_bionic" ||  "$CI_RUNNER_TAGS" = "macos" ) ]]; then ./doqmtests.mpi $NNPROCS  ; else ./doqmtests.mpi $NNPROCS fast ; fi
   only:
     - master
     - /^release-.*$/
