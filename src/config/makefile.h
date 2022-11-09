@@ -19,7 +19,7 @@
 # For development tree 
 #RELEASE := 
 # For current release tree
-RELEASE := 7.0.0
+RELEASE := 7.2.0
 
 #
 ifndef NWCHEM_TOP
@@ -2455,6 +2455,13 @@ ifneq ($(TARGET),LINUX)
 #               CPP=fpp -P
 #
                 ifeq ($(_IFCV15ORNEWER), Y)
+		  IFORTVER=$(shell ifort -v 2>&1|cut -d " " -f 3)
+                ifeq ($(IFORTVER),2021.7.0)
+                   $(info     )
+                   $(info     ifort 2021.7.0 not validated)
+                   $(info     )
+                   $(error )
+                endif
 #                   fpp seems to get lost with ifort 15 in the offload bit
 #                   only use EXPLICITF for offload because otherwise we want debugging to be easy
 #                   FOPTIONS +=  -Qoption,fpp,-P -Qoption,fpp,-c_com=no  -allow nofpp_comments 
@@ -3714,6 +3721,21 @@ ifdef TCE_CUDA
     endif
     ifeq ($(_CC),pgcc)
         COPTIONS += -acc
+    endif
+endif
+
+ifdef TCE_OPENACC
+    ifdef USE_OPENMP
+        $(error USE_OPENMP must be unset when TCE_OPENACC is set)
+    endif
+    DEFINES +=-DUSE_F90_ALLOCATABLE -DTCE_OPENACC
+    ifeq ($(_FC),gfortran)
+        FOPTIONS += -fopenacc
+        LDOPTIONS += -fopenacc
+    endif
+    ifeq ($(_FC),pgf90)
+        FOPTIONS += -acc
+        LDOPTIONS += -acc
     endif
 endif
 

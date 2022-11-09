@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+if [[ -z "$TRAVIS_BUILD_DIR" ]] ; then
+    TRAVIS_BUILD_DIR=$(pwd)
+fi
 os=`uname`
 dist="ubuntu"
 arch=`uname -m`
@@ -18,67 +21,68 @@ if [ -z "$DISTR" ] ; then
     DISTR=$dist
 fi
 echo DISTR is "$DISTR"
-case "$os" in
-    Darwin)
 	IONEAPI_ROOT=~/apps/oneapi
-	;;
-    Linux)
-	IONEAPI_ROOT=/opt/intel/oneapi
-	;;
-esac
  if [[ "$os" == "Darwin" ]]; then 
 #  HOMEBREW_NO_AUTO_UPDATE=1 brew cask uninstall oclint || true  
 #  HOMEBREW_NO_INSTALL_CLEANUP=1  HOMEBREW_NO_AUTO_UPDATE=1 brew install gcc "$MPI_IMPL" openblas python3 ||true
      HOMEBREW_NO_INSTALL_CLEANUP=1  HOMEBREW_NO_AUTO_UPDATE=1 brew install gcc "$MPI_IMPL" python3 gsed grep automake autoconf ||true
+     #hack to fix Github actions mpif90
+     gccver=`brew list --versions gcc| head -1 |cut -c 5-`
+     echo brew gccver is $gccver
+     if [ -z "$HOMEBREW_CELLAR" ] ; then
+	 HOMEBREW_CELLAR=/usr/local/Cellar
+     fi
+     ln -sf $HOMEBREW_CELLAR/gcc/$gccver/bin/gfortran-* $HOMEBREW_CELLAR/gcc/$gccver/bin/gfortran || true
+     ln -sf $HOMEBREW_CELLAR/gcc/$gccver/bin/gfortran-* /usr/local/bin/gfortran || true
+     #	 ln -sf /usr/local/bin/$FC /usr/local/bin/gfortran
+     $FC --version
+     gfortran --version
      if [[ "$FC" == "ifort" ]] || [[ "$FC" == "ifx" ]] ; then
-         if [[ -f ~/apps/oneapi/setvars.sh ]]; then 
+         if [[ -f "$IONEAPI_ROOT"/setvars.sh ]]; then 
 	     echo ' using intel cache installation '
 	 else
-	mkdir -p ~/mntdmg ~/apps/oneapi || true
+	mkdir -p ~/mntdmg $IONEAPI_ROOT || true
 	cd ~/Downloads
 	dir_base="18675"
 	dir_hpc="18681"
-	base="m_BaseKit_p_2022.2.0.226_offline"
-	hpc="m_HPCKit_p_2022.2.0.158_offline"
-	curl -LJO https://registrationcenter-download.intel.com/akdlm/irc_nas/"$dir_base"/"$base".dmg
-	curl -LJO https://registrationcenter-download.intel.com/akdlm/irc_nas/"$dir_hpc"/"$hpc".dmg
+	base="m_BaseKit_p_2022.2.0.226"
+	hpc="m_HPCKit_p_2022.2.0.158"
+	curl -sS -LJO https://registrationcenter-download.intel.com/akdlm/irc_nas/"$dir_base"/"$base".dmg
+	curl -sS -LJO https://registrationcenter-download.intel.com/akdlm/irc_nas/"$dir_hpc"/"$hpc".dmg
 	echo "installing BaseKit"
 	hdiutil attach "$base".dmg  -mountpoint ~/mntdmg -nobrowse
-	sudo ~/mntdmg/bootstrapper.app/Contents/MacOS/install.sh --cli  --eula accept \
-	     --action install --components default  --install-dir ~/apps/oneapi
+	sudo  ~/mntdmg/bootstrapper.app/Contents/MacOS/install.sh  -c -s --action install  \
+        --components intel.oneapi.mac.mkl.devel  --install-dir $IONEAPI_ROOT --eula accept
 	hdiutil detach ~/mntdmg
+        #fix slow ifort https://community.intel.com/t5/Intel-oneAPI-HPC-Toolkit/slow-execution-of-ifort-icpc-on-MacOSX-catalina/m-p/1203190
 	#
 	echo "installing HPCKit"
 	hdiutil attach "$hpc".dmg  -mountpoint ~/mntdmg -nobrowse
-	sudo ~/mntdmg/bootstrapper.app/Contents/MacOS/install.sh --cli  --eula accept \
-	     --action install --components default --install-dir ~/apps/oneapi
+	sudo  ~/mntdmg/bootstrapper.app/Contents/MacOS/install.sh -c -s  --eula accept \
+	     --action install --components default --install-dir $IONEAPI_ROOT
 	hdiutil detach ~/mntdmg
-	ls -lrta ~/apps/oneapi ||true
+	$TRAVIS_BUILD_DIR/travis/fix_xcodebuild.sh
+	sudo cp xcodebuild "$IONEAPI_ROOT"/compiler/latest/mac/bin/intel64/.
+	ls -lrta $IONEAPI_ROOT ||true
 	sudo rm -rf "$IONEAPI_ROOT"/intelpython "$IONEAPI_ROOT"/dal "$IONEAPI_ROOT"/advisor \
 	     "$IONEAPI_ROOT"/ipp "$IONEAPI_ROOT"/conda_channel 	"$IONEAPI_ROOT"/dnnl \
 	     "$IONEAPI_ROOT"/installer "$IONEAPI_ROOT"/vtune_profiler "$IONEAPI_ROOT"/tbb || true
 	fi
-	 source "$IONEAPI_ROOT"/setvars.sh || true
+	 source "$IONEAPI_ROOT"/setvars.sh --force || true
 	 export I_MPI_F90="$FC"
-	ls -lrta ~/apps/oneapi ||true
-	df -h 
+	ls -lrta $IONEAPI_ROOT ||true
 	rm -f *dmg || true
-	df -h
 	"$FC" -V
 	icc -V
-     else
-	 #hack to fix Github actions mpif90
-	 gccver=`brew list --versions gcc| head -1 |cut -c 5-`
-	 echo brew gccver is $gccver
-	 ln -sf /usr/local/Cellar/gcc/$gccver/bin/gfortran-* /usr/local/Cellar/gcc/$gccver/bin/gfortran || true
-	 ln -sf /usr/local/Cellar/gcc/$gccver/bin/gfortran-* /usr/local/bin/gfortran || true
-#	 ln -sf /usr/local/bin/$FC /usr/local/bin/gfortran
-	 $FC --version
-	 gfortran --version
      fi
      #hack to get 3.10 as default
      brew install python@3.10
      brew link --force --overwrite python@3.10
+     if [[ "$MPI_IMPL" == "mpich" ]]; then
+	 #         brew install mpich && brew upgrade mpich && brew unlink openmpi && brew unlink mpich && brew link --overwrite  mpich ||true
+	 brew update || true
+	 brew unlink open-mpi && brew install mpich && brew upgrade mpich  && brew link --overwrite  mpich || true
+     fi
 #  if [[ "$MPI_IMPL" == "openmpi" ]]; then
 #      HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install scalapack
 #  fi
@@ -110,39 +114,65 @@ fi
     fi
     if [[ "$MPI_IMPL" == "intel" || "$FC" == "ifort" || "$FC" == "ifx" ]]; then
 	export APT_KEY_DONT_WARN_ON_DANGEROUS_USAGE=1
+	export TERM=dumb
+        rm -f l_Base*sh l_HP*sh
         tries=0 ; until [ "$tries" -ge 10 ] ; do \
-	wget https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB \
-            && sudo -E apt-key add GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB  \
-            && rm -f GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB || true \
-            && echo "deb https://apt.repos.intel.com/oneapi all main" | sudo tee /etc/apt/sources.list.d/oneAPI.list \
-            && sudo add-apt-repository "deb https://apt.repos.intel.com/oneapi all main"  \
-	    && sudo apt-get update && break ;\
+	dir_base="18673"
+	dir_hpc="18679"
+	base="l_BaseKit_p_2022.2.0.262"
+	hpc="l_HPCKit_p_2022.2.0.191"
+        wget -nv https://registrationcenter-download.intel.com/akdlm/irc_nas/"$dir_hpc"/"$hpc".sh \
+        && wget -nv  https://registrationcenter-download.intel.com/akdlm/irc_nas/"$dir_base"/"$base".sh \
+	    && break ;\
             tries=$((tries+1)) ; echo attempt no.  $tries    ; sleep 30 ;  done
 
-        mpi_bin="  " ; mpi_libdev="intel-oneapi-mpi-devel" scalapack_libdev="intel-oneapi-mkl"
+	if [[ "$MPI_IMPL" == "intel" ]]; then
+            mpi_bin="  " ; mpi_libdev=" " scalapack_libdev=" "
+	fi
     fi
+    if [[ "$GITHUB_WORKFLOW" != "NWChem_CI_selfhosted" ]]; then
     sudo apt-get update
     sudo apt-get -y install software-properties-common
     sudo add-apt-repository universe && sudo apt-get update
 #    sudo apt-get -y install gfortran python3-dev python-dev cmake "$mpi_libdev" "$mpi_bin" "$scalapack_libdev"  make perl  libopenblas-dev python3 rsync
-    sudo apt-get -y install gfortran python3-dev python-dev cmake "$mpi_libdev" "$mpi_bin"  make perl  python3 rsync
+    sudo apt-get -y install gfortran python3-dev  make perl  python3 rsync
+    if [[ "$MPI_IMPL" != "intel" ]]; then
+	sudo apt-get -y install "$mpi_libdev" "$mpi_bin"
+    fi
+    echo "mpif90 -show output is " `mpif90 -show` || true
+    echo "which mpif90 output is " `which mpif90` ||  true
     if [[ "$FC" == "gfortran-11" ]] || [[ "$CC" == "gcc-11" ]]; then
 	sudo  add-apt-repository -y ppa:ubuntu-toolchain-r/test 
         sudo  apt-get -y install gcc-11 gfortran-11 g++-11
     fi
+    fi
     if [[ "$FC" == "ifort" ]] || [[ "$FC" == "ifx" ]]; then
-	sudo apt-get -y install intel-oneapi-ifort intel-oneapi-compiler-dpcpp-cpp-and-cpp-classic  intel-oneapi-mkl
+        sh ./"$base".sh -a -c -s --action remove --install-dir $IONEAPI_ROOT   --eula accept
+        sh ./"$hpc".sh -a -c -s --action remove --install-dir  $IONEAPI_ROOT  --eula accept
+
+        sh ./"$base".sh -a -c -s --action install --components intel.oneapi.lin.mkl.devel --install-dir $IONEAPI_ROOT  --eula accept
+	intel_components="intel.oneapi.lin.ifort-compiler:intel.oneapi.lin.dpcpp-cpp-compiler-pro"
+	if [[ "$MPI_IMPL" == "intel" ]]; then
+	    intel_components+=":intel.oneapi.lin.mpi.devel"
+	fi
+        sh ./"$hpc".sh -a -c -s --action install \
+        --components  "$intel_components"  \
+         --install-dir $IONEAPI_ROOT     --eula accept
 	if [[ "$?" != 0 ]]; then
 	    echo "apt-get install failed: exit code " "${?}"
 	    exit 1
 	fi
-	sudo apt-get -y install intel-oneapi-mpi-devel
+        source "$IONEAPI_ROOT"/setvars.sh || true
+	export I_MPI_F90="$FC"
+	"$FC" -V
+	icc -V
+
     fi
     if [[ "$FC" == "flang" ]]; then
 	if [[ "USE_AOMP" == "Y" ]]; then
 	    aomp_major=15
 	    aomp_minor=0-2
-	    wget https://github.com/ROCm-Developer-Tools/aomp/releases/download/rel_"$aomp_major"."$aomp_minor"/aomp_Ubuntu2004_"$aomp_major"."$aomp_minor"_amd64.deb
+	    wget -nv https://github.com/ROCm-Developer-Tools/aomp/releases/download/rel_"$aomp_major"."$aomp_minor"/aomp_Ubuntu2004_"$aomp_major"."$aomp_minor"_amd64.deb
 	    sudo dpkg -i aomp_Ubuntu2004_"$aomp_major"."$aomp_minor"_amd64.deb
 	    export PATH=/usr/lib/aomp_"$aomp_major"."$aomp_minor"/bin/:$PATH
 	    export LD_LIBRARY_PATH=/usr/lib/aomp_"$aomp_major"."$aomp_minor"/lib:$LD_LIBRARY_PATH
@@ -150,7 +180,7 @@ fi
 	else
 	    aocc_version=3.2.0
 	    aocc_dir=aocc-compiler-${aocc_version}
-	    curl -LJO https://developer.amd.com/wordpress/media/files/${aocc_dir}.tar
+	    curl -sS -LJO https://developer.amd.com/wordpress/media/files/${aocc_dir}.tar
 	    tar xf ${aocc_dir}.tar
 	    ./${aocc_dir}/install.sh
 	    source setenv_AOCC.sh
@@ -173,7 +203,7 @@ fi
     if [[ "$FC" == "nvfortran" ]]; then
 	sudo apt-get -y install lmod g++ libtinfo5 libncursesw5 lua-posix lua-filesystem lua-lpeg lua-luaossl
 	nv_major=22
-	nv_minor=7
+	nv_minor=9
 	nverdot="$nv_major"."$nv_minor"
 	nverdash="$nv_major"-"$nv_minor"
 	arch_dpkg=`dpkg --print-architecture`
@@ -189,18 +219,9 @@ fi
 	export LD_LIBRARY_PATH=/opt/nvidia/hpc_sdk/Linux_"$arch"/"$nverdot"/compilers/lib:$LD_LIBRARY_PATH
 	sudo /opt/nvidia/hpc_sdk/Linux_"$arch"/"$nverdot"/compilers/bin/makelocalrc -x
 
-#	source /etc/profile.d/lmod.sh
-#        module use /opt/nvidia/hpc_sdk/modulefiles
-#	module load nvhpc
 	export FC=nvfortran
-#	if [ -z "$BUILD_MPICH" ] ; then
-##use bundled openmpi
-#	export PATH=/opt/nvidia/hpc_sdk/Linux_"$arch"/"$nverdot"/comm_libs/mpi/bin:$PATH
-#	export LD_LIBRARY_PATH=/opt/nvidia/hpc_sdk/Linux_"$arch"/"$nverdot"/comm_libs/mpi/lib:$LD_LIBRARY_PATH
-#	fi
 	export CC=gcc
-	nvfortran -v
-	nvfortran
+	nvfortran -V
 	which nvfortran
     fi
     fi
