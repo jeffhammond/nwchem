@@ -16,6 +16,9 @@ fi
 if test -f "/usr/lib/centos-release"; then
     dist="centos"
 fi
+if [[ $(grep -c fedora /etc/os-release) > 0 ]]; then
+    dist="fedora"
+fi
 echo dist is "$dist"
 if [ -z "$DISTR" ] ; then
     DISTR=$dist
@@ -43,10 +46,10 @@ echo DISTR is "$DISTR"
 	 else
 	mkdir -p ~/mntdmg $IONEAPI_ROOT || true
 	cd ~/Downloads
-	dir_base="18675"
-	dir_hpc="18681"
-	base="m_BaseKit_p_2022.2.0.226"
-	hpc="m_HPCKit_p_2022.2.0.158"
+	dir_base="18971"
+	dir_hpc="18977"
+	base="m_BaseKit_p_2022.3.1.17244"
+	hpc="m_HPCKit_p_2022.3.1.15344"
 	curl -sS -LJO https://registrationcenter-download.intel.com/akdlm/irc_nas/"$dir_base"/"$base".dmg
 	curl -sS -LJO https://registrationcenter-download.intel.com/akdlm/irc_nas/"$dir_hpc"/"$hpc".dmg
 	echo "installing BaseKit"
@@ -89,17 +92,23 @@ echo DISTR is "$DISTR"
 fi
  if [[ "$os" == "Linux" ]]; then
      if [[ "$DISTR" == "fedora" ]] || [[ "$DISTR" == "centos" ]] ; then
+	 env
 	 rpminst=dnf
 	 if [[ "$DISTR" == "centos" ]] ; then
 	     rpminst=yum
 	 fi
-	 sudo $rpminst udate;  sudo $rpminst -y install perl perl python3-devel time patch openblas-serial64 openmpi-devel cmake gcc-gfortran unzip which make tar bzip2 openssh-clients rsync
+	 if [[ "$HOSTNAME" != "fedoraqemuwe40672" ]]; then
+	 sudo $rpminst update;  sudo $rpminst -y install perl perl python3-devel time patch cmake gcc-gfortran unzip which make tar bzip2 openssh-clients rsync
+	  sudo $rpminst -y install openblas-serial64 || true
 	 #	 module load mpi
 	 if [[ "$MPI_IMPL" == "openmpi" ]]; then
 	     sudo $rpminst -y install  openmpi-devel
+         elif [[ "$MPI_IMPL" == "mpich" ]]; then
+	     sudo $rpminst -y install mpich  mpich-devel
 	 else
 	     echo ready only for openmpi
 	     exit 1
+	 fi
 	 fi
 	 export PATH=/usr/lib64/"$MPI_IMPL"/bin:$PATH
 	 export LD_LIBRARY_PATH=/usr/lib64/"$MPI_IMPL"/lib:$LD_LIBRARY_PATH
@@ -117,10 +126,10 @@ fi
 	export TERM=dumb
         rm -f l_Base*sh l_HP*sh
         tries=0 ; until [ "$tries" -ge 10 ] ; do \
-	dir_base="18673"
-	dir_hpc="18679"
-	base="l_BaseKit_p_2022.2.0.262"
-	hpc="l_HPCKit_p_2022.2.0.191"
+	dir_base="18970"
+	dir_hpc="18975"
+	base="l_BaseKit_p_2022.3.1.17310"
+	hpc="l_HPCKit_p_2022.3.1.16997"
         wget -nv https://registrationcenter-download.intel.com/akdlm/irc_nas/"$dir_hpc"/"$hpc".sh \
         && wget -nv  https://registrationcenter-download.intel.com/akdlm/irc_nas/"$dir_base"/"$base".sh \
 	    && break ;\
@@ -203,7 +212,7 @@ fi
     if [[ "$FC" == "nvfortran" ]]; then
 	sudo apt-get -y install lmod g++ libtinfo5 libncursesw5 lua-posix lua-filesystem lua-lpeg lua-luaossl
 	nv_major=22
-	nv_minor=9
+	nv_minor=11
 	nverdot="$nv_major"."$nv_minor"
 	nverdash="$nv_major"-"$nv_minor"
 	arch_dpkg=`dpkg --print-architecture`

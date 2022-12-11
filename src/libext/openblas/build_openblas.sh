@@ -65,8 +65,10 @@ if [[ "${NWCHEM_TARGET}" == "LINUX" ]]; then
 else
   binary=64
 fi
-if [ -n "${USE_DYNAMIC_ARCH}" ]; then
-    FORCETARGET+="DYNAMIC_ARCH=1 DYNAMIC_OLDER=1"
+if [[ -n "${USE_DYNAMIC_ARCH}" ]] || [[ "${USE_HWOPT}" == "n" ]]; then
+    if [[ "$arch" == "x86_64" ]]; then
+	FORCETARGET+="DYNAMIC_ARCH=1 DYNAMIC_OLDER=1"
+    fi
 fi
 #cray ftn wrapper
 if [[ ${FC} == ftn ]]; then
@@ -142,6 +144,9 @@ else
            LAPACK_FPFLAGS_VAL+=" -fdefault-integer-8"
        fi
 fi
+if [[   -z "${FC}" ]]; then
+    FC=gfortran
+fi
 if [[   -z "${CC}" ]]; then
     CC=cc
 fi
@@ -181,6 +186,7 @@ else
     MYNTS="128"
 fi
 # cross compilation
+GOTMINGW64=$("$CC" -dM -E - </dev/null 2> /dev/null |grep MINGW64|cut -c21)
 if [[ "${GOTMINGW64}" == "1" ]]; then
     FORCETARGET+=HOSTCC=\"gcc\"
     THREADOPT="0"
