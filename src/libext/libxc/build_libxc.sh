@@ -8,7 +8,7 @@ check_tgz() {
     echo $myexit
 }
 if [ $# -eq 0 ];  then
-    VERSION=6.0.0
+    VERSION=6.1.0
 else
     VERSION=$1
 fi
@@ -38,7 +38,8 @@ else
     fi
 fi
 
-tar -xzf libxc-${VERSION}.tar.gz
+mkdir -p libxc-${VERSION}
+tar -xzf libxc-${VERSION}.tar.gz -C libxc-${VERSION} --strip 1
 ln -sf libxc-${VERSION} libxc
 
 if [[  -z "${CC}" ]]; then
@@ -120,8 +121,15 @@ fi
 $CMAKE -E env CFLAGS="$cflags" LDFLAGS="$ldflags" FCFLAGS="$fcflags" FFLAGS="$fcflags" \
 $CMAKE  -DCMAKE_INSTALL_PREFIX=${NWCHEM_TOP}/src/libext/libxc/install -DCMAKE_C_COMPILER=$CC -DENABLE_FORTRAN=ON -DCMAKE_Fortran_COMPILER=$FC -DDISABLE_KXC=OFF \
 -DENABLE_XHOST="$enable_xhost_flag" \
+-DENABLE_FORTRAN03=ON \
 -DCMAKE_INSTALL_LIBDIR="lib" -DCMAKE_BUILD_TYPE=Release ..
 
 make -j4 | tee make.log
 make install
+if [[ $(uname -s) == "Linux" ]]; then
+    strip --strip-debug ../../install/lib/libxc.a
+    strip --strip-debug ../../install/lib/libxcf03.a
+fi
+ln -sf  ../../install/lib/libxc.a ../../install/lib/libnwc_xc.a
+ln -sf  ../../install/lib/libxcf03.a ../../install/lib/libnwc_xcf03.a
 

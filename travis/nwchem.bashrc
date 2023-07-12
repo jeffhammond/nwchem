@@ -25,8 +25,8 @@ echo NWCHEM_TOP is $NWCHEM_TOP
 export USE_MPI=y
 if [[ "$FC" == "flang" ]]; then
     if [[ "USE_AOMP" == "Y" ]]; then
-	aomp_major=15
-	aomp_minor=0-2
+	aomp_major=16
+	aomp_minor=0-3
 	export PATH=/usr/lib/aomp_"$aomp_major"."$aomp_minor"/bin/:$PATH
 	export LD_LIBRARY_PATH=/usr/lib/aomp_"$aomp_major"."$aomp_minor"/lib:$LD_LIBRARY_PATH
     else
@@ -37,11 +37,12 @@ fi
 if [[ "$FC" == "amdflang" ]]; then
     export PATH=/opt/rocm/bin:$PATH
     export LD_LIBRARY_PATH=/opt/rocm-"$rocm_version"/lib:/opt/rocm/llvm/lib:$LD_LIBRARY_PATH
+     export BUILD_MPICH=1
 fi
 
 if [[ "$FC" == "nvfortran" ]]; then
-     nv_major=22
-     nv_minor=11
+     nv_major=23
+     nv_minor=3
      nverdot="$nv_major"."$nv_minor"
      export PATH=/opt/nvidia/hpc_sdk/Linux_"$arch"/"$nverdot"/compilers/bin:$PATH
      export LD_LIBRARY_PATH=/opt/nvidia/hpc_sdk/Linux_"$arch"/"$nverdot"/compilers/lib:$LD_LIBRARY_PATH
@@ -187,4 +188,10 @@ if [[ "$FC" == "gfortran" ]]; then
      unset USE_TBLITE
      export NWCHEM_MODULES=$(echo $NWCHEM_MODULES |sed  's/xtb//')
    fi
+fi
+
+if [[ "$USE_LIBXC" == "-1" ]]; then
+    unset USE_LIBXC
+    export LIBXC_LIB=/usr/lib/x86_64-linux-gnu
+    export LIBXC_INCLUDE=/usr/include
 fi

@@ -14,7 +14,7 @@ jobs:
     uses: edoapra/nwchem-singularity/.github/workflows/apptainer_action.ifx.yml@master
     secrets:
       inherit
-  build:
+  test_on_tahoma:
     needs: [build_singularity]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 2880
@@ -23,12 +23,13 @@ jobs:
         os:
           - [self-hosted, centos7]
         branch:
-          - release-7-2-0
+          - hotfix/release-7-2-0
           - master
         sing_image:
-          - ompi41x.ifort
           - ompi41x.ifx
+          - ompi41x.ifort
           - ompi41x
+          - mpi-ts.ompi41x.ifort
       fail-fast: false
     env:
         USE_LIBXC: 1
@@ -51,7 +52,7 @@ jobs:
           fi
       - name:  dir name
         run: |
-          echo "dirname=nwchem.${{ github.run_id }}.${{ github.run_number }}.${{ matrix.sing_image }}" >> $GITHUB_ENV
+          echo "dirname=nwchem.${{ github.nwversion }}.${{ github.run_id }}.${{ github.run_number }}.${{ matrix.sing_image }}" >> $GITHUB_ENV
       - name: Checkout QA code
         run: |
           pwd

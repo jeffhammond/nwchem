@@ -2,12 +2,15 @@ site_name: NWChem
 site_description: NWChem Website
 repo_url: https://github.com/nwchemgit/nwchem-wiki
 site_url: https://nwchemgit.github.io
-edit_uri: blob/master/
+edit_uri_template: 'edit/master/{path}'
 theme:
   name: material
   logo: assets/MS3logo.png
-  font:
-    text: Lato
+  font: false
+  icon:
+    edit: material/pencil
+    view: material/eye
+    repo: fontawesome/brands/github
   palette:
 #    primary: light blue
 #    accent: indigo
@@ -23,15 +26,19 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
   features:
-    - navigation.expand
+#    - navigation.expand
     - navigation.top
     - navigation.instant
     - navigation.tracking
 #    - navigation.tabs
 #    - navigation.tabs.sticky
     - navigation.indexes
+    - navigation.footer
     - search.highlight
     - search.share
+    - content.action.edit
+    - content.action.view
+    - content.code.copy
 extra_css:
   - stylesheets/extra.css
 use_directory_urls: false
@@ -40,42 +47,45 @@ markdown_extensions:
     - toc:
         permalink: True
     - tables
+    - table_captions:
+        caption_top: false
+        numbering: true
+    - caption
     - footnotes:
         SEPARATOR: _footnote_
 #    - markdown_katex:
 #         no_inline_svg: True
 #         insert_fonts_css: True
 #         macro-file: macros.tex
-#    - pymdownx.arithmatex
+    - pymdownx.arithmatex:
+        generic: true
 #extra_javascript:
 #  - 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-MML-AM_CHTML'
     - mdx_math:
         enable_dollar_delimiter: True
     - pymdownx.tilde
+    - attr_list
+    - md_in_html
 extra_javascript:
-  - https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_HTML
-plugins:
-  - search
-  - alternate-link
-  - with-pdf:
-      enabled_if_env: ENABLE_PDF_EXPORT
-      toc_title: TOC
-      author: 'NWChem Developers'
-      copyright: 'ECL 2.0'
-      cover_logo: assets/MS3logo.png
-      cover_subtitle: 'User Manual'
-      output_path: /tmp/nwchem_manual.pdf
-      exclude_pages:
-        - '^Home.html$'
-        - '^Archived-Forum.html$'
+  - css/mathjax.js
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js
+#  - https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/MathJax.js?config=TeX-AMS_HTML
 nav:
+      - 'NWChem Homepage': index.md
       - 'NWChem Manual': Home.md
-      - 'How to download and install NWChem':
+      - 'How to get NWChem':
           - Download.md
           - Compiling-NWChem.md
       - 'Introduction ':
           - Getting-Started.md
           - NWChem-Architecture.md
+      - Capabilities.md
+      - Top-level.md
+      - Geometry.md
+      - Basis.md
+      - ECP.md
+      - Relativistic-All-electron-Approximations.md
       - Quantum-Mechanical-Methods:
           - Hartree-Fock-Theory-for-Molecules.md
           - Density-Functional-Theory-for-Molecules.md
@@ -91,8 +101,7 @@ nav:
           - Plane-Wave-Density-Functional-Theory.md
           - Gaussian-Basis-AIMD.md
       - Hybrid Approaches:
-          - COSMO-Solvation-Model.md
-          - SMD-Model.md
+          - Solvation-Models.md
           - VEM-Model.md
           - ONIOM.md
           - QMMM:
@@ -144,6 +153,8 @@ nav:
           - Prepare.md
           - MD.md
           - Analysis.md
+          - Format_of_MD_Files.md
+      - Python.md
       - NWChem Examples:
           - Sample.md
           - Geometry-examples.md
@@ -157,5 +168,34 @@ nav:
       - Supplementary Information:
           - Global Arrays: "https://hpc.pnl.gov/globalarrays/"
           - ARMCI.md
+      - Interfaces-with-External-Software.md
       - Software-supporting-NWChem.md
       - Containers: Containers.md
+      - Documentation in PDF format: "https://nwchemgit.github.io/nwchemusermanual.pdf"
+plugins:
+  - search
+  - alternate-link
+  - bibtex:
+      bib_file: "docs/refs.bib"
+      csl_file: "docs/journal-of-chemical-theory-and-computation.csl"
+  - print-site:
+      add_to_navigation: false
+      print_page_title: 'Print Site'
+      add_print_site_banner: false
+      # Table of contents
+      add_table_of_contents: true 
+      toc_title: 'Table of Contents'
+      toc_depth: 6
+      # Content-related
+      add_full_urls: false
+      enumerate_headings: true
+      enumerate_figures: true
+      add_cover_page: true
+      cover_page_template: "docs/assets/other_cover_page.tpl"
+      path_to_pdf: ""
+      include_css: false
+      enabled: true
+      exclude:
+        - Home*
+        - Archived-Forum*
+        - EMSL*
