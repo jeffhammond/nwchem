@@ -814,6 +814,8 @@ c::functions
       external cando_hnd_1e
       external cando_nw_1e
       external cando_nw
+      logical cando_cint
+      external cando_cint
 c::passed
 c:tex-\begin{verbatim}
       integer i_basis !< [Input] basis set handle for ish
@@ -1014,6 +1016,12 @@ c
      &      dbl_mb(k_efc_inv),nefc,
      &      S,T,V,lstv,doS,doT,doV,canAB,onw_ok,ohnd_ok,oNR,.false.,
      &      scr,lscr,rel_dbg,rel_typ)
+      elseif (
+     &    cando_cint(i_basis,ish,0).and.cando_cint(j_basis,jsh,0)
+     &    .and.doV.and..not.doS.and..not.doT
+     &    .and..not.geom_any_finuc(i_geom)) then
+        call nwccint_1epot(ibas,ish,jbas,jsh,nefc,dbl_mb(iefc_q),
+     &      dbl_mb(iefc_c),V)
       elseif (.true.) then
         call hf1(
      &      coords(1,i_cent,i_geom),dbl_mb(mb_exndcf(i_iexp,ibas)),
@@ -1207,6 +1215,8 @@ c::functions
       external cando_hnd_1e
       external cando_nw_1e
       external cando_nw
+      logical cando_cint
+      external cando_cint
 c::passed
 c:tex-\begin{verbatim}
       integer i_basis !< [Input] basis set handle for ish
@@ -1391,6 +1401,12 @@ c     &      geom_invnucexp(1,i_geom),ncenter(cosmo_geom_efc),
      &      dbl_mb(i_xbq0),bq_ncent,
      &      S,T,V,lstv,doS,doT,doV,canAB,onw_ok,ohnd_ok,oNR,.false.,
      &      scr,lscr,rel_dbg,rel_typ)
+      else if (
+     &    cando_cint(i_basis,ish,0).and.cando_cint(j_basis,jsh,0)
+     &    .and.doV.and..not.doS.and..not.doT
+     &    .and..not.geom_any_finuc(i_geom)) then
+        call nwccint_1epot(ibas,ish,jbas,jsh,bq_ncent,dbl_mb(i_qbq),
+     &      dbl_mb(i_cbq),V)
       else if (ohnd_ok) then
         call hnd_stvint(
      &      coords(1,i_cent,i_geom),dbl_mb(mb_exndcf(i_iexp,ibas)),
@@ -1607,6 +1623,8 @@ c::functions
       external cando_hnd_1e
       external cando_nw_1e
       external cando_nw
+      logical cando_cint
+      external cando_cint
 c::passed
 c:tex-\begin{verbatim}
       integer i_basis !< [Input] basis set handle for ish
@@ -1799,6 +1817,13 @@ c      call util_flush(luout)
      &      geom_invnucexp(1,fde_geom),ncenter(fde_geom),
      &      S,T,V,lstv,doS,doT,doV,canAB,onw_ok,ohnd_ok,oNR,.false.,
      &      scr,lscr,rel_dbg,rel_typ)
+      else if (
+     &    cando_cint(i_basis,ish,0).and.cando_cint(j_basis,jsh,0)
+     &    .and.doV.and..not.doS.and..not.doT
+     &    .and..not.geom_any_finuc(i_geom)
+     &    .and..not.geom_any_finuc(fde_geom)) then
+        call nwccint_1epot(ibas,ish,jbas,jsh,ncenter(fde_geom),
+     &      charge(1,fde_geom),coords(1,1,fde_geom),V)
       else if (ohnd_ok) then
         call hnd_stvint(
      &      coords(1,i_cent,i_geom),dbl_mb(mb_exndcf(i_iexp,ibas)),
