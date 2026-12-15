@@ -137,8 +137,12 @@ c::functions
       logical cando_hnd_1e
       logical cando_nw
       logical cando_sim
+      logical cando_cint
+      logical nwccint_1eh1d_ok
       external cando_hnd_1e
       external cando_sim
+      external cando_cint
+      external nwccint_1eh1d_ok
 c::passed
       integer i_basis   ! [input] ish basis set handle
       integer ish       ! [input] ``i'' contraction index
@@ -164,7 +168,7 @@ c::local
 c
       logical any_spherical
       logical orel, oirel, ojrel, oNR
-      logical ohnd_ok, onw_ok,osim_ok
+      logical ohnd_ok, onw_ok,osim_ok,ocint_ok
       integer i_nbf_x, j_nbf_x
       integer i_nbf_s, j_nbf_s
       integer nint_x, nint_s
@@ -281,7 +285,18 @@ c
       onw_ok = cando_nw(i_basis,ish,0) .and. cando_nw(j_basis,jsh,0)
       osim_ok = cando_sim(i_basis,ish,0) .and. cando_sim(j_basis,jsh,0)
 c        
-      if (orel) then
+c     int:prefer_cint: libcint 1e derivatives (bare kinetic and point
+c     nuclei; the ECP part is added below as usual)
+      ocint_ok = cando_cint(i_basis,ish,0).and.cando_cint(j_basis,jsh,0)
+     &    .and. (.not.orel) .and. (.not.geom_any_finuc(igeom))
+     &    .and. (.not.geom_any_finuc(jgeom))
+      if (ocint_ok) ocint_ok = nwccint_1eh1d_ok(ncenter(igeom),
+     &    charge(1,igeom),coords(1,1,igeom))
+      if (ocint_ok) then
+        call nwccint_1eh1d(ibas,ish,jbas,jsh,ncenter(igeom),
+     &      coords(1,1,igeom),charge(1,igeom),iatom,jatom,doT,nint,
+     &      H1a,Ta)
+      elseif (orel) then
         call rel_oneld (
      &      coords(1,iatom,igeom),
      &      dbl_mb(mb_exndcf(iexp,ibas)),

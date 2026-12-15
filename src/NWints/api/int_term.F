@@ -41,6 +41,7 @@ c
       if (.not.(user_cando_sim.and.(.not.def_cando_sim))) then
         call nwcsim_terminate()
       endif
+      call nwccint_terminate()
       if (.not.spcart_terminate()) then
         call errquit('int_terminate: spcart_terminate failed',0, 
      &             INT_ERR)
@@ -133,6 +134,7 @@ c
       if (.not.(user_cando_sim.and.(.not.def_cando_sim))) then
         call nwcsim_terminate()
       endif
+      call nwccint_terminate()
 *:rak:this should not be here      call int_app_unset_no_texas(rtdbIused)
 c
       if (any_ecp) then

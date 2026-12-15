@@ -95,6 +95,8 @@ c::functions
       logical cando_nw_1e
       logical cando_nw
       logical cando_sim
+      logical cando_cint
+      logical nwccint_nuc_match
       logical int_chk_init
       logical int_chk_sh
       external int_chk_init
@@ -103,6 +105,8 @@ c::functions
       external cando_nw_1e
       external cando_nw
       external cando_sim
+      external cando_cint
+      external nwccint_nuc_match
 c::passed
 c:tex-\begin{verbatim}
       integer i_basis !< [Input] basis set handle for ish
@@ -120,7 +124,7 @@ c:tex-\begin{verbatim}
       logical doV                !< [Input] flag for potential energy integrals
 c:tex-\end{verbatim}
 c::local
-      logical ohnd_ok, onw_ok, onw1e_ok, osim_ok
+      logical ohnd_ok, onw_ok, onw1e_ok, osim_ok, ocint_ok
       logical shells_ok, orel, oirel, ojrel, oNR, canAB
       integer i_geom, j_geom, ibas, jbas, ucont, uconts
       integer lbas, sbas, abas, isbas, jsbas
@@ -252,7 +256,19 @@ c
       osim_ok = cando_sim(i_basis,ish,0) .and. cando_sim(j_basis,jsh,0)
       onw1e_ok = cando_nw_1e(i_basis,ish,0)
      &    .and. cando_nw_1e(j_basis,jsh,0)
-      if (orel) then
+c     int:prefer_cint: libcint does the bare S, T and point-nucleus V
+c     (no ECP/spin-orbit/finite nuclei/relativistic); V needs the same
+c     nuclei that nwccint_init registered
+      ocint_ok = cando_cint(i_basis,ish,0)
+     &    .and. cando_cint(j_basis,jsh,0)
+     &    .and. (.not.orel) .and. (.not.any_ecp) .and. (.not.any_so)
+     &    .and. (.not.geom_any_finuc(i_geom))
+     &    .and. (.not.geom_any_finuc(j_geom))
+      if (ocint_ok .and. doV) ocint_ok = nwccint_nuc_match(
+     &    ncenter(i_geom),charge(1,i_geom),coords(1,1,i_geom))
+      if (ocint_ok) then
+        call nwccint_hf1(ibas,ish,jbas,jsh,S,T,V,lstv,doS,doT,doV)
+      elseif (orel) then
         call rel_onel (
      &      coords(1,i_cent,i_geom),
      &      dbl_mb(mb_exndcf(i_iexp,ibas)),

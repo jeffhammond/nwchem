@@ -47,9 +47,11 @@ c
       logical cando_nw
       logical cando_txs
       logical cando_sim
+      logical cando_cint
       external cando_nw
       external cando_txs
       external cando_sim
+      external cando_cint
 ckw
 c::passed
       integer brain !< [Input] basis set handle for bra basis
@@ -136,6 +138,7 @@ ckw
       double precision roff(3)
       integer txs_i, txs_j, txs_k, txs_l
       logical status_nw, status_txs, status_sim
+      logical status_cint
       logical dum_log
       integer nintzero, num_quart, dummy_lab
       double precision q4
@@ -282,7 +285,23 @@ ckw
       status_txs = .false.
 *************************************************************************
 c
-      if (status_txs .and. .not.status_rel) then
+c... int:prefer_cint: libcint first; the result is in NWChem's layout,
+c    so the NW tail (intd_sum, intd_2ec2s) applies
+      status_cint = cando_cint(brain,ish,jsh)
+     &    .and.cando_cint(ketin,ksh,lsh)
+     &    .and..not.status_rel
+      if (status_cint) then
+        call nwccint_hf2d(
+     &        bra,ish,jsh,
+     &        ket,ksh,lsh,
+     &        nint_ck, eri, leri, scr, lscr)
+c
+        call intd_sum(eri,nint_ck,idatom,iatom,jatom,katom,latom)
+        call intd_2ec2s(eri,nint_ck,scr,lscr,
+     &      itype,jtype,ktype,ltype,igen,jgen,kgen,lgen,
+     &      bas_spherical(bra),bas_spherical(ket),idatom,
+     T       .false.)
+      else if (status_txs .and. .not.status_rel) then
         call dcopy(3,0.0d00,0,roff,1)
         q4 = 1.0d00
         txs_i = ish
