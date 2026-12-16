@@ -150,8 +150,8 @@ c:local
       integer numint
       integer ilo, jlo, klo, llo
       integer ihi, jhi, khi, lhi
-      logical cando_sim, status_sim
-      external cando_sim
+      logical cando_sim, status_sim, cando_cint
+      external cando_sim, cando_cint
       integer ii
 *
 c
@@ -234,6 +234,10 @@ c
 * scr has integral derivatives in nwchem order (nint_s,3,4)      
       nint = 0
       status_sim = cando_sim(brain,1,1).and.cando_sim(ketin,1,1)
+c     intd_2e4c tries libcint before Simint, so libcint integrals
+c     carry NWChem's layout whatever cando_sim says
+      if (cando_cint(brain,icl(i_q),jcl(i_q)).and.
+     &    cando_cint(ketin,kcl(i_q),lcl(i_q))) status_sim = .false.
       if(status_sim.and.(.not.canonicalize)) then
          call intbd_nw_label(nint,idatom,
      &    ilo,ihi,jlo,jhi,klo,khi,llo,lhi,
