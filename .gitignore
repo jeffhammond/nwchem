@@ -109,3 +109,7 @@ src/NWints/libcint/libcint_source/libcint_install/
 src/NWints/libcint/libcint_source/libcint-*.tar.gz
 src/NWints/libcint/libcint_source/libcint-src/
 src/NWints/libcint/libcint_source/libcint_build/
+
+# QA run artifacts
+QA/testoutputs/
+QA/mynewinput.nw
