@@ -113,3 +113,7 @@ src/NWints/libcint/libcint_source/libcint_build/
 # QA run artifacts
 QA/testoutputs/
 QA/mynewinput.nw
+
+# empty files left by running make 32_to_64 / 64_to_32 (the real scripts are in src/config)
+/src/32_to_64
+/src/64_to_32
