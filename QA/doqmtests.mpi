@@ -626,6 +626,17 @@ let "myexit+=$?"
 let "myexit+=$?"
 ./runtests.mpi.unix procs $np dft_napht_masvp
 let "myexit+=$?"
+# int:prefer_cint, needs a build with USE_LIBCINT=y
+if [[ ! -z "${USE_LIBCINT}" ]]; then
+./runtests.mpi.unix procs $np be_libcint libcint_prefer_grad libcint_prefer_ci
+let "myexit+=$?"
+./runtests.mpi.unix procs $np libcint_prefer_roos libcint_prefer_mixed libcint_prefer_charges
+let "myexit+=$?"
+./runtests.mpi.unix procs $np libcint_prefer_cosmo libcint_prefer_hess libcint_prefer_mpole
+let "myexit+=$?"
+./runtests.mpi.unix procs $np libcint_prefer_rs libcint_prefer_ecp
+let "myexit+=$?"
+fi
 #--- if we only want quick tests get out now!
 if [[ "$what" == "fast" ]]; then
     echo
