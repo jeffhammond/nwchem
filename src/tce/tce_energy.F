@@ -3327,7 +3327,7 @@ c
      3         k_f1_offset,k_v2_offset,k_d1_offset,
      4         k_t1_offset,k_t2_offset,k_l1_offset,k_l2_offset,
      5         k_tr1_offset,k_tr2_offset,k_yr1_offset,k_yr2_offset,
-     6         size_yr1,size_yr2)
+     6         size_tr1,size_tr2,size_yr1,size_yr2)
 #endif
         endif ! leftresp
       endif ! (model.eq.'ccsd').or.do_ccsd
@@ -4568,6 +4568,14 @@ c Tsource
       CALL ERRQUIT('CCSDTLR not compiled (tce_energy.F)',0,CAPMIS_ERR)
 #else
 !
+! The CCSDT quadratic response does not include the omega-dependent
+! terms of the Lambda(1) equations (see ccsd_qr_beta), so it is only
+! valid for static fields.
+          do omegacount=1,anumfreq
+            if (afreq(omegacount).ne.(0.0d0)) call errquit(
+     1        'tce: CCSDT hyperpolarizability is static only: '//
+     2        'use tce:afreq 0.0',0,INPUT_ERR)
+          enddo
           do omegacount=1,anumfreq
             omega1 = afreq(omegacount)
             if (omega1.eq.(0.0d0)) then
