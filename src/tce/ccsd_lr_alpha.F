@@ -722,9 +722,9 @@ c
 c     3. Hit with preconditioner
 c
       call tce_jacobi_tr1(d_rr1(axis),d_tr1(axis+dynaxis),
-     1                    k_tr1_offset(axis),0.0d0)
+     1                    k_tr1_offset(axis),0.0d0,0.0d0)
       call tce_jacobi_tr2(d_rr2(axis),d_tr2(axis+dynaxis),
-     1                    k_tr2_offset(axis),0.0d0)
+     1                    k_tr2_offset(axis),0.0d0,0.0d0)
 c
 c     4. Delete dummies
 c
