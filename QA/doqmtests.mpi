@@ -227,6 +227,8 @@ let "myexit+=$?"
 ./runtests.mpi.unix procs $np tce_polar_ccsd_small
 let "myexit+=$?"
 ./runtests.mpi.unix procs $np tce_hyperpolar_ccsd_small
+./runtests.mpi.unix procs $np tce_hyperpolar_ccsd_shg
+./runtests.mpi.unix procs $np tce_hyperpolar_ccsd_eope
 let "myexit+=$?"
 ./runtests.mpi.unix procs $np tce_eomsd_eomsol1
 let "myexit+=$?"

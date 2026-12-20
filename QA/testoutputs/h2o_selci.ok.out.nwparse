@@ -1,0 +1,734 @@
+Effective nuclear repulsion energy (a.u.) 4.867
+Total SCF energy = -75.633734
+Root    1 final energy = -75.633734
+Root    2 final energy = -75.505430
+Root    3 final energy = -75.218499
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.633734      -0.453329    -76.087063   0.7960
+  -75.505430      -0.326969    -75.832399   0.8519
+  -75.218499      -0.890381    -76.108880   4.7630
+Root    1 final energy = -75.911084
+Root    2 final energy = -75.733166
+Root    3 final energy = -75.683095
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.911084      -0.041337    -75.952421   0.1312
+  -75.733166      -0.041040    -75.774206   0.1138
+  -75.683095      -0.085779    -75.768874   0.1602
+Root    1 final energy = -75.942964
+Root    2 final energy = -75.762450
+Root    3 final energy = -75.747104
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.942964      -0.014481    -75.957445   0.0558
+  -75.762450      -0.022240    -75.784689   0.0740
+  -75.747104      -0.022528    -75.769632   0.0744
+Effective nuclear repulsion energy (a.u.) 4.867
+Total SCF energy = -75.633734
+Root    1 final energy = -75.944057
+Root    2 final energy = -75.766231
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.944057      -0.013450    -75.957507   0.0533
+  -75.766231      -0.019511    -75.785742   0.0680
+Total SCF energy = -75.632468
+Root    1 final energy = -75.943447
+Root    2 final energy = -75.766401
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.943447      -0.013450    -75.956897   0.0533
+  -75.766401      -0.019454    -75.785855   0.0679
+Total SCF energy = -75.635001
+Root    1 final energy = -75.944670
+Root    2 final energy = -75.766065
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.944670      -0.013450    -75.958120   0.0533
+  -75.766065      -0.019566    -75.785631   0.0681
+Total SCF energy = -75.632203
+Root    1 final energy = -75.943366
+Root    2 final energy = -75.766049
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.943366      -0.013442    -75.956808   0.0533
+  -75.766049      -0.019544    -75.785594   0.0680
+Total SCF energy = -75.635260
+Root    1 final energy = -75.944746
+Root    2 final energy = -75.766422
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.944746      -0.013460    -75.958206   0.0533
+  -75.766422      -0.019475    -75.785897   0.0679
+   Atoms             Coordinates:
+          O     0.0000     0.0000     0.4184
+          H     0.0000     2.7023    -1.6735
+          H     0.0000    -2.7023    -1.6735
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.0124
+          H     0.0000    -0.0079    -0.0062
+          H     0.0000     0.0079    -0.0062
+Total SCF energy = -75.636193
+Root    1 final energy = -75.944809
+Root    2 final energy = -75.769236
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.944809      -0.013529    -75.958339   0.0535
+  -75.769236      -0.018875    -75.788111   0.0667
+Effective nuclear repulsion energy (a.u.) 4.904
+Total SCF energy = -75.637448
+Root    1 final energy = -75.944921
+Root    2 final energy = -75.772529
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.944921      -0.013616    -75.958537   0.0537
+  -75.772529      -0.018365    -75.790894   0.0656
+Total SCF energy = -75.636099
+Root    1 final energy = -75.944273
+Root    2 final energy = -75.772669
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.944273      -0.013612    -75.957885   0.0537
+  -75.772669      -0.018327    -75.790996   0.0655
+Total SCF energy = -75.638800
+Root    1 final energy = -75.945572
+Root    2 final energy = -75.772391
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.945572      -0.013622    -75.959193   0.0537
+  -75.772391      -0.018403    -75.790795   0.0657
+Total SCF energy = -75.636125
+Root    1 final energy = -75.944347
+Root    2 final energy = -75.772253
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.944347      -0.013602    -75.957948   0.0537
+  -75.772253      -0.018385    -75.790638   0.0657
+Total SCF energy = -75.638764
+Root    1 final energy = -75.945491
+Root    2 final energy = -75.772816
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.945491      -0.013632    -75.959124   0.0537
+  -75.772816      -0.018345    -75.791161   0.0656
+   Atoms             Coordinates:
+          O     0.0000     0.0000     0.2815
+          H     0.0000     2.8114    -1.6051
+          H     0.0000    -2.8114    -1.6051
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.0214
+          H     0.0000    -0.0071    -0.0107
+          H     0.0000     0.0071    -0.0107
+Total SCF energy = -75.645121
+Root    1 final energy = -75.948020
+Root    2 final energy = -75.775767
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.948020      -0.013774    -75.961794   0.0541
+  -75.775767      -0.018115    -75.793882   0.0651
+Effective nuclear repulsion energy (a.u.) 5.022
+Total SCF energy = -75.651752
+Root    1 final energy = -75.950527
+Root    2 final energy = -75.779625
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.950527      -0.013999    -75.964526   0.0546
+  -75.779625      -0.017957    -75.797582   0.0647
+Total SCF energy = -75.650305
+Root    1 final energy = -75.949828
+Root    2 final energy = -75.779689
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.949828      -0.013975    -75.963803   0.0545
+  -75.779689      -0.017914    -75.797604   0.0646
+Total SCF energy = -75.653202
+Root    1 final energy = -75.951230
+Root    2 final energy = -75.779562
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.951230      -0.014023    -75.965254   0.0546
+  -75.779562      -0.018000    -75.797562   0.0648
+Total SCF energy = -75.650628
+Root    1 final energy = -75.950066
+Root    2 final energy = -75.779189
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.950066      -0.013963    -75.964030   0.0545
+  -75.779189      -0.017956    -75.797145   0.0647
+Total SCF energy = -75.652865
+Root    1 final energy = -75.950981
+Root    2 final energy = -75.780071
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.950981      -0.014036    -75.965017   0.0547
+  -75.780072      -0.017960    -75.798031   0.0647
+   Atoms             Coordinates:
+          O     0.0000     0.0000     0.1341
+          H     0.0000     2.8507    -1.5314
+          H     0.0000    -2.8507    -1.5314
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.0362
+          H     0.0000    -0.0015    -0.0181
+          H     0.0000     0.0015    -0.0181
+Total SCF energy = -75.660211
+Root    1 final energy = -75.953788
+Root    2 final energy = -75.784039
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.953788      -0.014366    -75.968154   0.0554
+  -75.784039      -0.018014    -75.802053   0.0648
+Effective nuclear repulsion energy (a.u.) 5.166
+Total SCF energy = -75.667624
+Root    1 final energy = -75.956350
+Root    2 final energy = -75.789191
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.956350      -0.014858    -75.971208   0.0565
+  -75.789191      -0.018239    -75.807430   0.0651
+Total SCF energy = -75.666084
+Root    1 final energy = -75.955606
+Root    2 final energy = -75.789160
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.955606      -0.014808    -75.970414   0.0564
+  -75.789160      -0.018172    -75.807332   0.0650
+Total SCF energy = -75.669168
+Root    1 final energy = -75.957099
+Root    2 final energy = -75.789223
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.957099      -0.014909    -75.972008   0.0566
+  -75.789223      -0.018307    -75.807530   0.0652
+Total SCF energy = -75.666723
+Root    1 final energy = -75.956039
+Root    2 final energy = -75.788583
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.956039      -0.014793    -75.970831   0.0563
+  -75.788583      -0.018200    -75.806783   0.0650
+Total SCF energy = -75.668513
+Root    1 final energy = -75.956652
+Root    2 final energy = -75.789809
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.956652      -0.014925    -75.971577   0.0566
+  -75.789809      -0.018281    -75.808089   0.0652
+   Atoms             Coordinates:
+          O     0.0000     0.0000    -0.0134
+          H     0.0000     2.8619    -1.4577
+          H     0.0000    -2.8619    -1.4577
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.0533
+          H     0.0000     0.0070    -0.0267
+          H     0.0000    -0.0070    -0.0267
+Total SCF energy = -75.677359
+Root    1 final energy = -75.959800
+Root    2 final energy = -75.795219
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.959800      -0.015606    -75.975406   0.0580
+  -75.795219      -0.018805    -75.814024   0.0661
+Effective nuclear repulsion energy (a.u.) 5.347
+Total SCF energy = -75.686056
+Root    1 final energy = -75.962506
+Root    2 final energy = -75.802213
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.962506      -0.016465    -75.978971   0.0598
+  -75.802213      -0.019534    -75.821746   0.0674
+Total SCF energy = -75.684424
+Root    1 final energy = -75.961705
+Root    2 final energy = -75.802052
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.961705      -0.016395    -75.978101   0.0597
+  -75.802052      -0.019441    -75.821494   0.0672
+Total SCF energy = -75.687693
+Root    1 final energy = -75.963314
+Root    2 final energy = -75.802375
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.963314      -0.016536    -75.979849   0.0600
+  -75.802375      -0.019626    -75.822001   0.0675
+Total SCF energy = -75.685398
+Root    1 final energy = -75.962368
+Root    2 final energy = -75.801410
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.962368      -0.016378    -75.978746   0.0596
+  -75.801410      -0.019462    -75.820872   0.0672
+Total SCF energy = -75.686699
+Root    1 final energy = -75.962634
+Root    2 final energy = -75.803026
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.962634      -0.016552    -75.979187   0.0600
+  -75.803026      -0.019605    -75.822631   0.0675
+   Atoms             Coordinates:
+          O     0.0000     0.0000    -0.1602
+          H     0.0000     2.8420    -1.3842
+          H     0.0000    -2.8420    -1.3842
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.0718
+          H     0.0000     0.0179    -0.0359
+          H     0.0000    -0.0179    -0.0359
+Total SCF energy = -75.695480
+Root    1 final energy = -75.965454
+Root    2 final energy = -75.810170
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.965454      -0.017396    -75.982850   0.0617
+  -75.810170      -0.020410    -75.830580   0.0689
+Effective nuclear repulsion energy (a.u.) 5.544
+Total SCF energy = -75.703880
+Root    1 final energy = -75.967721
+Root    2 final energy = -75.819229
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.967721      -0.018282    -75.986002   0.0634
+  -75.819229      -0.021267    -75.840496   0.0705
+Total SCF energy = -75.702166
+Root    1 final energy = -75.966854
+Root    2 final energy = -75.818916
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.966854      -0.018208    -75.985062   0.0633
+  -75.818916      -0.021164    -75.840080   0.0703
+Total SCF energy = -75.705599
+Root    1 final energy = -75.968596
+Root    2 final energy = -75.819542
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.968596      -0.018356    -75.986951   0.0636
+  -75.819542      -0.021371    -75.840913   0.0706
+Total SCF energy = -75.703483
+Root    1 final energy = -75.967761
+Root    2 final energy = -75.818218
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.967761      -0.018205    -75.985965   0.0633
+  -75.818218      -0.021202    -75.839420   0.0703
+Total SCF energy = -75.704260
+Root    1 final energy = -75.967669
+Root    2 final energy = -75.820248
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.967669      -0.018358    -75.986027   0.0636
+  -75.820248      -0.021332    -75.841580   0.0706
+   Atoms             Coordinates:
+          O     0.0000     0.0000    -0.3012
+          H     0.0000     2.8049    -1.3138
+          H     0.0000    -2.8049    -1.3138
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.0882
+          H     0.0000     0.0295    -0.0441
+          H     0.0000    -0.0295    -0.0441
+Total SCF energy = -75.712335
+Root    1 final energy = -75.969858
+Root    2 final energy = -75.829283
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.969858      -0.019140    -75.988998   0.0651
+  -75.829283      -0.022128    -75.851411   0.0720
+Effective nuclear repulsion energy (a.u.) 5.749
+Total SCF energy = -75.719782
+Root    1 final energy = -75.971171
+Root    2 final energy = -75.840285
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.971171      -0.019949    -75.991119   0.0667
+  -75.840285      -0.022929    -75.863214   0.0734
+Total SCF energy = -75.717998
+Root    1 final energy = -75.970253
+Root    2 final energy = -75.839835
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.970253      -0.019871    -75.990124   0.0665
+  -75.839835      -0.022813    -75.862648   0.0732
+Total SCF energy = -75.721571
+Root    1 final energy = -75.972097
+Root    2 final energy = -75.840732
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.972097      -0.020027    -75.992124   0.0668
+  -75.840732      -0.023047    -75.863779   0.0736
+Total SCF energy = -75.719653
+Root    1 final energy = -75.971426
+Root    2 final energy = -75.839100
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.971426      -0.019886    -75.991312   0.0665
+  -75.839100      -0.022883    -75.861983   0.0733
+Total SCF energy = -75.719894
+Root    1 final energy = -75.970901
+Root    2 final energy = -75.841475
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.970901      -0.020011    -75.990912   0.0668
+  -75.841475      -0.022974    -75.864450   0.0734
+   Atoms             Coordinates:
+          O     0.0000     0.0000    -0.4379
+          H     0.0000     2.7580    -1.2454
+          H     0.0000    -2.7580    -1.2454
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.1007
+          H     0.0000     0.0400    -0.0504
+          H     0.0000    -0.0400    -0.0504
+Total SCF energy = -75.727042
+Root    1 final energy = -75.972049
+Root    2 final energy = -75.852074
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.972049      -0.020736    -75.992785   0.0681
+  -75.852074      -0.023714    -75.875788   0.0747
+Effective nuclear repulsion energy (a.u.) 5.957
+Total SCF energy = -75.733419
+Root    1 final energy = -75.971978
+Root    2 final energy = -75.864541
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.971978      -0.021473    -75.993451   0.0695
+  -75.864541      -0.024438    -75.888979   0.0758
+Total SCF energy = -75.731575
+Root    1 final energy = -75.971019
+Root    2 final energy = -75.863997
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.971019      -0.021393    -75.992412   0.0694
+  -75.863997      -0.024303    -75.888300   0.0756
+Total SCF energy = -75.735268
+Root    1 final energy = -75.972949
+Root    2 final energy = -75.865079
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.972949      -0.021553    -75.994502   0.0697
+  -75.865079      -0.024574    -75.889652   0.0761
+Total SCF energy = -75.733534
+Root    1 final energy = -75.972485
+Root    2 final energy = -75.863232
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.972485      -0.021423    -75.993908   0.0694
+  -75.863232      -0.024415    -75.887646   0.0758
+Total SCF energy = -75.733290
+Root    1 final energy = -75.971457
+Root    2 final energy = -75.865853
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.971457      -0.021522    -75.992978   0.0696
+  -75.865853      -0.024459    -75.890312   0.0759
+   Atoms             Coordinates:
+          O     0.0000     0.0000    -0.5713
+          H     0.0000     2.7046    -1.1787
+          H     0.0000    -2.7046    -1.1787
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.1088
+          H     0.0000     0.0478    -0.0544
+          H     0.0000    -0.0478    -0.0544
+Total SCF energy = -75.739620
+Root    1 final energy = -75.971309
+Root    2 final energy = -75.877489
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.971309      -0.022156    -75.993465   0.0708
+  -75.877489      -0.025142    -75.902631   0.0769
+Effective nuclear repulsion energy (a.u.) 6.162
+Total SCF energy = -75.745309
+Root    1 final energy = -75.969750
+Root    2 final energy = -75.890724
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.969750      -0.022730    -75.992480   0.0719
+  -75.890724      -0.025809    -75.916533   0.0779
+Total SCF energy = -75.743406
+Root    1 final energy = -75.968720
+Root    2 final energy = -75.890168
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.968720      -0.022660    -75.991381   0.0717
+  -75.890168      -0.025648    -75.915815   0.0776
+Total SCF energy = -75.747218
+Root    1 final energy = -75.970795
+Root    2 final energy = -75.891266
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.970795      -0.022801    -75.993596   0.0720
+  -75.891266      -0.025972    -75.917238   0.0781
+Total SCF energy = -75.745583
+Root    1 final energy = -75.970513
+Root    2 final energy = -75.889348
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.970513      -0.022703    -75.993215   0.0718
+  -75.889348      -0.025808    -75.915156   0.0779
+Total SCF energy = -75.745030
+Root    1 final energy = -75.968973
+Root    2 final energy = -75.892100
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.968973      -0.022756    -75.991729   0.0719
+  -75.892100      -0.025808    -75.917908   0.0779
+   Atoms             Coordinates:
+          O     0.0000     0.0000    -0.7024
+          H     0.0000     2.6471    -1.1132
+          H     0.0000    -2.6471    -1.1132
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.1124
+          H     0.0000     0.0503    -0.0562
+          H     0.0000    -0.0503    -0.0562
+Total SCF energy = -75.750939
+Root    1 final energy = -75.967599
+Root    2 final energy = -75.903890
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.967599      -0.023126    -75.990725   0.0727
+  -75.903890      -0.026500    -75.930390   0.0788
+Effective nuclear repulsion energy (a.u.) 6.521
+Total SCF energy = -75.770904
+Root    1 final energy = -75.967944
+Root    2 final energy = -75.931086
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.967944      -0.022457    -75.990401   0.0724
+  -75.931086      -0.029147    -75.960233   0.0821
+Total SCF energy = -75.768880
+Root    1 final energy = -75.966203
+Root    2 final energy = -75.931160
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.966203      -0.022395    -75.988598   0.0723
+  -75.931160      -0.029024    -75.960184   0.0819
+Total SCF energy = -75.772932
+Root    1 final energy = -75.969689
+Root    2 final energy = -75.930999
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.969689      -0.022522    -75.992211   0.0725
+  -75.930999      -0.029274    -75.960273   0.0823
+Total SCF energy = -75.770939
+Root    1 final energy = -75.968086
+Root    2 final energy = -75.930838
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.968086      -0.022503    -75.990589   0.0725
+  -75.930838      -0.029160    -75.959998   0.0821
+Total SCF energy = -75.770886
+Root    1 final energy = -75.967871
+Root    2 final energy = -75.931215
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.967871      -0.022433    -75.990304   0.0724
+  -75.931215      -0.029140    -75.960355   0.0821
+   Atoms             Coordinates:
+          O     0.0000     0.0000    -0.9635
+          H     0.0000     2.5302    -0.9826
+          H     0.0000    -2.5302    -0.9826
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.0146
+          H     0.0000     0.0032    -0.0073
+          H     0.0000    -0.0032    -0.0073
+Total SCF energy = -75.774277
+Root    1 final energy = -75.970967
+Root    2 final energy = -75.930560
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.970967      -0.022648    -75.993615   0.0727
+  -75.930560      -0.029411    -75.959971   0.0825
+Effective nuclear repulsion energy (a.u.) 6.533
+Total SCF energy = -75.772159
+Root    1 final energy = -75.968965
+Root    2 final energy = -75.931182
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.968965      -0.022467    -75.991433   0.0724
+  -75.931182      -0.029213    -75.960395   0.0822
+Total SCF energy = -75.770132
+Root    1 final energy = -75.967212
+Root    2 final energy = -75.931261
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.967212      -0.022407    -75.989619   0.0723
+  -75.931261      -0.029095    -75.960357   0.0820
+Total SCF energy = -75.774189
+Root    1 final energy = -75.970724
+Root    2 final energy = -75.931095
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.970724      -0.022527    -75.993252   0.0725
+  -75.931095      -0.029330    -75.960425   0.0824
+Total SCF energy = -75.772170
+Root    1 final energy = -75.969007
+Root    2 final energy = -75.931100
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.969007      -0.022484    -75.991491   0.0724
+  -75.931100      -0.029221    -75.960321   0.0822
+Total SCF energy = -75.772165
+Root    1 final energy = -75.968987
+Root    2 final energy = -75.931140
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.968987      -0.022476    -75.991463   0.0724
+  -75.931140      -0.029217    -75.960357   0.0822
+   Atoms             Coordinates:
+          O     0.0000     0.0000    -0.9775
+          H     0.0000     2.5257    -0.9756
+          H     0.0000    -2.5257    -0.9756
+   Atoms              Gradients:
+          O     0.0000     0.0000    -0.0015
+          H     0.0000     0.0024     0.0007
+          H     0.0000    -0.0024     0.0007
+Total SCF energy = -75.773117
+Root    1 final energy = -75.969795
+Root    2 final energy = -75.931143
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.969795      -0.022495    -75.992290   0.0725
+  -75.931143      -0.029268    -75.960411   0.0823
+Effective nuclear repulsion energy (a.u.) 6.568
+Total SCF energy = -75.775999
+Root    1 final energy = -75.972293
+Root    2 final energy = -75.931010
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.972293      -0.022580    -75.994873   0.0726
+  -75.931010      -0.029435    -75.960445   0.0825
+Total SCF energy = -75.773965
+Root    1 final energy = -75.970529
+Root    2 final energy = -75.931106
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.970529      -0.022520    -75.993050   0.0725
+  -75.931106      -0.029317    -75.960423   0.0823
+Total SCF energy = -75.778037
+Root    1 final energy = -75.974062
+Root    2 final energy = -75.930906
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.974062      -0.022640    -75.996702   0.0727
+  -75.930906      -0.029552    -75.960459   0.0827
+Total SCF energy = -75.776009
+Root    1 final energy = -75.972318
+Root    2 final energy = -75.930920
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.972318      -0.022605    -75.994923   0.0726
+  -75.930920      -0.029458    -75.960378   0.0826
+Total SCF energy = -75.776005
+Root    1 final energy = -75.972307
+Root    2 final energy = -75.930958
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.972307      -0.022595    -75.994902   0.0726
+  -75.930958      -0.029448    -75.960406   0.0825
+   Atoms             Coordinates:
+          O     0.0000     0.0000    -0.9751
+          H     0.0000     2.5124    -0.9768
+          H     0.0000    -2.5124    -0.9768
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.0011
+          H     0.0000     0.0013    -0.0006
+          H     0.0000    -0.0013    -0.0006
+Total SCF energy = -75.780054
+Root    1 final energy = -75.975814
+Root    2 final energy = -75.930796
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.975814      -0.022698    -75.998512   0.0728
+  -75.930796      -0.029668    -75.960464   0.0829
+Effective nuclear repulsion energy (a.u.) 6.605
+Total SCF energy = -75.780054
+Root    1 final energy = -75.975814
+Root    2 final energy = -75.930796
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.975814      -0.022698    -75.998512   0.0728
+  -75.930796      -0.029668    -75.960464   0.0829
+Total SCF energy = -75.778013
+Root    1 final energy = -75.974041
+Root    2 final energy = -75.930909
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.974041      -0.022639    -75.996679   0.0727
+  -75.930909      -0.029551    -75.960459   0.0827
+Total SCF energy = -75.782100
+Root    1 final energy = -75.977592
+Root    2 final energy = -75.930673
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.977592      -0.022757    -76.000350   0.0729
+  -75.930673      -0.029787    -75.960460   0.0831
+Total SCF energy = -75.780064
+Root    1 final energy = -75.975793
+Root    2 final energy = -75.930661
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.975793      -0.022755    -75.998548   0.0729
+  -75.930661      -0.029743    -75.960404   0.0830
+Total SCF energy = -75.780062
+Root    1 final energy = -75.975797
+Root    2 final energy = -75.930692
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.975797      -0.022742    -75.998540   0.0729
+  -75.930692      -0.029727    -75.960419   0.0830
+   Atoms             Coordinates:
+          O     0.0000     0.0000    -0.9757
+          H     0.0000     2.4983    -0.9765
+          H     0.0000    -2.4983    -0.9765
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.0006
+          H     0.0000     0.0000    -0.0003
+          H     0.0000     0.0000    -0.0003
+Total SCF energy = -75.780149
+Root    1 final energy = -75.975896
+Root    2 final energy = -75.930791
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.975896      -0.022700    -75.998597   0.0728
+  -75.930791      -0.029674    -75.960464   0.0829
+Effective nuclear repulsion energy (a.u.) 6.606
+Total SCF energy = -75.780179
+Root    1 final energy = -75.975923
+Root    2 final energy = -75.930789
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.975923      -0.022701    -75.998624   0.0728
+  -75.930789      -0.029675    -75.960464   0.0829
+Total SCF energy = -75.778137
+Root    1 final energy = -75.974149
+Root    2 final energy = -75.930902
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.974149      -0.022642    -75.996791   0.0727
+  -75.930902      -0.029558    -75.960460   0.0827
+Total SCF energy = -75.782224
+Root    1 final energy = -75.977701
+Root    2 final energy = -75.930667
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.977701      -0.022760    -76.000462   0.0729
+  -75.930667      -0.029793    -75.960460   0.0831
+Total SCF energy = -75.780187
+Root    1 final energy = -75.975900
+Root    2 final energy = -75.930665
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.975900      -0.022755    -75.998656   0.0729
+  -75.930665      -0.029746    -75.960411   0.0830
+Total SCF energy = -75.780187
+Root    1 final energy = -75.975901
+Root    2 final energy = -75.930668
+ci energy   pt correction ci+pt energy PT norm
+----------  ------------- ------------ -------
+  -75.975901      -0.022754    -75.998655   0.0729
+  -75.930668      -0.029744    -75.960412   0.0830
+   Atoms             Coordinates:
+          O     0.0000     0.0000    -0.9763
+          H     0.0000     2.4979    -0.9762
+          H     0.0000    -2.4979    -0.9762
+   Atoms              Gradients:
+          O     0.0000     0.0000    -0.0001
+          H     0.0000     0.0000     0.0000
+          H     0.0000     0.0000     0.0000
+Effective nuclear repulsion energy (a.u.) 6.606

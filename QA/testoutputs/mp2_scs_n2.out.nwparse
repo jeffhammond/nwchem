@@ -1,0 +1,31 @@
+Effective nuclear repulsion energy (a.u.) 23.769
+Effective nuclear repulsion energy (a.u.) 23.769
+Total DFT energy = -109.567191
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -1.0308
+          n     0.0000     0.0000     1.0308
+   Atoms              Gradients:
+          n     0.0000     0.0000     0.0051
+          n     0.0000     0.0000    -0.0051
+Total DFT energy = -109.567182
+Effective nuclear repulsion energy (a.u.) 23.732
+Total DFT energy = -109.567199
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -1.0324
+          n     0.0000     0.0000     1.0324
+   Atoms              Gradients:
+          n     0.0000     0.0000     0.0000
+          n     0.0000     0.0000     0.0000
+Total DFT energy = -109.567199
+Effective nuclear repulsion energy (a.u.) 23.732
+Total DFT energy = -109.567199
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -1.0323
+          n     0.0000     0.0000     1.0323
+   Atoms              Gradients:
+          n     0.0000     0.0000     0.0000
+          n     0.0000     0.0000     0.0000
+Effective nuclear repulsion energy (a.u.) 23.732
+Total SCF energy = -108.993052
+Total MP2 energy -109.380748
+Total SCS-MP2 energy -109.373394

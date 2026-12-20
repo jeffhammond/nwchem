@@ -1,0 +1,47 @@
+Effective nuclear repulsion energy (a.u.) 6.144
+Total SCF energy = -38.857160
+Effective nuclear repulsion energy (a.u.) 6.144
+Total MCSCF energy = -38.958551
+   Atoms             Coordinates:
+          C     0.0000     0.0000     0.2050
+          H     0.0000     1.8700    -0.6150
+          H     0.0000    -1.8700    -0.6150
+   Atoms              Gradients:
+          C     0.0000     0.0000    -0.0084
+          H     0.0000    -0.0062     0.0042
+          H     0.0000     0.0062     0.0042
+Total MCSCF energy = -38.958740
+Effective nuclear repulsion energy (a.u.) 6.083
+Total MCSCF energy = -38.958740
+   Atoms             Coordinates:
+          C     0.0000     0.0000     0.2201
+          H     0.0000     1.8829    -0.6225
+          H     0.0000    -1.8829    -0.6225
+   Atoms              Gradients:
+          C     0.0000     0.0000    -0.0017
+          H     0.0000     0.0004     0.0009
+          H     0.0000    -0.0004     0.0009
+Total MCSCF energy = -38.958757
+Effective nuclear repulsion energy (a.u.) 6.078
+Total MCSCF energy = -38.958760
+   Atoms             Coordinates:
+          C     0.0000     0.0000     0.2335
+          H     0.0000     1.8761    -0.6293
+          H     0.0000    -1.8761    -0.6293
+   Atoms              Gradients:
+          C     0.0000     0.0000     0.0003
+          H     0.0000     0.0004    -0.0002
+          H     0.0000    -0.0004    -0.0002
+Total MCSCF energy = -38.958761
+Effective nuclear repulsion energy (a.u.) 6.082
+Total MCSCF energy = -38.958761
+   Atoms             Coordinates:
+          C     0.0000     0.0000     0.2334
+          H     0.0000     1.8748    -0.6292
+          H     0.0000    -1.8748    -0.6292
+   Atoms              Gradients:
+          C     0.0000     0.0000     0.0000
+          H     0.0000     0.0000     0.0000
+          H     0.0000     0.0000     0.0000
+Effective nuclear repulsion energy (a.u.) 6.082
+Total MCSCF energy = -38.916059
