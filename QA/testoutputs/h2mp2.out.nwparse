@@ -1,0 +1,16 @@
+Effective nuclear repulsion energy (a.u.) 0.294
+Total SCF energy = -0.946359
+Total MP2 energy -0.984884
+Total SCS-MP2 energy -0.992589
+   Atoms             Coordinates:
+          H     0.0000     0.0000    -1.6989
+          H     0.0000     0.0000     1.6989
+   Atoms              Gradients:
+          H     0.0000     0.0000    -0.0655
+          H     0.0000     0.0000     0.0655
+   Atoms             Coordinates:
+          H     0.0000     0.0000    -1.6989
+          H     0.0000     0.0000     1.6989
+   Atoms              Gradients:
+          H     0.0000     0.0000    -0.0655
+          H     0.0000     0.0000     0.0655

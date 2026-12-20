@@ -1,0 +1,205 @@
+Effective nuclear repulsion energy (a.u.) 25.930
+Effective nuclear repulsion energy (a.u.) 25.930
+Total SCF energy = -108.929838
+Total MP2 energy -109.208839
+Total SCS-MP2 energy -109.200873
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -0.9449
+          n     0.0000     0.0000     0.9449
+   Atoms              Gradients:
+          n     0.0000     0.0000     0.5218
+          n     0.0000     0.0000    -0.5218
+Total SCF energy = -108.935599
+Total MP2 energy -109.261231
+Total SCS-MP2 energy -109.250339
+Effective nuclear repulsion energy (a.u.) 23.166
+Total SCF energy = -108.949774
+Total MP2 energy -109.262695
+Total SCS-MP2 energy -109.252648
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -1.0576
+          n     0.0000     0.0000     1.0576
+   Atoms              Gradients:
+          n     0.0000     0.0000     0.0261
+          n     0.0000     0.0000    -0.0261
+Total SCF energy = -108.948022
+Total MP2 energy -109.262910
+Total SCS-MP2 energy -109.252734
+Effective nuclear repulsion energy (a.u.) 22.955
+Total SCF energy = -108.946794
+Total MP2 energy -109.262951
+Total SCS-MP2 energy -109.252692
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -1.0673
+          n     0.0000     0.0000     1.0673
+   Atoms              Gradients:
+          n     0.0000     0.0000     0.0006
+          n     0.0000     0.0000    -0.0006
+Total SCF energy = -108.946712
+Total MP2 energy -109.262951
+Total SCS-MP2 energy -109.252687
+Effective nuclear repulsion energy (a.u.) 22.950
+Total SCF energy = -108.946712
+Total MP2 energy -109.262951
+Total SCS-MP2 energy -109.252687
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -1.0676
+          n     0.0000     0.0000     1.0676
+   Atoms              Gradients:
+          n     0.0000     0.0000     0.0000
+          n     0.0000     0.0000     0.0000
+Effective nuclear repulsion energy (a.u.) 22.950
+Effective nuclear repulsion energy (a.u.) 22.950
+Total SCF energy = -108.946712
+Total MP2 energy: -109.262951
+Total CCSD energy: -109.263277
+Total SCS-CCSD energy: -109.339264
+Total SCF energy = -108.944200
+Total MP2 energy: -109.262829
+Total CCSD energy: -109.262486
+Total SCS-CCSD energy: -109.338903
+Total SCF energy = -108.948945
+Total MP2 energy: -109.262823
+Total CCSD energy: -109.263797
+Total SCS-CCSD energy: -109.339356
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -1.0676
+          n     0.0000     0.0000     1.0676
+   Atoms              Gradients:
+          n     0.0000     0.0000    -0.0464
+          n     0.0000     0.0000     0.0464
+Total SCF energy = -108.951927
+Total MP2 energy: -109.262045
+Total CCSD energy: -109.264024
+Total SCS-CCSD energy: -109.338894
+Effective nuclear repulsion energy (a.u.) 23.307
+Total SCF energy = -108.951434
+Total MP2 energy: -109.262246
+Total CCSD energy: -109.264042
+Total SCS-CCSD energy: -109.339040
+Total SCF energy = -108.949593
+Total MP2 energy: -109.262728
+Total CCSD energy: -109.263903
+Total SCS-CCSD energy: -109.339326
+Total SCF energy = -108.952958
+Total MP2 energy: -109.261475
+Total CCSD energy: -109.263873
+Total SCS-CCSD energy: -109.338448
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -1.0512
+          n     0.0000     0.0000     1.0512
+   Atoms              Gradients:
+          n     0.0000     0.0000     0.0011
+          n     0.0000     0.0000    -0.0011
+Total SCF energy = -108.951344
+Total MP2 energy: -109.262278
+Total CCSD energy: -109.264042
+Total SCS-CCSD energy: -109.339062
+Effective nuclear repulsion energy (a.u.) 23.302
+Total SCF energy = -108.951371
+Total MP2 energy: -109.262268
+Total CCSD energy: -109.264042
+Total SCS-CCSD energy: -109.339056
+Total SCF energy = -108.949520
+Total MP2 energy: -109.262740
+Total CCSD energy: -109.263893
+Total SCS-CCSD energy: -109.339331
+Total SCF energy = -108.952908
+Total MP2 energy: -109.261509
+Total CCSD energy: -109.263885
+Total SCS-CCSD energy: -109.338475
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -1.0514
+          n     0.0000     0.0000     1.0514
+   Atoms              Gradients:
+          n     0.0000     0.0000     0.0003
+          n     0.0000     0.0000    -0.0003
+Effective nuclear repulsion energy (a.u.) 23.302
+Effective nuclear repulsion energy (a.u.) 23.302
+Total SCF energy = -108.951371
+Total MP2 energy: -109.262268
+Total CCSD energy: -109.264042
+Total SCS-CCSD energy: -109.339056
+Total CCSD+T(CCSD) energy: -109.277120
+Total CCSD(T) energy: -109.276383
+Total SCF energy = -108.949520
+Total MP2 energy: -109.262740
+Total CCSD energy: -109.263893
+Total SCS-CCSD energy: -109.339331
+Total CCSD+T(CCSD) energy: -109.277247
+Total CCSD(T) energy: -109.276477
+Total SCF energy = -108.952908
+Total MP2 energy: -109.261509
+Total CCSD energy: -109.263885
+Total SCS-CCSD energy: -109.338475
+Total CCSD+T(CCSD) energy: -109.276689
+Total CCSD(T) energy: -109.275985
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -1.0514
+          n     0.0000     0.0000     1.0514
+   Atoms              Gradients:
+          n     0.0000     0.0000     0.0174
+          n     0.0000     0.0000    -0.0174
+Total SCF energy = -108.949916
+Total MP2 energy: -109.262668
+Total CCSD energy: -109.263947
+Total SCS-CCSD energy: -109.339299
+Total CCSD+T(CCSD) energy: -109.277245
+Total CCSD(T) energy: -109.276482
+Effective nuclear repulsion energy (a.u.) 23.177
+Total SCF energy = -108.949916
+Total MP2 energy: -109.262668
+Total CCSD energy: -109.263947
+Total SCS-CCSD energy: -109.339299
+Total CCSD+T(CCSD) energy: -109.277245
+Total CCSD(T) energy: -109.276482
+Total SCF energy = -108.947824
+Total MP2 energy: -109.262922
+Total CCSD energy: -109.263563
+Total SCS-CCSD energy: -109.339342
+Total CCSD+T(CCSD) energy: -109.277143
+Total CCSD(T) energy: -109.276346
+Total SCF energy = -108.951706
+Total MP2 energy: -109.262139
+Total CCSD energy: -109.264036
+Total SCS-CCSD energy: -109.338964
+Total CCSD+T(CCSD) energy: -109.277058
+Total CCSD(T) energy: -109.276328
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -1.0571
+          n     0.0000     0.0000     1.0571
+   Atoms              Gradients:
+          n     0.0000     0.0000     0.0006
+          n     0.0000     0.0000    -0.0006
+Total SCF energy = -108.949858
+Total MP2 energy: -109.262679
+Total CCSD energy: -109.263939
+Total SCS-CCSD energy: -109.339305
+Total CCSD+T(CCSD) energy: -109.277246
+Total CCSD(T) energy: -109.276482
+Effective nuclear repulsion energy (a.u.) 23.172
+Total SCF energy = -108.949858
+Total MP2 energy: -109.262679
+Total CCSD energy: -109.263939
+Total SCS-CCSD energy: -109.339305
+Total CCSD+T(CCSD) energy: -109.277246
+Total CCSD(T) energy: -109.276482
+Total SCF energy = -108.947757
+Total MP2 energy: -109.262925
+Total CCSD energy: -109.263547
+Total SCS-CCSD energy: -109.339339
+Total CCSD+T(CCSD) energy: -109.277136
+Total CCSD(T) energy: -109.276337
+Total SCF energy = -108.951657
+Total MP2 energy: -109.262159
+Total CCSD energy: -109.264038
+Total SCS-CCSD energy: -109.338978
+Total CCSD+T(CCSD) energy: -109.277068
+Total CCSD(T) energy: -109.276337
+   Atoms             Coordinates:
+          n     0.0000     0.0000    -1.0573
+          n     0.0000     0.0000     1.0573
+   Atoms              Gradients:
+          n     0.0000     0.0000     0.0000
+          n     0.0000     0.0000     0.0000
+Effective nuclear repulsion energy (a.u.) 23.172

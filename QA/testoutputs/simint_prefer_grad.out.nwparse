@@ -1,0 +1,19 @@
+Effective nuclear repulsion energy (a.u.) 9.189
+Total SCF energy = -76.026768
+   Atoms             Coordinates:
+          O     0.0000     0.0000     0.2226
+          H    -1.4276     0.0000    -0.8904
+          H     1.4276     0.0000    -0.8904
+   Atoms              Gradients:
+          O     0.0000     0.0000     0.0159
+          H    -0.0100     0.0000    -0.0080
+          H     0.0100     0.0000    -0.0080
+Total DFT energy = -76.339024
+   Atoms             Coordinates:
+          O     0.0000     0.0000     0.2226
+          H    -1.4276     0.0000    -0.8904
+          H     1.4276     0.0000    -0.8904
+   Atoms              Gradients:
+          O     0.0000     0.0000    -0.0105
+          H     0.0038     0.0000     0.0052
+          H    -0.0038     0.0000     0.0052
