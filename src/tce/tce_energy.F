@@ -394,7 +394,7 @@ c
       integer l_tr2_offset(3)      ! Offset for tr2 file
       integer k_tr2_offset(3)      ! Offset for tr2 file
       integer size_tr2(3)          ! File size in doubles
-      integer d_tr3(6)             ! SF handle for tr3 amplitudes
+      integer d_tr3(6*maxnumfreq)  ! SF handle for tr3 amplitudes
       integer l_tr3_offset(3)      ! Offset for tr3 file
       integer k_tr3_offset(3)      ! Offset for tr3 file
       integer size_tr3(3)          ! File size in doubles
@@ -439,7 +439,7 @@ c
       integer omegasign
       integer dynfreq
       integer dynaxis
-      integer ifreq,isgn,islot
+      integer ifreq,isgn,islot,ibase
       character*8 trstub
       integer axisA
       integer axisB
@@ -2585,6 +2585,17 @@ c
      1          size_tr3(axis),axis,handle_tr3(axis+3),irrep_x)
             endif
             call gatoeaf(d_tr3(axis+3))
+            do ifreq = 2, anumfreq
+              do isgn = 0, 1
+                if ((isgn.eq.0).or.(afreq(ifreq).ne.0.0d0)) then
+                  islot = 6*(ifreq-1)+3*isgn+axis
+                  write(trstub,9815) 'u3',axis,2*(ifreq-1)+isgn
+                  call tce_filename(trstub,filename)
+                  call createfile(filename,d_tr3(islot),size_tr3(axis))
+                  call gatoeaf(d_tr3(islot))
+                endif
+              enddo
+            enddo
           endif
           enddo ! axis
         endif ! lineresp
@@ -4288,12 +4299,26 @@ c Tsource
 !            if (nodezero) write(LuOut,*) "omegasign is go"
             if (omegasign.eq.1) then
               omega = (1.0d0)*afreq(omegacount)
-              dynaxis = 0
+              dynaxis = 6*(omegacount-1)
             elseif (omegasign.eq.2) then
               omega = (-1.0d0)*afreq(omegacount)
-              dynaxis = 3
+              dynaxis = 6*(omegacount-1) + 3
             endif
             if (nodezero) write(LuOut,9431) omega
+c
+c           start from the amplitudes of the previous frequency
+c
+            if (omegacount.gt.1) then
+              islot = dynaxis - 6
+              if ((omegasign.eq.2).and.(afreq(omegacount-1)
+     1            .eq.0.0d0)) islot = dynaxis - 9
+              call copyfile(d_tr1(axis+islot),d_tr1(axis+dynaxis),
+     1             size_tr1(axis))
+              call copyfile(d_tr2(axis+islot),d_tr2(axis+dynaxis),
+     1             size_tr2(axis))
+              call copyfile(d_tr3(axis+islot),d_tr3(axis+dynaxis),
+     1             size_tr3(axis))
+            endif
 !            if (nodezero) write(LuOut,*) "omega = ",omega
 !            if (nodezero) write(LuOut,*) "dynaxis = ",dynaxis
 !
@@ -4480,21 +4505,22 @@ c Tsource
               alpha1=0.0d0
               alpha2=0.0d0
 !
+              ibase = 6*(omegacount-1)
               if (omega.ne.0.0d0) then
-                dynaxis = 3
+                dynaxis = ibase + 3
               else
-                dynaxis = 0
+                dynaxis = ibase
               endif
 !
               irrep_c=irrep_a
               irrep_oa=irrep_a
               irrep_ob=irrep_b
 !              if (nodezero) write(LuOut,*) "ccsdt_lr_alpha_offdiag #1"
-              call ccsdt_lr_alpha_offdiag(d_tr1(axisA),
-     1             d_tr2(axisA),d_tr3(axisA),
+              call ccsdt_lr_alpha_offdiag(d_tr1(axisA+ibase),
+     1             d_tr2(axisA+ibase),d_tr3(axisA+ibase),
      2             d_tr1(axisB+dynaxis),d_tr2(axisB+dynaxis),
-     3             d_tr3(axisB+dynaxis),d_tr1(axisA),
-     4             d_tr2(axisA),d_tr3(axisA),
+     3             d_tr3(axisB+dynaxis),d_tr1(axisA+ibase),
+     4             d_tr2(axisA+ibase),d_tr3(axisA+ibase),
      5             d_f1,d_a0,d_d1(axisA),d_d1(axisB),d_t1,d_t2,d_t3,
      6             d_v2,d_lambda1,d_lambda2,d_lambda3,
      7             k_tr1_offset(axisA),k_tr2_offset(axisA),
@@ -4517,8 +4543,8 @@ c Tsource
 !                if (nodezero) write(LuOut,*) "ccsdt_lr_alpha_offdiag #2"
                 call ccsdt_lr_alpha_offdiag(d_tr1(axisA+dynaxis),
      1               d_tr2(axisA+dynaxis),d_tr3(axisA+dynaxis),
-     2               d_tr1(axisB),d_tr2(axisB),
-     3               d_tr3(axisB),d_tr1(axisA+dynaxis),
+     2               d_tr1(axisB+ibase),d_tr2(axisB+ibase),
+     3               d_tr3(axisB+ibase),d_tr1(axisA+dynaxis),
      4               d_tr2(axisA+dynaxis),d_tr3(axisA+dynaxis),
      5               d_f1,d_a0,d_d1(axisA),d_d1(axisB),d_t1,d_t2,d_t3,
      6               d_v2,d_lambda1,d_lambda2,d_lambda3,
@@ -4597,6 +4623,7 @@ c Tsource
 #else
           call ccsdt_qr_beta(rtdb,d_b0,d_f1,d_v2,d_d1,
      1         d_t1,d_t2,d_t3,d_lambda1,d_lambda2,d_lambda3,
+     1         d_tr1,d_tr2,d_tr3,
      2         k_b0_offset,k_f1_offset,k_v2_offset,k_d1_offset,
      3         k_t1_offset,k_t2_offset,k_t3_offset,
      4         k_l1_offset,k_l2_offset,k_l3_offset,
@@ -10443,6 +10470,13 @@ c
         if (lineresp) then
           do axis = 3, 1, -1
           if (respaxis(axis)) then
+            do ifreq = anumfreq, 2, -1
+              do isgn = 1, 0, -1
+                if ((isgn.eq.0).or.(afreq(ifreq).ne.0.0d0)) then
+                  call deletefile(d_tr3(6*(ifreq-1)+3*isgn+axis))
+                endif
+              enddo
+            enddo
             call deletefile(d_tr3(axis))
             call deletefile(d_tr3(axis+3))
             if (.not.ma_pop_stack(l_tr3_offset(axis)))

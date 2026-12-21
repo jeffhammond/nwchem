@@ -1,5 +1,5 @@
       subroutine ccsdt_qr_beta(rtdb,d_b0,d_f1,d_v2,d_d1,
-     1           d_t1,d_t2,d_t3,d_y1,d_y2,d_y3,
+     1           d_t1,d_t2,d_t3,d_y1,d_y2,d_y3,d_tr1,d_tr2,d_tr3,
      2           k_b0_offset,k_f1_offset,k_v2_offset,k_d1_offset,
      3           k_t1_offset,k_t2_offset,k_t3_offset,
      4           k_y1_offset,k_y2_offset,k_y3_offset,
@@ -42,7 +42,8 @@ c
       integer size_yr1(3),size_yr2(3),size_yr3(3)
       integer d_tw1(3,maxf),d_tw2(3,maxf),d_tw3(3,maxf)
       integer d_yw1(3,maxf),d_yw2(3,maxf),d_yw3(3,maxf)
-      integer nf,iA,iB,iC,iAm,iBm,iCm
+      integer nf,iA,iB,iC,iAm,iBm,iCm,islot,i
+      integer d_tr1(*),d_tr2(*),d_tr3(*)
       double precision fr(maxf)
       double precision w1,w2,ws,omega
       integer sym_abelian_axis
@@ -122,13 +123,37 @@ c
 c             first-order T amplitudes at this frequency
 c
               if (nodezero) write(LuOut,9431) omega
-              call ccsdt_qr_titer(axis,omega,
+c             The CCSDT-LR step keeps its converged T(1) for every
+c             frequency of the omega vector (slots 6*(k-1)+axis for
+c             +omega and 6*(k-1)+3+axis for -omega); copy them instead
+c             of solving again.
+c
+              islot = 0
+              do i = 1, anumfreq
+                if (abs(omega-afreq(i)).lt.1.0d-12) then
+                  islot = 6*(i-1)+axis
+                elseif ((afreq(i).ne.0.0d0).and.
+     1                  (abs(omega+afreq(i)).lt.1.0d-12)) then
+                  islot = 6*(i-1)+3+axis
+                endif
+              enddo
+              if (lineresp.and.(islot.gt.0)) then
+                if (nodezero) write(LuOut,9432)
+                call copyfile(d_tr1(islot),d_tw1(axis,ifr),
+     1               size_tr1(axis))
+                call copyfile(d_tr2(islot),d_tw2(axis,ifr),
+     2               size_tr2(axis))
+                call copyfile(d_tr3(islot),d_tw3(axis,ifr),
+     3               size_tr3(axis))
+              else
+                call ccsdt_qr_titer(axis,omega,
      1             d_f1,d_v2,d_d1,d_t1,d_t2,d_t3,
      2             d_tw1(1,ifr),d_tw2(1,ifr),d_tw3(1,ifr),
      3             k_f1_offset,k_v2_offset,k_d1_offset,
      4             k_t1_offset,k_t2_offset,k_t3_offset,
      5             k_tr1_offset,k_tr2_offset,k_tr3_offset,
      6             size_tr1,size_tr2,size_tr3)
+              endif
 c
 c             first-order Lambda amplitudes at this frequency
 c
@@ -180,6 +205,7 @@ c
       enddo ! frequency pair loop
 c
  9431 format(/,1x,'Frequency = ',f15.7,' / au')
+ 9432 format(1x,'Reusing converged CCSDT-LR T(1) amplitudes')
  9440 format(1x,A3,' axis ( ',A4,'symmetry)')
  9701 format(1x,'Skipping evaluation of hyperpolarizability by request')
  9702 format(/,1x,'CCSDT quadratic response: omega1 = ',f12.7,
