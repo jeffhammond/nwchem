@@ -823,9 +823,8 @@ c
               call createfile(filename,d_b0,1)
               call tce_zero(d_b0,1)
 c
-c             Lambda(0) [[[V,T],T],T]: the generated expression is not
-c             manifestly symmetric in the three T, so average over all
-c             orderings
+c             Lambda(0) [[[V,T],T],T], symmetrized over the orderings
+c             of the three perturbations
 c
               do p = 1, 6
               X = perm(1,p)
