@@ -386,11 +386,11 @@ c
       character*5 yr4filename(6) ! File name stub
       data yr4filename/'yr4x+','yr4y+','yr4z+','yr4x-','yr4y-','yr4z-'/
 !     RESPONSE AMPLITUDES
-      integer d_tr1(6)             ! SF handle for tr1 amplitudes
+      integer d_tr1(6*maxnumfreq)  ! SF handle for tr1 amplitudes
       integer l_tr1_offset(3)      ! Offset for tr1 file
       integer k_tr1_offset(3)      ! Offset for tr1 file
       integer size_tr1(3)          ! File size in doubles
-      integer d_tr2(6)             ! SF handle for tr2 amplitudes
+      integer d_tr2(6*maxnumfreq)  ! SF handle for tr2 amplitudes
       integer l_tr2_offset(3)      ! Offset for tr2 file
       integer k_tr2_offset(3)      ! Offset for tr2 file
       integer size_tr2(3)          ! File size in doubles
@@ -439,6 +439,8 @@ c
       integer omegasign
       integer dynfreq
       integer dynaxis
+      integer ifreq,isgn,islot
+      character*8 trstub
       integer axisA
       integer axisB
       integer axisC
@@ -2286,6 +2288,21 @@ c
      1          size_tr1(axis),axis,handle_tr1(axis+3),irrep_x)
             endif
             call gatoeaf(d_tr1(axis+3))
+c
+c           further frequencies of the omega vector: slots 6*(k-1)+axis
+c           (omega) and 6*(k-1)+3+axis (-omega)
+c
+            do ifreq = 2, anumfreq
+              do isgn = 0, 1
+                if ((isgn.eq.0).or.(afreq(ifreq).ne.0.0d0)) then
+                  islot = 6*(ifreq-1)+3*isgn+axis
+                  write(trstub,9815) 'u1',axis,2*(ifreq-1)+isgn
+                  call tce_filename(trstub,filename)
+                  call createfile(filename,d_tr1(islot),size_tr1(axis))
+                  call gatoeaf(d_tr1(islot))
+                endif
+              enddo
+            enddo
             if (nodezero.and.util_print('tr1',print_debug)) then
               write(LuOut,*)
               write(LuOut,9440) axisname(axis),irrepname
@@ -2461,6 +2478,17 @@ c
      1          size_tr2(axis),axis,handle_tr2(axis+3),irrep_x)
             endif
             call gatoeaf(d_tr2(axis+3))
+            do ifreq = 2, anumfreq
+              do isgn = 0, 1
+                if ((isgn.eq.0).or.(afreq(ifreq).ne.0.0d0)) then
+                  islot = 6*(ifreq-1)+3*isgn+axis
+                  write(trstub,9815) 'u2',axis,2*(ifreq-1)+isgn
+                  call tce_filename(trstub,filename)
+                  call createfile(filename,d_tr2(islot),size_tr2(axis))
+                  call gatoeaf(d_tr2(islot))
+                endif
+              enddo
+            enddo
             if (nodezero.and.util_print('tr2',print_debug)) then
               write(LuOut,*)
               write(LuOut,9440) axisname(axis),irrepname
@@ -10959,6 +10987,13 @@ c
         if (lineresp) then
           do axis = 3, 1, -1
           if (respaxis(axis)) then
+            do ifreq = anumfreq, 2, -1
+              do isgn = 1, 0, -1
+                if ((isgn.eq.0).or.(afreq(ifreq).ne.0.0d0)) then
+                  call deletefile(d_tr2(6*(ifreq-1)+3*isgn+axis))
+                endif
+              enddo
+            enddo
             call deletefile(d_tr2(axis))
             call deletefile(d_tr2(axis+3))
             if (.not.ma_pop_stack(l_tr2_offset(axis)))
@@ -10989,6 +11024,13 @@ c
         if (lineresp) then
           do axis = 3, 1, -1
           if (respaxis(axis)) then
+            do ifreq = anumfreq, 2, -1
+              do isgn = 1, 0, -1
+                if ((isgn.eq.0).or.(afreq(ifreq).ne.0.0d0)) then
+                  call deletefile(d_tr1(6*(ifreq-1)+3*isgn+axis))
+                endif
+              enddo
+            enddo
             call deletefile(d_tr1(axis))
             call deletefile(d_tr1(axis+3))
             if (.not.ma_pop_stack(l_tr1_offset(axis)))
@@ -11130,6 +11172,7 @@ c
 !
  9000 format(1x,A,' file size   = ',i16)
  9010 format(1x,A,' file name   = ',A)
+ 9815 format(A2,i1,i3.3)
  9090 format(1x,A,' file handle = ',i10)
  9020 format(1x,'Cpu & wall time / sec',2f15.1)
  9480 format(1x,'Cpu & wall time / sec for ',A,2f15.1)
