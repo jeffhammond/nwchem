@@ -570,7 +570,7 @@ c
         rr1 = ddotfile(d_yrr1(axis),d_yrr1(axis),size_yr1(axis))
         rr2 = ddotfile(d_yrr2(axis),d_yrr2(axis),size_yr2(axis))
         rr3 = ddotfile(d_yrr3(axis),d_yrr3(axis),size_yr3(axis))
-        residual = max(rr1,rr2,rr3)
+        residual = dsqrt(max(rr1,rr2,rr3))
         cpu=cpu+util_cpusec()
         wall=wall+util_wallsec()
         if (nodezero) write(LuOut,9420) iter,residual,cpu,wall

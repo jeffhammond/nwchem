@@ -441,7 +441,7 @@ c
         rr1 = ddotfile(d_yrr1(axis),d_yrr1(axis),size_yr1(axis))
         rr2 = ddotfile(d_yrr2(axis),d_yrr2(axis),size_yr2(axis))
 c
-        residual = max(rr1,rr2)
+        residual = dsqrt(max(rr1,rr2))
         cpu=cpu+util_cpusec()
         wall=wall+util_wallsec()
         if (nodezero) write(LuOut,9420) iter,residual,cpu,wall
@@ -452,7 +452,7 @@ c
           if (ampnorms) then
             rr1 = ddotfile(d_yr1(axis+dynaxis),d_yr1(axis+dynaxis),
      1                     size_yr1(axis))
-            rr1 = ddotfile(d_yr2(axis+dynaxis),d_yr2(axis+dynaxis),
+            rr2 = ddotfile(d_yr2(axis+dynaxis),d_yr2(axis+dynaxis),
      1                     size_yr2(axis))
             if (nodezero) then
               write(LuOut,9082) "Lambda(1) singles",rr1
