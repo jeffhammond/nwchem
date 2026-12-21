@@ -73,7 +73,7 @@ C     i2 ( h13 p10 p5 p6 )_ytrb + = 1 * Sum ( h3 h4 p1 ) * trb ( p1 p10 h3 h4 )_
       IF (int_mb(k_spin+h13b-1)+int_mb(k_spin+p10b-1) .eq. int_mb(k_spin
      &+p5b-1)+int_mb(k_spin+p6b-1)) THEN
       IF (ieor(int_mb(k_sym+h13b-1),ieor(int_mb(k_sym+p10b-1),ieor(int_m
-     &b(k_sym+p5b-1),int_mb(k_sym+p6b-1)))) .eq. ieor(irrep_y,irrep_trb)
+     &b(k_sym+p5b-1),int_mb(k_sym+p6b-1)))) .eq. ieor(irrep_y,irrep_tra)
      &) THEN
       dimc = int_mb(k_range+h13b-1) * int_mb(k_range+p10b-1) * int_mb(k_
      &range+p5b-1) * int_mb(k_range+p6b-1)
@@ -86,7 +86,7 @@ C     i2 ( h13 p10 p5 p6 )_ytrb + = 1 * Sum ( h3 h4 p1 ) * trb ( p1 p10 h3 h4 )_
       IF (int_mb(k_spin+p10b-1)+int_mb(k_spin+p1b-1) .eq. int_mb(k_spin+
      &h3b-1)+int_mb(k_spin+h4b-1)) THEN
       IF (ieor(int_mb(k_sym+p10b-1),ieor(int_mb(k_sym+p1b-1),ieor(int_mb
-     &(k_sym+h3b-1),int_mb(k_sym+h4b-1)))) .eq. irrep_trb) THEN
+     &(k_sym+h3b-1),int_mb(k_sym+h4b-1)))) .eq. irrep_tra) THEN
       CALL TCE_RESTRICTED_4(p10b,p1b,h3b,h4b,p10b_1,p1b_1,h3b_1,h4b_1)
       CALL TCE_RESTRICTED_6(h13b,h3b,h4b,p5b,p6b,p1b,h13b_2,h3b_2,h4b_2,
      &p5b_2,p6b_2,p1b_2)

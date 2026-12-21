@@ -71,7 +71,7 @@ C     i1 ( h13 p10 h11 h12 )_ytrbtrb + = -1/2 * Sum ( p5 p6 ) * trb ( p5 p6 h11 
      &+h11b-1)+int_mb(k_spin+h12b-1)) THEN
       IF (ieor(int_mb(k_sym+h13b-1),ieor(int_mb(k_sym+p10b-1),ieor(int_m
      &b(k_sym+h11b-1),int_mb(k_sym+h12b-1)))) .eq. ieor(irrep_y,ieor(irr
-     &ep_trb,irrep_trb))) THEN
+     &ep_tra,irrep_trb))) THEN
       dimc = int_mb(k_range+h13b-1) * int_mb(k_range+p10b-1) * int_mb(k_
      &range+h11b-1) * int_mb(k_range+h12b-1)
       IF (.not.MA_PUSH_GET(mt_dbl,dimc,'noname',l_c_sort,k_c_sort)) CALL

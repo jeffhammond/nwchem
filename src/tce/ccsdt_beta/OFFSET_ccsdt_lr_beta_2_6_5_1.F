@@ -27,7 +27,7 @@ C     i2 ( h13 p10 p5 p6 )_ytrb
       IF (int_mb(k_spin+h13b-1)+int_mb(k_spin+p10b-1) .eq. int_mb(k_spin
      &+p5b-1)+int_mb(k_spin+p6b-1)) THEN
       IF (ieor(int_mb(k_sym+h13b-1),ieor(int_mb(k_sym+p10b-1),ieor(int_m
-     &b(k_sym+p5b-1),int_mb(k_sym+p6b-1)))) .eq. ieor(irrep_y,irrep_trb)
+     &b(k_sym+p5b-1),int_mb(k_sym+p6b-1)))) .eq. ieor(irrep_y,irrep_tra)
      &) THEN
       IF ((.not.restricted).or.(int_mb(k_spin+h13b-1)+int_mb(k_spin+p10b
      &-1)+int_mb(k_spin+p5b-1)+int_mb(k_spin+p6b-1).ne.8)) THEN
@@ -51,7 +51,7 @@ C     i2 ( h13 p10 p5 p6 )_ytrb
       IF (int_mb(k_spin+h13b-1)+int_mb(k_spin+p10b-1) .eq. int_mb(k_spin
      &+p5b-1)+int_mb(k_spin+p6b-1)) THEN
       IF (ieor(int_mb(k_sym+h13b-1),ieor(int_mb(k_sym+p10b-1),ieor(int_m
-     &b(k_sym+p5b-1),int_mb(k_sym+p6b-1)))) .eq. ieor(irrep_y,irrep_trb)
+     &b(k_sym+p5b-1),int_mb(k_sym+p6b-1)))) .eq. ieor(irrep_y,irrep_tra)
      &) THEN
       IF ((.not.restricted).or.(int_mb(k_spin+h13b-1)+int_mb(k_spin+p10b
      &-1)+int_mb(k_spin+p5b-1)+int_mb(k_spin+p6b-1).ne.8)) THEN

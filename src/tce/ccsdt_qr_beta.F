@@ -392,9 +392,7 @@ c
       integer size_yr1(3),size_yr2(3),size_yr3(3)
       integer irrep_g
       parameter (irrep_g=0)
-      integer d_v0,nv2
-      integer ccsdt_qr_v2size
-      external ccsdt_qr_v2size
+      integer d_v0,nv2,l_v0o,k_v0o
       integer dc
       double precision omega,cpu,wall,residual,rr1,rr2,rr3
       double precision ddotfile
@@ -430,29 +428,33 @@ c
 c
 c     eta(1): the part of the Lambda(0) residual that is linear in the
 c     one-body operator, with the dipole in place of the Fock matrix
-c     and no two-electron integrals.  Valid for a totally symmetric
-c     perturbation (irrep_f is fixed at 0 in the generated routines).
+c     and no two-electron integrals.
+c     perturbation of any symmetry (ccsdt_eta* are copies of the
+c     ccsdt_lambda* routines with irrep_f replaced by irrep_o).
 c
-      nv2 = ccsdt_qr_v2size(k_v2_offset)
+      irrep_o=irrep_d
+      call ccsdt_qr_voffset(l_v0o,k_v0o,nv2)
       call tce_filename('qv0',filename)
       call createfile(filename,d_v0,nv2)
       call tce_zero(d_v0,nv2)
-      call ccsdt_lambda1(d_d1(axis),d_b1(axis),d_t1,d_t2,d_t3,d_v0,
+      call ccsdt_eta1(d_d1(axis),d_b1(axis),d_t1,d_t2,d_t3,d_v0,
      1     d_y1,d_y2,d_y3,k_d1_offset(axis),k_yr1_offset(axis),
-     2     k_t1_offset,k_t2_offset,k_t3_offset,k_v2_offset,
+     2     k_t1_offset,k_t2_offset,k_t3_offset,k_v0o,
      3     k_y1_offset,k_y2_offset,k_y3_offset)
-      call ccsdt_lambda2(d_d1(axis),d_b2(axis),d_t1,d_t2,d_t3,d_v0,
+      call ccsdt_eta2(d_d1(axis),d_b2(axis),d_t1,d_t2,d_t3,d_v0,
      1     d_y1,d_y2,d_y3,k_d1_offset(axis),k_yr2_offset(axis),
-     2     k_t1_offset,k_t2_offset,k_t3_offset,k_v2_offset,
+     2     k_t1_offset,k_t2_offset,k_t3_offset,k_v0o,
      3     k_y1_offset,k_y2_offset,k_y3_offset)
-      call ccsdt_lambda3(d_d1(axis),d_b3(axis),d_t1,d_t2,d_v0,
+      call ccsdt_eta3(d_d1(axis),d_b3(axis),d_t1,d_t2,d_v0,
      1     d_y1,d_y2,d_y3,k_d1_offset(axis),k_yr3_offset(axis),
-     2     k_t1_offset,k_t2_offset,k_v2_offset,
+     2     k_t1_offset,k_t2_offset,k_v0o,
      3     k_y1_offset,k_y2_offset,k_y3_offset)
       call reconcilefile(d_b1(axis),size_yr1(axis))
       call reconcilefile(d_b2(axis),size_yr2(axis))
       call reconcilefile(d_b3(axis),size_yr3(axis))
       call deletefile(d_v0)
+      if (.not.ma_pop_stack(l_v0o))
+     1  call errquit('ccsdt_qr_liter: ma',0,MA_ERR)
       irrep_y=irrep_g
       call ccsdt_y_tr1(d_f1,d_b1(axis),d_t1,d_t2,d_t3,
      1     d_tr1(axis),d_tr2(axis),d_tr3(axis),d_v2,
