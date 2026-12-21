@@ -1482,7 +1482,7 @@ C             i2 ( h2 p11 h10 p9 )_ytrat + = 2 * Sum ( h7 h8 p5 ) * t ( p5 p11 h
       CALL OFFSET_ccsdt_lr_beta_2_6_5_1(l_i2_offset,k_i2_offset,size_i2)
       CALL TCE_FILENAME('ccsdt_lr_beta_2_6_5_1_i2',filename)
       CALL CREATEFILE(filename,d_i2,size_i2)
-      CALL ccsdt_lr_beta_2_6_5_1(d_trb2,k_trb2_offset,d_y3,k_y3_offset,d
+      CALL ccsdt_lr_beta_2_6_5_1(d_tra2,k_tra2_offset,d_y3,k_y3_offset,d
      &_i2,k_i2_offset)
       CALL RECONCILEFILE(d_i2,size_i2)
       CALL ccsdt_lr_beta_2_6_5(d_trb2,k_trb2_offset,d_i2,k_i2_offset,d_i

@@ -109,12 +109,12 @@ C     i0 ( h4 h5 h6 p1 p2 p3 )_yto + = -1 * P( 3 ) * Sum ( h7 ) * o ( h7 p1 )_o 
       IF (.not.MA_PUSH_GET(mt_dbl,dimb,'noname',l_b,k_b)) CALL ERRQUIT('
      &ccsdt_lambda_o3_5',5,MA_ERR)
       IF ((h7b .le. p2b)) THEN
-      CALL GET_HASH_BLOCK(d_b,dbl_mb(k_b),dimb,int_mb(k_b_offset),(p3b_2
-     & - noab - 1 + nvab * (p2b_2 - noab - 1 + nvab * (h7b_2 - 1 + noab 
-     &* (h6b_2 - 1 + noab * (h5b_2 - 1 + noab * (h4b_2 - 1)))))))
-      CALL TCE_SORT_6(dbl_mb(k_b),dbl_mb(k_b_sort),int_mb(k_range+h4b-1)
-     &,int_mb(k_range+h5b-1),int_mb(k_range+h6b-1),int_mb(k_range+h7b-1)
-     &,int_mb(k_range+p2b-1),int_mb(k_range+p3b-1),6,5,3,2,1,4,1.0d0)
+      CALLGET_HASH_BLOCK(d_b,dbl_mb(k_b),dimb,int_mb(k_b_offset),(h7b_2-
+     &1+noab*(p3b_2-noab-1+nvab*(p2b_2-noab-1+nvab*(h6b_2-1+noab*(h5b_2-
+     &1+noab*(h4b_2-1)))))))
+      CALLTCE_SORT_6(dbl_mb(k_b),dbl_mb(k_b_sort),int_mb(k_range+h4b-1),
+     &int_mb(k_range+h5b-1),int_mb(k_range+h6b-1),int_mb(k_range+p2b-1),
+     &int_mb(k_range+p3b-1),int_mb(k_range+h7b-1),5,4,3,2,1,6,1.0d0)
       END IF
       IF (.not.MA_POP_STACK(l_b)) CALL ERRQUIT('ccsdt_lambda_o3_5',6,MA_
      &ERR)
