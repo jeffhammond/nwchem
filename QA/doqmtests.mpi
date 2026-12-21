@@ -229,6 +229,9 @@ let "myexit+=$?"
 ./runtests.mpi.unix procs $np tce_hyperpolar_ccsd_small
 ./runtests.mpi.unix procs $np tce_hyperpolar_ccsd_shg
 ./runtests.mpi.unix procs $np tce_hyperpolar_ccsd_eope
+# CCSDT quadratic response needs a build with CCSDTLR=1 CCSDTQ=1
+#./runtests.mpi.unix procs $np tce_hyperpolar_ccsdt_shg
+#./runtests.mpi.unix procs $np tce_hyperpolar_ccsdt_eope
 let "myexit+=$?"
 ./runtests.mpi.unix procs $np tce_eomsd_eomsol1
 let "myexit+=$?"
