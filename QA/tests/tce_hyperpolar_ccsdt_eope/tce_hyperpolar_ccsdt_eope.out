@@ -769,7 +769,7 @@ task tce energy
  CCSDT Quadratic Response
  Hyperpolarizability beta(-0.0656000; 0.0656000, 0.0000000)
  -----------------------------------------------
- beta(Z,Z,Z) =       -3.758568506 / au
+ beta(Z,Z,Z) =       -3.758586512 / au
  -----------------------------------------------
  Cpu & wall time / sec            1.5            1.5
 
