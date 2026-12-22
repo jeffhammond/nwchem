@@ -1229,8 +1229,7 @@ ccsdt_lr_beta_4_5_3_2.o\
 ccsdt_lr_beta_4_5_3_2_1.o\
 ccsdt_lr_beta_4_5_4.o\
 ccsdt_lr_beta_4_5_4_1.o\
-ccsdt_lr_beta_4_5_4_1_1.o\
-OFFSET_ccsdt_lr_beta_4_5_3_4_1.o
+ccsdt_lr_beta_4_5_4_1_1.o
 
 USES_BLAS = \
 OFFSET_ccsdt_lr_beta_1_1_1.F\
@@ -2455,8 +2454,7 @@ ccsdt_lr_beta_4_5_3_2.F\
 ccsdt_lr_beta_4_5_3_2_1.F\
 ccsdt_lr_beta_4_5_4.F\
 ccsdt_lr_beta_4_5_4_1.F\
-ccsdt_lr_beta_4_5_4_1_1.F\
-OFFSET_ccsdt_lr_beta_4_5_3_4_1.F
+ccsdt_lr_beta_4_5_4_1_1.F
 
 endif
 
