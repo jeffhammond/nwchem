@@ -48,9 +48,8 @@ Paper tables are in `#` comments. Logs from my runs are in `HANDOFF/logs/`:
 ## Test naming
 
 Tests were renamed after the runs: `chp`->`CHplus`, `oneill`->`okg`, `hf`->`HF`. The logs in
-`HANDOFF/logs/` carry the new file names but still contain the old `start` names inside; before
-installing one as a QA reference, rerun with the committed input or replace the old name in
-the log, and kermit run directories keep the old names.
+`HANDOFF/logs/` carry the new file names but contain the old `start` names inside; that is fine
+(start names need not match the test name). Kermit run directories keep the old names.
 
 ## Kermit state
 
