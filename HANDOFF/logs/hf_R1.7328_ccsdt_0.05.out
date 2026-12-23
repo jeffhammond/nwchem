@@ -1,0 +1,2731 @@
+ARMCI-MPI initialized with 1 process, MPI v3.1
+  Open MPI version       = 4.1.6
+  PROGRESS_THREAD        = DISABLED
+  EXPLICIT_NB_PROGRESS   = ENABLED
+  SHM_LIMIT              = UNLIMITED
+  WINDOW type used       = ALLOCATE
+  STRIDED_METHOD         = IOV
+  IOV_METHOD             = BATCHED
+  IOV_BATCHED_LIMIT      = UNLIMITED
+  RMA_ATOMICITY          = FALSE
+  NO_FLUSH_LOCAL         = FALSE
+  RMA_NOCHECK            = TRUE
+  MSG_BARRIER_SYNCS      = FALSE
+  USE_REQUEST_ATOMICS    = FALSE
+  FLUSH_REQUEST_ATOMICS  = FALSE
+  USE_RMA_REQUESTS       = TRUE
+  USE_ALLOC_SHM          = TRUE
+  DISABLE_SHM_ACC        = FALSE
+  USE_SAME_OP            = FALSE
+  ACCUMULATE_GRANULARITY = 1048576
+  RMA_ORDERING           = rar,raw,war,waw
+  IOV_CHECKS             = FALSE
+  SHR_BUF_METHOD         = NOGUARD
+  NONCOLLECTIVE_GROUPS   = FALSE
+  CACHE_RANK_TRANSLATION = TRUE
+  DEBUG_ALLOC            = FALSE
+
+  Warning: MPI_Win_allocate can lead to correctness issues.
+
+ argument  1 = l.nw
+  NWChem w/ OpenMP: maximum threads =    1
+
+
+
+============================== echo of input deck ==============================
+start ccsdt_ax_0.05
+echo
+memory stack 2000 mb heap 400 mb global 5000 mb
+geometry units bohr noautoz nocenter
+  symmetry c2v
+  F 0 0 0
+  H 0 0 1.7328
+end
+basis spherical
+  * library aug-cc-pvdz
+  F s
+    0.024962476007185014 1.0
+  F p
+    0.020825123595505615 1.0
+  F d
+    0.13127804878048782 1.0
+  H s
+    0.007249734426229508 1.0
+  H p
+    0.027346629986244837 1.0
+end
+scf
+  rhf
+  singlet
+  thresh 1e-11
+  tol2e 1e-14
+  maxiter 200
+end
+tce
+  freeze atomic
+  ccsdt
+  thresh 1e-12
+  maxiter 2000
+  io ga
+end
+set tce:lineresp T
+set tce:leftresp T
+set tce:respaxis T T T
+set tce:shgfreq 0.05
+task tce energy
+================================================================================
+
+
+                                         
+                                         
+
+
+             Northwest Computational Chemistry Package (NWChem) 7.3.1
+             --------------------------------------------------------
+
+
+                    Environmental Molecular Sciences Laboratory
+                       Pacific Northwest National Laboratory
+                                Richland, WA 99352
+
+                              Copyright (c) 1994-2025
+                       Pacific Northwest National Laboratory
+                            Battelle Memorial Institute
+
+             NWChem is an open-source computational chemistry package
+                        distributed under the terms of the
+                      Educational Community License (ECL) 2.0
+             A copy of the license is included with this distribution
+                              in the LICENSE.TXT file
+
+                                  ACKNOWLEDGMENT
+                                  --------------
+
+            This software and its documentation were developed at the
+            EMSL at Pacific Northwest National Laboratory, a multiprogram
+            national laboratory, operated for the U.S. Department of Energy
+            by Battelle under Contract Number DE-AC05-76RL01830. Support
+            for this work was provided by the Department of Energy Office
+            of Biological and Environmental Research, Office of Basic
+            Energy Sciences, and the Office of Advanced Scientific Computing.
+
+
+           Job information
+           ---------------
+
+    hostname        = oppenheimer
+    program         = /home/jehammond/NWChem/github_cint/bin/LINUX64/nwchem
+    date            = Tue Dec 22 20:21:21 2026
+
+    compiled        = Mon_Dec_21_23:27:35_2026
+    source          = /home/jehammond/NWChem/github
+    nwchem branch   = 7.3.1
+    nwchem revision = v7.2.0-beta1-1994-g1e4a9155ee
+    ga revision     = 5.9.2
+    use scalapack   = F
+    input           = l.nw
+    prefix          = ccsdt_ax_0.05.
+    data base       = ./ccsdt_ax_0.05.db
+    status          = startup
+    nproc           =        1
+    time left       =     -1s
+
+
+
+           Memory information
+           ------------------
+
+    heap     =     52428800 doubles =      400.0 Mbytes
+    stack    =    262143997 doubles =     2000.0 Mbytes
+    global   =    655360000 doubles =     5000.0 Mbytes (distinct from heap & stack)
+    total    =    969932797 doubles =     7400.0 Mbytes
+    verify   = yes
+    hardfail = no 
+
+
+           Directory information
+           ---------------------
+
+  0 permanent = .
+  0 scratch   = .
+
+
+
+
+                                NWChem Input Module
+                                -------------------
+
+
+ Turning off AUTOSYM since
+ SYMMETRY directive was detected!
+
+
+
+                             Geometry "geometry" -> ""
+                             -------------------------
+
+ Output coordinates in a.u. (scale by  1.000000000 to convert to a.u.)
+
+  No.       Tag          Charge          X              Y              Z
+ ---- ---------------- ---------- -------------- -------------- --------------
+    1 F                    9.0000     0.00000000     0.00000000     0.00000000
+    2 H                    1.0000     0.00000000     0.00000000     1.73280000
+
+      Atomic Mass 
+      ----------- 
+
+      F                 18.998400
+      H                  1.007825
+
+
+ Effective nuclear repulsion energy (a.u.)       5.1939058172
+
+            Nuclear Dipole moment (a.u.) 
+            ----------------------------
+        X                 Y               Z
+ ---------------- ---------------- ----------------
+     0.0000000000     0.0000000000     1.7328000000
+
+      Symmetry information
+      --------------------
+
+ Group name             C2v       
+ Group number             16
+ Group order               4
+ No. of unique centers     2
+
+      Symmetry unique atoms
+
+     1    2
+
+
+            XYZ format geometry
+            -------------------
+     2
+ geometry
+ F                     0.00000000     0.00000000     0.00000000
+ H                     0.00000000     0.00000000     0.91695834
+
+ ==============================================================================
+                                internuclear distances
+ ------------------------------------------------------------------------------
+       center one      |      center two      | atomic units |       a.u.
+ ------------------------------------------------------------------------------
+    2 H                |   1 F                |     1.73280  |     1.73280
+ ------------------------------------------------------------------------------
+                         number of included internuclear distances:          1
+ ==============================================================================
+
+
+
+
+
+ Summary of "ao basis" -> "" (spherical)
+ ------------------------------------------------------------------------------
+       Tag                 Description            Shells   Functions and Types
+ ---------------- ------------------------------  ------  ---------------------
+ F                       user specified              3        9   1s1p1d
+ H                       user specified              2        4   1s1p
+ *                        aug-cc-pvdz                 on all atoms 
+
+
+                      Basis "ao basis" -> "ao basis" (spherical)
+                      -----
+  F (Fluorine)
+  ------------
+            Exponent  Coefficients 
+       -------------- ---------------------------------------------------------
+  1 S  2.49624760E-02  1.000000
+
+  2 P  2.08251236E-02  1.000000
+
+  3 D  1.31278049E-01  1.000000
+
+  4 S  1.47100000E+04  0.000721
+  4 S  2.20700000E+03  0.005553
+  4 S  5.02800000E+02  0.028267
+  4 S  1.42600000E+02  0.106444
+  4 S  4.64700000E+01  0.286814
+  4 S  1.67000000E+01  0.448641
+  4 S  6.35600000E+00  0.264761
+  4 S  1.31600000E+00  0.015333
+
+  5 S  1.47100000E+04 -0.000165
+  5 S  2.20700000E+03 -0.001308
+  5 S  5.02800000E+02 -0.006495
+  5 S  1.42600000E+02 -0.026691
+  5 S  4.64700000E+01 -0.073690
+  5 S  1.67000000E+01 -0.170776
+  5 S  6.35600000E+00 -0.112327
+  5 S  1.31600000E+00  0.562814
+
+  6 S  3.89700000E-01  1.000000
+
+  7 S  9.86300000E-02  1.000000
+
+  8 P  2.26700000E+01  0.044878
+  8 P  4.97700000E+00  0.235718
+  8 P  1.34700000E+00  0.508521
+
+  9 P  3.47100000E-01  1.000000
+
+ 10 P  8.50200000E-02  1.000000
+
+ 11 D  1.64000000E+00  1.000000
+
+ 12 D  4.64000000E-01  1.000000
+
+  H (Hydrogen)
+  ------------
+            Exponent  Coefficients 
+       -------------- ---------------------------------------------------------
+  1 S  7.24973443E-03  1.000000
+
+  2 P  2.73466300E-02  1.000000
+
+  3 S  1.30100000E+01  0.019685
+  3 S  1.96200000E+00  0.137977
+  3 S  4.44600000E-01  0.478148
+
+  4 S  1.22000000E-01  1.000000
+
+  5 S  2.97400000E-02  1.000000
+
+  6 P  7.27000000E-01  1.000000
+
+  7 P  1.41000000E-01  1.000000
+
+
+
+ Summary of "ao basis" -> "ao basis" (spherical)
+ ------------------------------------------------------------------------------
+       Tag                 Description            Shells   Functions and Types
+ ---------------- ------------------------------  ------  ---------------------
+ F                  modified:user specified         12       32   5s4p3d
+ H                  modified:user specified          7       13   4s3p
+
+
+                                 NWChem SCF Module
+                                 -----------------
+
+
+
+  ao basis        = "ao basis"
+  functions       =    45
+  atoms           =     2
+  closed shells   =     5
+  open shells     =     0
+  charge          =   0.00
+  wavefunction    = RHF 
+  input vectors   = atomic
+  output vectors  = ./ccsdt_ax_0.05.movecs
+  use symmetry    = T
+  symmetry adapt  = T
+
+
+ Summary of "ao basis" -> "ao basis" (spherical)
+ ------------------------------------------------------------------------------
+       Tag                 Description            Shells   Functions and Types
+ ---------------- ------------------------------  ------  ---------------------
+ F                  modified:user specified         12       32   5s4p3d
+ H                  modified:user specified          7       13   4s3p
+
+
+      Symmetry analysis of basis
+      --------------------------
+
+        a1         22
+        a2          3
+        b1         10
+        b2         10
+
+
+ Forming initial guess at       0.1s
+
+
+      Superposition of Atomic Density Guess
+      -------------------------------------
+
+ Sum of atomic energies:         -99.88793214
+
+      Non-variational initial energy
+      ------------------------------
+
+ Total energy =     -99.872321
+ 1-e energy   =    -149.495038
+ 2-e energy   =      44.428811
+ HOMO         =      -0.654263
+ LUMO         =       0.005458
+
+
+      Symmetry analysis of molecular orbitals - initial
+      -------------------------------------------------
+
+
+ !! scf_movecs_sym_adapt:   26 vectors were symmetry contaminated
+
+  Symmetry fudging
+
+ !! scf_movecs_sym_adapt:   26 vectors were symmetry contaminated
+
+  Numbering of irreducible representations: 
+
+     1 a1          2 a2          3 b1          4 b2      
+
+  Orbital symmetries:
+
+     1 a1          2 a1          3 a1          4 b2          5 b1      
+     6 a1          7 a1          8 a1          9 b1         10 b2      
+    11 a1         12 b1         13 b2         14 a1         15 a1      
+
+
+ Starting SCF solution at       0.4s
+
+
+
+ ----------------------------------------------
+         Quadratically convergent ROHF
+
+ Convergence threshold     :          1.000E-11
+ Maximum no. of iterations :          200
+ Final Fock-matrix accuracy:          1.000E-14
+ ----------------------------------------------
+
+ Local filesystem for scratch_dir
+
+ Integral file          = ./ccsdt_ax_0.05.aoints.0
+ Record size in doubles =    65536    No. of integs per rec  =    43688
+ Max. records in memory =        8    Max. records in file   =  1680598
+ No. of bits per label  =        8    No. of bits per value  =       64
+
+
+ #quartets = 1.814D+04 #integrals = 1.248D+05 #direct =  0.0% #cached =100.0%
+
+
+              iter       energy          gnorm     gmax       time
+             ----- ------------------- --------- --------- --------
+                 1     -100.0088735271  7.21D-01  2.80D-01      0.6
+                 2     -100.0320771876  1.62D-01  6.57D-02      0.6
+                 3     -100.0336254471  1.43D-02  6.61D-03      0.6
+                 4     -100.0336424899  4.44D-05  2.02D-05      0.7
+                 5     -100.0336424901  1.94D-09  7.01D-10      0.8
+                 6     -100.0336424901  1.40D-12  3.93D-13      0.8
+
+
+       Final RHF  results 
+       ------------------ 
+
+         Total SCF energy =   -100.033642490121
+      One-electron energy =   -150.473246345933
+      Two-electron energy =     45.245698038638
+ Nuclear repulsion energy =      5.193905817175
+
+        Time for solution =      0.4s
+
+
+
+       Symmetry analysis of molecular orbitals - final
+       -----------------------------------------------
+
+  Numbering of irreducible representations: 
+
+     1 a1          2 a2          3 b1          4 b2      
+
+  Orbital symmetries:
+
+     1 a1          2 a1          3 a1          4 b2          5 b1      
+     6 a1          7 a1          8 b1          9 b2         10 a1      
+    11 b1         12 b2         13 a1         14 a1         15 a1      
+
+             Final eigenvalues
+             -----------------
+
+              1      
+    1  -26.3110
+    2   -1.6074
+    3   -0.7712
+    4   -0.6506
+    5   -0.6506
+    6    0.0076
+    7    0.0366
+    8    0.0499
+    9    0.0499
+   10    0.0555
+   11    0.0927
+   12    0.0927
+   13    0.0936
+   14    0.1221
+   15    0.2682
+
+                       ROHF Final Molecular Orbital Analysis
+                       -------------------------------------
+
+ Vector    2  Occ=2.000000D+00  E=-1.607437D+00  Symmetry=a1
+              MO Center=  6.8D-18,  6.8D-18,  1.1D-01, r^2= 3.7D-01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    11      0.487395  1 F  s                 12      0.470541  1 F  s          
+    37      0.201694  2 H  s          
+
+ Vector    3  Occ=2.000000D+00  E=-7.712313D-01  Symmetry=a1
+              MO Center= -8.3D-18, -5.3D-18,  9.3D-02, r^2= 5.8D-01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    16      0.562407  1 F  pz                37      0.409272  2 H  s          
+    19      0.268727  1 F  pz                12     -0.262071  1 F  s          
+
+ Vector    4  Occ=2.000000D+00  E=-6.506346D-01  Symmetry=b2
+              MO Center=  7.8D-32,  2.8D-17,  2.5D-02, r^2= 4.8D-01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    15      0.664561  1 F  py                18      0.447624  1 F  py         
+
+ Vector    5  Occ=2.000000D+00  E=-6.506346D-01  Symmetry=b1
+              MO Center= -2.0D-16, -6.0D-32,  2.5D-02, r^2= 4.8D-01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    14      0.664561  1 F  px                17      0.447624  1 F  px         
+
+ Vector    6  Occ=0.000000D+00  E= 7.632673D-03  Symmetry=a1
+              MO Center= -3.3D-13,  4.5D-14,  1.5D+00, r^2= 3.8D+01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     1      2.137870  1 F  s                 39     -1.751681  2 H  s          
+    33     -1.381488  2 H  s                 13      0.430979  1 F  s          
+    38     -0.384376  2 H  s                 36      0.271251  2 H  pz         
+    22      0.231224  1 F  pz         
+
+ Vector    7  Occ=0.000000D+00  E= 3.664704D-02  Symmetry=a1
+              MO Center=  1.1D-13, -9.7D-15,  1.0D+00, r^2= 3.3D+01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     1      8.152591  1 F  s                 39     -6.861558  2 H  s          
+    33     -1.471294  2 H  s                 36      1.444976  2 H  pz         
+     4      1.367795  1 F  pz                13      0.818004  1 F  s          
+    38     -0.487249  2 H  s                 22      0.279645  1 F  pz         
+    45      0.212303  2 H  pz         
+
+ Vector    8  Occ=0.000000D+00  E= 4.988091D-02  Symmetry=b1
+              MO Center= -3.1D-13, -2.5D-29, -6.2D-01, r^2= 2.0D+01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     2      1.663723  1 F  px                34     -0.651587  2 H  px         
+    20     -0.228600  1 F  px         
+
+ Vector    9  Occ=0.000000D+00  E= 4.988091D-02  Symmetry=b2
+              MO Center=  4.9D-30,  5.9D-14, -6.2D-01, r^2= 2.0D+01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     3      1.663723  1 F  py                35     -0.651587  2 H  py         
+    21     -0.228600  1 F  py         
+
+ Vector   10  Occ=0.000000D+00  E= 5.553250D-02  Symmetry=a1
+              MO Center=  6.4D-13, -1.1D-13, -1.5D+00, r^2= 2.1D+01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     1      3.224988  1 F  s                 39     -1.780002  2 H  s          
+     4     -1.407793  1 F  pz                36      1.360047  2 H  pz         
+    38     -1.112565  2 H  s                 13      0.987416  1 F  s          
+    33     -0.823223  2 H  s                 22      0.696568  1 F  pz         
+
+ Vector   11  Occ=0.000000D+00  E= 9.273730D-02  Symmetry=b1
+              MO Center= -7.2D-14,  1.3D-30,  8.9D-01, r^2= 1.8D+01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    34      3.188692  2 H  px                 2     -2.594078  1 F  px         
+    20     -0.436358  1 F  px                43      0.160695  2 H  px         
+
+ Vector   12  Occ=0.000000D+00  E= 9.273730D-02  Symmetry=b2
+              MO Center= -3.1D-31,  5.0D-15,  8.9D-01, r^2= 1.8D+01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    35      3.188692  2 H  py                 3     -2.594078  1 F  py         
+    21     -0.436358  1 F  py                44      0.160695  2 H  py         
+
+ Vector   13  Occ=0.000000D+00  E= 9.356540D-02  Symmetry=a1
+              MO Center=  2.3D-16, -6.1D-16,  2.1D-01, r^2= 1.9D+01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    39     -7.645965  2 H  s                  1      7.533541  1 F  s          
+     4      2.864158  1 F  pz                36     -1.368690  2 H  pz         
+    38     -1.187110  2 H  s                 13      0.993950  1 F  s          
+    22      0.944532  1 F  pz                33     -0.432824  2 H  s          
+     7      0.171721  1 F  d  0       
+
+ Vector   14  Occ=0.000000D+00  E= 1.220939D-01  Symmetry=a1
+              MO Center= -9.5D-15,  3.8D-16,  1.5D+00, r^2= 2.0D+01
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    39    -15.664327  2 H  s                  1     15.517505  1 F  s          
+    36      3.409032  2 H  pz                13      2.698200  1 F  s          
+    38     -1.622436  2 H  s                 33     -1.164577  2 H  s          
+     4      1.115624  1 F  pz                22      0.867335  1 F  pz         
+    45      0.354348  2 H  pz                19      0.181123  1 F  pz         
+
+ Vector   15  Occ=0.000000D+00  E= 2.681906D-01  Symmetry=a1
+              MO Center= -1.7D-14,  3.1D-15, -1.1D+00, r^2= 8.9D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    39     -8.762296  2 H  s                  1      8.460803  1 F  s          
+    38     -8.131733  2 H  s                 13      7.605403  1 F  s          
+    22      5.144759  1 F  pz                36      1.174247  2 H  pz         
+     7      0.821245  1 F  d  0              45      0.792556  2 H  pz         
+    33     -0.555456  2 H  s                  4      0.386947  1 F  pz         
+
+ Vector   16  Occ=0.000000D+00  E= 2.945079D-01  Symmetry=b1
+              MO Center= -1.5D-14, -1.9D-30,  2.1D-01, r^2= 7.4D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    20      2.241305  1 F  px                43     -1.061309  2 H  px         
+    34     -0.738900  2 H  px                 8     -0.529928  1 F  d  1       
+    17     -0.260902  1 F  px                14     -0.176758  1 F  px         
+
+ Vector   17  Occ=0.000000D+00  E= 2.945079D-01  Symmetry=b2
+              MO Center=  2.4D-31,  3.7D-15,  2.1D-01, r^2= 7.4D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    21      2.241305  1 F  py                44     -1.061309  2 H  py         
+    35     -0.738900  2 H  py                 6      0.529928  1 F  d -1       
+    18     -0.260902  1 F  py                15     -0.176758  1 F  py         
+
+ Vector   18  Occ=0.000000D+00  E= 3.010707D-01  Symmetry=a1
+              MO Center=  1.4D-15, -2.6D-16,  1.4D+00, r^2= 8.1D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    39     13.961248  2 H  s                  1    -12.267530  1 F  s          
+    13     -3.533536  1 F  s                  4     -1.836077  1 F  pz         
+    36     -1.561923  2 H  pz                45     -1.425944  2 H  pz         
+    38      0.873313  2 H  s                 22     -0.760307  1 F  pz         
+    33      0.533712  2 H  s                 16      0.225695  1 F  pz         
+
+ Vector   19  Occ=0.000000D+00  E= 4.279345D-01  Symmetry=b1
+              MO Center=  1.1D-15, -3.3D-32,  5.7D-01, r^2= 5.0D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    34      1.095169  2 H  px                43     -1.055409  2 H  px         
+     2     -0.930381  1 F  px                 8      0.475943  1 F  d  1       
+    20      0.454483  1 F  px                17      0.202501  1 F  px         
+
+ Vector   20  Occ=0.000000D+00  E= 4.279345D-01  Symmetry=b2
+              MO Center= -1.8D-32, -1.2D-18,  5.7D-01, r^2= 5.0D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    35      1.095169  2 H  py                44     -1.055409  2 H  py         
+     3     -0.930381  1 F  py                 6     -0.475943  1 F  d -1       
+    21      0.454483  1 F  py                18      0.202501  1 F  py         
+
+ Vector   21  Occ=0.000000D+00  E= 4.348947D-01  Symmetry=a2
+              MO Center=  2.7D-31, -3.2D-30,  4.1D-32, r^2= 3.9D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     5      1.051281  1 F  d -2       
+
+ Vector   22  Occ=0.000000D+00  E= 4.348947D-01  Symmetry=a1
+              MO Center=  1.3D-26,  2.7D-27,  9.8D-25, r^2= 3.9D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     9      1.051281  1 F  d  2       
+
+ Vector   23  Occ=0.000000D+00  E= 4.363495D-01  Symmetry=a1
+              MO Center= -2.0D-15,  4.3D-16,  5.3D-02, r^2= 6.9D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    39      8.726552  2 H  s                  1     -7.386404  1 F  s          
+    13     -7.205079  1 F  s                 38      4.772656  2 H  s          
+    36     -2.305432  2 H  pz                22     -1.900266  1 F  pz         
+    45     -1.207758  2 H  pz                 7      0.478668  1 F  d  0       
+    19     -0.452426  1 F  pz                33      0.369314  2 H  s          
+
+ Vector   24  Occ=0.000000D+00  E= 6.003045D-01  Symmetry=b1
+              MO Center=  1.6D-16, -4.7D-31, -8.5D-02, r^2= 4.8D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+    43      3.539479  2 H  px                20     -2.472250  1 F  px         
+     8      2.246974  1 F  d  1              17     -0.448003  1 F  px         
+    34      0.222892  2 H  px         
+
+
+ center of mass
+ --------------
+ x =   0.00000000 y =   0.00000000 z =   0.08729079
+
+ moments of inertia (a.u.)
+ ------------------
+           2.873650083945           0.000000000000           0.000000000000
+           0.000000000000           2.873650083945           0.000000000000
+           0.000000000000           0.000000000000           0.000000000000
+
+  Mulliken analysis of the total density
+  --------------------------------------
+
+    Atom       Charge   Shell Charges
+ -----------   ------   -------------------------------------------------------
+    1 F    9     9.37  -0.00  0.00  0.00  2.00  0.91  0.94  0.10  3.32  1.92  0.19  0.00 -0.01
+    2 H    1     0.63  -0.00 -0.00  0.68 -0.13 -0.00  0.10 -0.01
+
+       Multipole analysis of the density wrt the origin
+       ------------------------------------------------
+
+     L   x y z        total         open         nuclear
+     -   - - -        -----         ----         -------
+     0   0 0 0     -0.000000      0.000000     10.000000
+
+     1   1 0 0      0.000000      0.000000      0.000000
+     1   0 1 0     -0.000000      0.000000      0.000000
+     1   0 0 1      0.755938      0.000000      1.732800
+
+     2   2 0 0     -4.262082      0.000000      0.000000
+     2   1 1 0     -0.000000      0.000000      0.000000
+     2   1 0 1     -0.000000      0.000000      0.000000
+     2   0 2 0     -4.262082      0.000000      0.000000
+     2   0 1 1      0.000000      0.000000      0.000000
+     2   0 0 2     -2.372756      0.000000      3.002596
+
+
+ Parallel integral file used       3 records with       0 large values
+
+                   NWChem Extensible Many-Electron Theory Module
+                   ---------------------------------------------
+
+              ======================================================
+                   This portion of the program was automatically
+                  generated by a Tensor Contraction Engine (TCE).
+                  The development of this portion of the program
+                 and TCE was supported by US Department of Energy,
+                Office of Science, Office of Basic Energy Science.
+                      TCE is a product of Battelle and PNNL.
+              Please cite: S.Hirata, J.Phys.Chem.A 107, 9887 (2003).
+              ======================================================
+
+            General Information
+            -------------------
+      Number of processors :     1
+         Wavefunction type : Restricted Hartree-Fock
+          No. of electrons :    10
+           Alpha electrons :     5
+            Beta electrons :     5
+           No. of orbitals :    90
+            Alpha orbitals :    45
+             Beta orbitals :    45
+        Alpha frozen cores :     1
+         Beta frozen cores :     1
+     Alpha frozen virtuals :     0
+      Beta frozen virtuals :     0
+         Spin multiplicity : singlet 
+    Number of AO functions :    45
+       Number of AO shells :    19
+        Use of symmetry is : on 
+      Symmetry adaption is : on 
+         Schwarz screening : 0.10D-13
+
+          Correlation Information
+          -----------------------
+          Calculation type : Coupled-cluster singles, doubles, & triples                 
+   Perturbative correction : none                                                        
+            Max iterations :     2000
+        Residual threshold : 0.10D-11
+     T(0) DIIS level shift : 0.00D+00
+     L(0) DIIS level shift : 0.00D+00
+     T(1) DIIS level shift : 0.00D+00
+     L(1) DIIS level shift : 0.00D+00
+     T(R) DIIS level shift : 0.00D+00
+     T(I) DIIS level shift : 0.00D+00
+   CC-T/L Amplitude update :  5-th order DIIS
+    CC-LR Amplitude update :  5-th order DIIS
+                I/O scheme : Global Array Library
+        L-threshold :  0.10D-11
+        EOM-threshold :  0.10D-11
+ no EOMCCSD initial starts read in
+ TCE RESTART OPTIONS
+ READ_INT:   F
+ WRITE_INT:  F
+ READ_TA:    F
+ WRITE_TA:   F
+ READ_XA:    F
+ WRITE_XA:   F
+ READ_IN3:   F
+ WRITE_IN3:  F
+ SLICE:      F
+ D4D5:       F
+ quantumc:   F
+ qrotation:  F
+ pwtce:      F
+ qducc:      F
+ nacto:                         0
+ nrotv:                         0
+ nrot:                          0
+
+            Memory Information
+            ------------------
+          Available GA space size is     655357975 doubles
+          Available MA space size is     314570716 doubles
+
+ Maximum block size        20 doubles
+
+ tile_dim =     19
+
+ Block   Spin    Irrep     Size     Offset   Alpha
+ -------------------------------------------------
+   1    alpha     a1     2 doubles       0       1
+   2    alpha     b1     1 doubles       2       2
+   3    alpha     b2     1 doubles       3       3
+   4    beta      a1     2 doubles       4       1
+   5    beta      b1     1 doubles       6       2
+   6    beta      b2     1 doubles       7       3
+   7    alpha     a1    19 doubles       8       7
+   8    alpha     a2     3 doubles      27       8
+   9    alpha     b1     9 doubles      30       9
+  10    alpha     b2     9 doubles      39      10
+  11    beta      a1    19 doubles      48       7
+  12    beta      a2     3 doubles      67       8
+  13    beta      b1     9 doubles      70       9
+  14    beta      b2     9 doubles      79      10
+
+ Global array virtual files algorithm will be used
+
+ Parallel file system coherency ......... OK
+
+ SCF dipole moments / hartree & Debye
+ ------------------------------------
+   X        -0.0000000     -0.0000000
+   Y         0.0000000      0.0000000
+   Z         2.7096619      6.8873256
+ Total       2.7096619      6.8873256
+ ------------------------------------
+
+ Cpu & wall time / sec            0.0            0.0
+
+ X   axis ( b1  symmetry)
+ dipole file size   =              480
+ dipole file name   = ./ccsdt_ax_0.05.d1x
+
+ Y   axis ( b2  symmetry)
+ dipole file size   =              480
+ dipole file name   = ./ccsdt_ax_0.05.d1y
+
+ Z   axis ( a1  symmetry)
+ dipole file size   =              650
+ dipole file name   = ./ccsdt_ax_0.05.d1z
+ Local filesystem for scratch_dir
+
+ Integral file          = ./ccsdt_ax_0.05.aoints.0
+ Record size in doubles =    65536    No. of integs per rec  =    43688
+ Max. records in memory =        8    Max. records in file   =  1680598
+ No. of bits per label  =        8    No. of bits per value  =       64
+
+
+ #quartets = 1.814D+04 #integrals = 1.248D+05 #direct =  0.0% #cached =100.0%
+
+
+ Fock matrix recomputed
+ 1-e file size   =              650
+ 1-e file name   = ./ccsdt_ax_0.05.f1
+ Cpu & wall time / sec            0.2            0.2
+
+ tce_ao2e: fast2e=1
+ half-transformed integrals in memory
+
+ 2-e (intermediate) file size =         8930250
+ 2-e (intermediate) file name = ./ccsdt_ax_0.05.v2i
+ Cpu & wall time / sec            2.0            2.0
+
+ tce_mo2e: fast2e=1
+ 2-e integrals stored in memory
+
+ 2-e file size   =          1484181
+ 2-e file name   = ./ccsdt_ax_0.05.v2
+ Cpu & wall time / sec            2.0            2.0
+ T1-number-of-tasks                    3
+
+ t1 file size   =               56
+ t1 file name   = ./ccsdt_ax_0.05.t1
+ t1 file handle =       -998
+ T2-number-of-boxes                   54
+
+ t2 file size   =            11034
+ t2 file name   = ./ccsdt_ax_0.05.t2
+ t2 file handle =       -980
+
+ t3 file size   =          1195214
+ t3 file name   = ./ccsdt_ax_0.05.t3
+
+ CCSDT iterations
+ --------------------------------------------------------
+ Iter          Residuum       Correlation     Cpu    Wall
+ --------------------------------------------------------
+    1   0.4692286808405  -0.2227396099721     7.3     7.3
+    2   0.0835390205842  -0.2215385769692     7.4     7.4
+    3   0.0721790947477  -0.2305884454023     8.1     8.1
+    4   0.0308220141199  -0.2294216736680     9.1     9.1
+    5   0.0247649009265  -0.2310444360840     8.8     8.8
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6   0.0034180990455  -0.2309651508075     8.8     8.8
+    7   0.0016437138199  -0.2308660802603     9.2     9.2
+    8   0.0010857309366  -0.2308736559943     8.9     8.9
+    9   0.0006992955572  -0.2308786848472     9.4     9.4
+   10   0.0005627382727  -0.2308817565827     9.3     9.3
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11   0.0000673873219  -0.2308841999671     8.8     8.8
+   12   0.0000310490466  -0.2308839193084     8.5     8.5
+   13   0.0000226688630  -0.2308846897297     8.9     8.9
+   14   0.0000189979953  -0.2308847700348     9.2     9.2
+   15   0.0000162458704  -0.2308848525742     8.8     8.8
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16   0.0000010665205  -0.2308849385496     8.2     8.2
+   17   0.0000005184490  -0.2308848870954     9.0     9.0
+   18   0.0000003878116  -0.2308848909464     9.1     9.1
+   19   0.0000002993913  -0.2308848897419     8.7     8.7
+   20   0.0000002695442  -0.2308848909877     8.3     8.3
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21   0.0000000276304  -0.2308848910037     8.8     8.8
+   22   0.0000000143225  -0.2308848911113     8.8     8.8
+   23   0.0000000098062  -0.2308848913520     8.3     8.3
+   24   0.0000000087282  -0.2308848914416     8.4     8.4
+   25   0.0000000076355  -0.2308848914489     9.0     9.0
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26   0.0000000005109  -0.2308848915047     9.2     9.2
+   27   0.0000000002368  -0.2308848914776     8.7     8.7
+   28   0.0000000001707  -0.2308848914795     8.3     8.3
+   29   0.0000000001374  -0.2308848914784     8.6     8.6
+   30   0.0000000001284  -0.2308848914790     8.8     8.8
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31   0.0000000000147  -0.2308848914788     8.5     8.5
+   32   0.0000000000082  -0.2308848914789     8.6     8.6
+   33   0.0000000000059  -0.2308848914790     8.7     8.7
+   34   0.0000000000052  -0.2308848914791     8.9     8.9
+   35   0.0000000000047  -0.2308848914791     8.7     8.7
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36   0.0000000000003  -0.2308848914791     8.4     8.4
+ --------------------------------------------------------
+ Iterations converged
+ CCSDT correlation energy / hartree =        -0.230884891479098
+ CCSDT total energy / hartree       =      -100.264527381600317
+
+ Singles contributions
+
+ Doubles contributions
+
+ CCSDT Lambda iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0664060593375    26.6    26.6
+    2          0.2076863836117    28.1    28.1
+    3          0.0656649962979    27.5    27.5
+    4          0.0359996981863    27.5    27.5
+    5          0.0212173350186    29.2    29.2
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0055673268584    27.9    27.9
+    7          0.0027925979664    27.5    27.5
+    8          0.0013670678225    30.4    30.4
+    9          0.0008463940296    30.0    30.0
+   10          0.0005603168613    26.7    26.7
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0000774402568    28.9    28.9
+   12          0.0000380661122    27.7    27.7
+   13          0.0000257805200    26.8    26.8
+   14          0.0000203120829    26.8    26.8
+   15          0.0000171248559    26.7    26.7
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000012874006    26.1    26.1
+   17          0.0000006419158    25.4    25.4
+   18          0.0000004593954    26.5    26.5
+   19          0.0000003856197    26.9    26.9
+   20          0.0000003428120    27.7    27.7
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000000267027    29.4    29.4
+   22          0.0000000133207    29.7    29.7
+   23          0.0000000091566    28.1    28.1
+   24          0.0000000075007    27.1    27.1
+   25          0.0000000066055    25.5    25.5
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000005789    25.3    25.3
+   27          0.0000000002519    26.1    26.1
+   28          0.0000000001782    26.3    26.3
+   29          0.0000000001548    26.3    26.3
+   30          0.0000000001438    25.6    25.6
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000000125    25.9    25.9
+   32          0.0000000000066    26.2    26.2
+   33          0.0000000000046    25.2    25.2
+   34          0.0000000000038    25.8    25.8
+   35          0.0000000000033    26.3    26.3
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000003    25.7    25.7
+ ---------------------------------------------
+ Iterations converged
+
+ CCSDT dipole moments / hartree & Debye
+ ------------------------------------
+   X        -0.0000000     -0.0000000
+   Y         0.0000000      0.0000000
+   Z         2.7649305      7.0278054
+ Total       2.7649305      7.0278054
+ ------------------------------------
+
+ X   axis ( b1  symmetry)
+
+ Frequency =       0.0000000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.5667037518026    16.6    16.6
+    2          0.6274179744733    16.6    16.6
+    3          0.5151389526286    16.6    16.6
+    4          0.1808739094799    16.8    16.8
+    5          0.1557113526502    17.0    17.0
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0723219604154    17.1    17.1
+    7          0.0269804809646    17.2    17.2
+    8          0.0218661768762    17.2    17.2
+    9          0.0104265776746    17.1    17.1
+   10          0.0092496856330    17.2    17.2
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0015090496916    17.0    17.0
+   12          0.0008862658306    17.1    17.1
+   13          0.0006292516622    16.9    16.9
+   14          0.0005013385924    16.8    16.8
+   15          0.0004075237695    16.6    16.6
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000484268255    16.3    16.3
+   17          0.0000234102293    16.1    16.1
+   18          0.0000172097322    17.0    17.0
+   19          0.0000120708825    16.5    16.5
+   20          0.0000099886181    16.4    16.4
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000015603915    16.3    16.3
+   22          0.0000009342850    16.1    16.1
+   23          0.0000006261707    16.5    16.5
+   24          0.0000005223826    16.5    16.5
+   25          0.0000004295708    16.5    16.5
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000624389    16.9    16.9
+   27          0.0000000289602    16.4    16.4
+   28          0.0000000219523    16.8    16.8
+   29          0.0000000158034    16.6    16.6
+   30          0.0000000137083    16.8    16.8
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000021507    16.5    16.5
+   32          0.0000000012886    16.8    16.8
+   33          0.0000000008808    17.1    17.1
+   34          0.0000000007481    17.3    17.3
+   35          0.0000000006356    16.7    16.7
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000945    17.1    17.1
+   37          0.0000000000433    17.0    17.0
+   38          0.0000000000334    17.0    17.0
+   39          0.0000000000258    17.0    17.0
+   40          0.0000000000237    17.3    17.3
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000034    17.0    17.0
+   42          0.0000000000020    16.8    16.8
+   43          0.0000000000013    16.5    16.5
+   44          0.0000000000011    17.4    17.4
+   45          0.0000000000010    16.8    16.8
+ MICROCYCLE DIIS UPDATE:                   45                    5
+   46          0.0000000000002    16.9    16.9
+ ---------------------------------------------
+ Iterations converged
+
+ Y   axis ( b2  symmetry)
+
+ Frequency =       0.0000000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.5667037518026    16.5    16.5
+    2          0.6274179744733    16.3    16.3
+    3          0.5151389526286    16.7    16.7
+    4          0.1808739094799    16.5    16.5
+    5          0.1557113526502    16.5    16.5
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0723219604154    17.1    17.1
+    7          0.0269804809646    17.3    17.3
+    8          0.0218661768762    17.2    17.2
+    9          0.0104265776746    16.7    16.7
+   10          0.0092496856330    17.2    17.2
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0015090496916    17.0    17.0
+   12          0.0008862658306    17.0    17.0
+   13          0.0006292516622    17.0    17.0
+   14          0.0005013385924    16.5    16.5
+   15          0.0004075237695    16.8    16.8
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000484268255    16.6    16.6
+   17          0.0000234102293    16.6    16.6
+   18          0.0000172097322    16.7    16.7
+   19          0.0000120708825    16.6    16.6
+   20          0.0000099886181    16.4    16.4
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000015603915    16.8    16.8
+   22          0.0000009342850    16.4    16.4
+   23          0.0000006261707    17.2    17.2
+   24          0.0000005223826    16.8    16.8
+   25          0.0000004295708    16.8    16.8
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000624389    17.1    17.1
+   27          0.0000000289602    16.7    16.7
+   28          0.0000000219523    17.0    17.0
+   29          0.0000000158034    16.9    16.9
+   30          0.0000000137083    17.4    17.4
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000021507    16.8    16.8
+   32          0.0000000012886    16.9    16.9
+   33          0.0000000008808    17.1    17.1
+   34          0.0000000007481    16.9    16.9
+   35          0.0000000006356    17.0    17.0
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000945    17.1    17.1
+   37          0.0000000000433    16.9    16.9
+   38          0.0000000000334    17.2    17.2
+   39          0.0000000000258    16.9    16.9
+   40          0.0000000000237    17.2    17.2
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000034    17.2    17.2
+   42          0.0000000000020    17.2    17.2
+   43          0.0000000000013    16.9    16.9
+   44          0.0000000000011    17.2    17.2
+   45          0.0000000000010    17.2    17.2
+ MICROCYCLE DIIS UPDATE:                   45                    5
+   46          0.0000000000002    17.5    17.5
+ ---------------------------------------------
+ Iterations converged
+
+ Z   axis ( a1  symmetry)
+
+ Frequency =       0.0000000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.6025453429001    16.8    16.8
+    2          0.7348281277240    17.1    17.1
+    3          0.6064445867017    17.1    17.1
+    4          0.1887511796122    17.3    17.3
+    5          0.1669248782973    17.7    17.7
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0607383923638    17.6    17.6
+    7          0.0240870701555    17.6    17.6
+    8          0.0150729725127    18.0    18.0
+    9          0.0085780673870    17.5    17.5
+   10          0.0062240072073    18.0    18.0
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0008296733404    17.7    17.7
+   12          0.0004829295057    17.4    17.4
+   13          0.0003426297730    17.7    17.7
+   14          0.0002826986066    18.0    18.0
+   15          0.0002322801021    17.5    17.5
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000197286570    18.2    18.2
+   17          0.0000090766714    18.1    18.1
+   18          0.0000063960759    17.9    17.9
+   19          0.0000050490263    17.8    17.8
+   20          0.0000044242402    17.4    17.4
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000004204745    17.2    17.2
+   22          0.0000002355057    17.8    17.8
+   23          0.0000001562940    17.6    17.6
+   24          0.0000001267714    17.4    17.4
+   25          0.0000001037947    19.0    19.0
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000116388    18.6    18.6
+   27          0.0000000053867    18.4    18.4
+   28          0.0000000038696    18.6    18.6
+   29          0.0000000031637    17.8    17.8
+   30          0.0000000028292    17.7    17.7
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000002685    17.7    17.7
+   32          0.0000000001559    17.7    17.7
+   33          0.0000000001090    17.6    17.6
+   34          0.0000000000905    17.7    17.7
+   35          0.0000000000778    17.6    17.6
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000080    17.5    17.5
+   37          0.0000000000037    18.2    18.2
+   38          0.0000000000026    18.8    18.8
+   39          0.0000000000022    17.7    17.7
+   40          0.0000000000020    17.6    17.6
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000002    17.7    17.7
+ ---------------------------------------------
+ Iterations converged
+
+ CCSDT Linear Response polarizability / au 
+ Frequency  =       0.0000000 / au
+ Wavelength =        Infinity / nm
+ -------------------------------------------------------|-----------------------------------------------
+                     atomic units (bohr^3)              |                   angstroms^3           
+                  X              Y              Z       |             X              Y              Z
+ -------------------------------------------------------|-----------------------------------------------
+ X            5.2370800     -0.0000000     -0.0000000   |      0.7760554     -0.0000000     -0.0000000
+ Y           -0.0000000      5.2370800     -0.0000000   |     -0.0000000      0.7760554     -0.0000000
+ Z           -0.0000000     -0.0000000      6.4008019   |     -0.0000000     -0.0000000      0.9485012
+ -------------------------------------------------------|-----------------------------------------------
+ Eigs =       5.2370800      5.2370800      6.4008019   |      0.7760554      0.7760554      0.9485012
+ Isotropic   =               5.6249873                  |                     0.8335373
+ Anisotropic =               1.1637218                  |                     0.1724458
+ -------------------------------------------------------|-----------------------------------------------
+ Cpu & wall time / sec         3820.4         3820.4
+
+ CCSDT quadratic response: omega1 =    0.0500000, omega2 =    0.0500000, -omega_sigma =   -0.1000000
+
+ X   axis ( b1  symmetry)
+
+ Frequency =      -0.1000000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.5667037518026    13.8    13.8
+    2          0.6774672119780    13.6    13.6
+    3          0.5546592258055    13.6    13.6
+    4          0.1334587594990    14.3    14.3
+    5          0.1723232242831    15.0    15.0
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0497466199756    14.9    14.9
+    7          0.0216714982050    14.7    14.7
+    8          0.0173142086363    14.6    14.6
+    9          0.0126360056657    14.9    14.9
+   10          0.0117484166740    15.2    15.2
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0008356336724    15.1    15.1
+   12          0.0004902702990    14.9    14.9
+   13          0.0004343968518    14.9    14.9
+   14          0.0004241967513    15.6    15.6
+   15          0.0004255156049    15.4    15.4
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000186266698    15.4    15.4
+   17          0.0000088374903    15.0    15.0
+   18          0.0000075766617    15.2    15.2
+   19          0.0000067472064    15.3    15.3
+   20          0.0000067847405    15.5    15.5
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000004326737    14.7    14.7
+   22          0.0000002469157    16.0    16.0
+   23          0.0000002022404    15.9    15.9
+   24          0.0000002024426    15.4    15.4
+   25          0.0000002058840    15.6    15.6
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000120246    15.8    15.8
+   27          0.0000000057276    15.2    15.2
+   28          0.0000000048941    14.8    14.8
+   29          0.0000000044292    15.1    15.1
+   30          0.0000000045347    15.1    15.1
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000002895    15.0    15.0
+   32          0.0000000001652    15.1    15.1
+   33          0.0000000001309    15.0    15.0
+   34          0.0000000001305    14.7    14.7
+   35          0.0000000001319    14.8    14.8
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000086    14.7    14.7
+   37          0.0000000000042    15.3    15.3
+   38          0.0000000000036    15.2    15.2
+   39          0.0000000000033    14.6    14.6
+   40          0.0000000000034    14.7    14.7
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000002    14.7    14.7
+ ---------------------------------------------
+ Iterations converged
+ Forming RHS
+ Cpu & wall time / sec           49.6           49.6
+
+ CCSDT-YR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0433218837031    20.9    20.9
+    2          1.4194048997980    20.7    20.7
+    3          0.5342800630834    20.9    20.9
+    4          0.3505297877689    21.6    21.6
+    5          0.1806843184521    22.0    22.0
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0872064296317    22.3    22.3
+    7          0.0562133406860    22.7    22.7
+    8          0.0355144068978    22.6    22.6
+    9          0.0264070702562    22.3    22.3
+   10          0.0169246439411    22.3    22.3
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0029296339748    22.5    22.5
+   12          0.0015741058799    22.7    22.7
+   13          0.0010637374055    22.4    22.4
+   14          0.0008040670820    22.5    22.5
+   15          0.0006505215464    22.2    22.2
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0001148167939    22.5    22.5
+   17          0.0000684044704    22.8    22.8
+   18          0.0000444851276    22.8    22.8
+   19          0.0000329742919    22.6    22.6
+   20          0.0000243086866    22.1    22.1
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000055684525    22.4    22.4
+   22          0.0000026118858    22.5    22.5
+   23          0.0000018251729    22.9    22.9
+   24          0.0000014148320    22.9    22.9
+   25          0.0000012368420    22.7    22.7
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000002692284    19.1    19.1
+   27          0.0000001736962    18.6    18.6
+   28          0.0000001145036    18.3    18.3
+   29          0.0000000857076    20.8    20.8
+   30          0.0000000636320    20.0    20.0
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000111501    19.3    19.3
+   32          0.0000000046775    17.5    17.5
+   33          0.0000000031216    18.3    18.3
+   34          0.0000000025533    22.0    22.0
+   35          0.0000000023840    16.2    16.2
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000004615    16.0    16.0
+   37          0.0000000003160    16.0    16.0
+   38          0.0000000002246    15.9    15.9
+   39          0.0000000001821    16.2    16.2
+   40          0.0000000001576    16.0    16.0
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000181    16.0    16.0
+   42          0.0000000000077    16.5    16.5
+   43          0.0000000000048    17.6    17.6
+   44          0.0000000000040    17.6    17.6
+   45          0.0000000000037    17.7    17.7
+ MICROCYCLE DIIS UPDATE:                   45                    5
+   46          0.0000000000008    17.6    17.6
+ ---------------------------------------------
+ Iterations converged
+
+ Y   axis ( b2  symmetry)
+
+ Frequency =      -0.1000000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.5667037518026    11.4    11.4
+    2          0.6774672119780    11.6    11.6
+    3          0.5546592258055    11.8    11.8
+    4          0.1334587594990    11.4    11.4
+    5          0.1723232242831    12.0    12.0
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0497466199756    11.9    11.9
+    7          0.0216714982050    12.1    12.1
+    8          0.0173142086363    11.9    11.9
+    9          0.0126360056657    11.8    11.8
+   10          0.0117484166740    11.8    11.8
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0008356336724    11.3    11.3
+   12          0.0004902702990    11.3    11.3
+   13          0.0004343968518    11.3    11.3
+   14          0.0004241967513    11.5    11.5
+   15          0.0004255156049    11.3    11.3
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000186266698    11.6    11.6
+   17          0.0000088374903    11.4    11.4
+   18          0.0000075766617    11.5    11.5
+   19          0.0000067472064    11.5    11.5
+   20          0.0000067847405    11.7    11.7
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000004326737    11.7    11.7
+   22          0.0000002469157    11.2    11.2
+   23          0.0000002022404    11.1    11.1
+   24          0.0000002024426    11.3    11.3
+   25          0.0000002058840    11.3    11.3
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000120246    11.1    11.1
+   27          0.0000000057276    11.3    11.3
+   28          0.0000000048941    11.3    11.3
+   29          0.0000000044292    11.3    11.3
+   30          0.0000000045347    10.1    10.1
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000002895     9.2     9.2
+   32          0.0000000001652     9.0     9.0
+   33          0.0000000001309     9.0     9.0
+   34          0.0000000001305     9.0     9.0
+   35          0.0000000001319     9.0     9.0
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000086     9.0     9.0
+   37          0.0000000000042     9.0     9.0
+   38          0.0000000000036     9.0     9.0
+   39          0.0000000000033     9.2     9.2
+   40          0.0000000000034     9.3     9.3
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000002     9.8     9.8
+ ---------------------------------------------
+ Iterations converged
+ Forming RHS
+ Cpu & wall time / sec           31.3           31.3
+
+ CCSDT-YR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0433218837031    13.3    13.3
+    2          1.4194048997980    13.1    13.1
+    3          0.5342800630834    13.3    13.3
+    4          0.3505297877689    13.5    13.5
+    5          0.1806843184521    13.4    13.4
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0872064296317    14.1    14.1
+    7          0.0562133406860    14.0    14.0
+    8          0.0355144068978    13.8    13.8
+    9          0.0264070702562    14.1    14.1
+   10          0.0169246439411    14.3    14.3
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0029296339748    14.5    14.5
+   12          0.0015741058799    13.9    13.9
+   13          0.0010637374055    14.0    14.0
+   14          0.0008040670820    14.5    14.5
+   15          0.0006505215464    14.1    14.1
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0001148167939    14.1    14.1
+   17          0.0000684044704    13.5    13.5
+   18          0.0000444851276    14.0    14.0
+   19          0.0000329742919    14.1    14.1
+   20          0.0000243086866    14.3    14.3
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000055684525    14.6    14.6
+   22          0.0000026118858    14.3    14.3
+   23          0.0000018251729    13.7    13.7
+   24          0.0000014148320    13.9    13.9
+   25          0.0000012368420    13.7    13.7
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000002692284    13.7    13.7
+   27          0.0000001736962    13.5    13.5
+   28          0.0000001145036    14.1    14.1
+   29          0.0000000857076    14.1    14.1
+   30          0.0000000636320    14.3    14.3
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000111501    14.2    14.2
+   32          0.0000000046775    14.4    14.4
+   33          0.0000000031216    14.0    14.0
+   34          0.0000000025533    15.0    15.0
+   35          0.0000000023840    14.6    14.6
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000004615    14.7    14.7
+   37          0.0000000003160    14.8    14.8
+   38          0.0000000002246    14.4    14.4
+   39          0.0000000001821    15.3    15.3
+   40          0.0000000001576    13.5    13.5
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000181    15.7    15.7
+   42          0.0000000000077    15.8    15.8
+   43          0.0000000000048    14.3    14.3
+   44          0.0000000000040    14.9    14.9
+   45          0.0000000000037    15.4    15.4
+ MICROCYCLE DIIS UPDATE:                   45                    5
+   46          0.0000000000008    14.9    14.9
+ ---------------------------------------------
+ Iterations converged
+
+ Z   axis ( a1  symmetry)
+
+ Frequency =      -0.1000000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.6025453429001    10.4    10.4
+    2          0.7915552369220     9.9     9.9
+    3          0.6483131110118     9.9     9.9
+    4          0.1517801880994    10.1    10.1
+    5          0.2023975484462    10.0    10.0
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0488612214396    10.3    10.3
+    7          0.0234042267040    10.2    10.2
+    8          0.0164655612679    10.4    10.4
+    9          0.0132504982968    10.2    10.2
+   10          0.0116344031810    10.5    10.5
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0006172384472    10.8    10.8
+   12          0.0003812036963    10.3    10.3
+   13          0.0003373270543    12.1    12.1
+   14          0.0003322242291    12.1    12.1
+   15          0.0003329017361    11.8    11.8
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000109780236    10.2    10.2
+   17          0.0000054521998    10.4    10.4
+   18          0.0000045446682     9.9     9.9
+   19          0.0000045028091    10.3    10.3
+   20          0.0000047158818    10.2    10.2
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000002149001    10.3    10.3
+   22          0.0000001300308    10.4    10.4
+   23          0.0000001127300    10.0    10.0
+   24          0.0000001101412    10.2    10.2
+   25          0.0000001107862    10.0    10.0
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000043128    10.1    10.1
+   27          0.0000000020610    10.5    10.5
+   28          0.0000000016805    10.3    10.3
+   29          0.0000000016744    10.2    10.2
+   30          0.0000000017802    10.2    10.2
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000000906    10.5    10.5
+   32          0.0000000000564    10.3    10.3
+   33          0.0000000000504    10.3    10.3
+   34          0.0000000000506    10.3    10.3
+   35          0.0000000000530    10.8    10.8
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000020     9.9     9.9
+   37          0.0000000000009    10.1    10.1
+ ---------------------------------------------
+ Iterations converged
+ Forming RHS
+ Cpu & wall time / sec           32.4           32.4
+
+ CCSDT-YR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0808190093887    13.3    13.3
+    2          1.5952621473882    13.5    13.5
+    3          0.5920709324206    13.2    13.2
+    4          0.3562478457787    13.3    13.3
+    5          0.1682937275124    13.4    13.4
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0589290030746    13.5    13.5
+    7          0.0300596943651    13.5    13.5
+    8          0.0183194775778    13.4    13.4
+    9          0.0119747407621    13.5    13.5
+   10          0.0079108664798    13.4    13.4
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0011036355115    13.8    13.8
+   12          0.0005813617969    14.4    14.4
+   13          0.0004204840214    15.0    15.0
+   14          0.0003373214533    14.7    14.7
+   15          0.0002939317726    14.9    14.9
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000311565430    15.4    15.4
+   17          0.0000159824490    14.7    14.7
+   18          0.0000106519439    15.2    15.2
+   19          0.0000084923447    15.1    15.1
+   20          0.0000074676207    14.4    14.4
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000009078069    15.6    15.6
+   22          0.0000004299672    14.9    14.9
+   23          0.0000003059703    15.1    15.1
+   24          0.0000002451889    15.4    15.4
+   25          0.0000002188250    14.9    14.9
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000250745    15.7    15.7
+   27          0.0000000133141    14.8    14.8
+   28          0.0000000089067    14.7    14.7
+   29          0.0000000070918    15.0    15.0
+   30          0.0000000062842    15.5    15.5
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000008150    15.5    15.5
+   32          0.0000000004127    15.5    15.5
+   33          0.0000000003155    14.9    14.9
+   34          0.0000000002748    15.5    15.5
+   35          0.0000000002599    15.3    15.3
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000233    15.1    15.1
+   37          0.0000000000122    15.1    15.1
+   38          0.0000000000081    15.8    15.8
+   39          0.0000000000065    15.7    15.7
+   40          0.0000000000058    14.8    14.8
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000008    16.3    16.3
+ ---------------------------------------------
+ Iterations converged
+
+ X   axis ( b1  symmetry)
+
+ Frequency =       0.0500000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.5667037518026     9.4     9.4
+    2          0.6071140274033     9.2     9.2
+    3          0.5010268637760     9.6     9.6
+    4          0.2355704858442     9.8     9.8
+    5          0.1795349230083    10.1    10.1
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0895971886754    10.0    10.0
+    7          0.0335986002902    10.4    10.4
+    8          0.0274485683954    10.3    10.3
+    9          0.0129703743169    10.1    10.1
+   10          0.0113442551224    10.2    10.2
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0023718233443    16.3    16.3
+   12          0.0013841318647    18.6    18.6
+   13          0.0008452936983    18.3    18.3
+   14          0.0006152634910    18.1    18.1
+   15          0.0004379599920    19.1    19.1
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000910241190    18.2    18.2
+   17          0.0000483174246    18.9    18.9
+   18          0.0000332500627    18.9    18.9
+   19          0.0000223889975    18.8    18.8
+   20          0.0000166576392    20.5    20.5
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000039303323    21.7    21.7
+   22          0.0000023218563    21.2    21.2
+   23          0.0000013660390    21.6    21.6
+   24          0.0000010512708    21.7    21.7
+   25          0.0000007623925    21.5    21.5
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000001797334    21.4    21.4
+   27          0.0000000915092    22.0    22.0
+   28          0.0000000658547    21.3    21.3
+   29          0.0000000445168    21.4    21.4
+   30          0.0000000347204    21.1    21.1
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000087494    21.6    21.6
+   32          0.0000000051180    21.4    21.4
+   33          0.0000000032887    21.1    21.1
+   34          0.0000000026095    21.3    21.3
+   35          0.0000000020518    21.5    21.5
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000004273    21.4    21.4
+   37          0.0000000002099    21.7    21.7
+   38          0.0000000001508    21.9    21.9
+   39          0.0000000001077    21.7    21.7
+   40          0.0000000000885    21.2    21.2
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000230    21.0    21.0
+   42          0.0000000000128    21.4    21.4
+   43          0.0000000000080    21.0    21.0
+   44          0.0000000000060    21.2    21.2
+   45          0.0000000000047    21.3    21.3
+ MICROCYCLE DIIS UPDATE:                   45                    5
+   46          0.0000000000013    20.9    20.9
+   47          0.0000000000006    21.2    21.2
+ ---------------------------------------------
+ Iterations converged
+ Forming RHS
+ Cpu & wall time / sec           70.8           70.8
+
+ CCSDT-YR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0271872355080    29.2    29.2
+    2          1.2112373858274    29.4    29.4
+    3          0.4078478132551    30.4    30.4
+    4          0.2293357860526    30.1    30.1
+    5          0.1042137478754    31.3    31.3
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0448116703643    30.9    30.9
+    7          0.0229946750349    32.0    32.0
+    8          0.0134087566076    30.7    30.7
+    9          0.0086247061168    31.0    31.0
+   10          0.0052034173376    31.7    31.7
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0008101385968    29.7    29.7
+   12          0.0004085225787    28.8    28.8
+   13          0.0002614099906    28.6    28.6
+   14          0.0001854330895    29.2    29.2
+   15          0.0001409066117    29.8    29.8
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000210763374    29.9    29.9
+   17          0.0000104970509    30.3    30.3
+   18          0.0000063329251    30.1    30.1
+   19          0.0000043639621    30.3    30.3
+   20          0.0000031618806    30.5    30.5
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000005831092    30.2    30.2
+   22          0.0000002474913    30.5    30.5
+   23          0.0000001678455    30.2    30.2
+   24          0.0000001229220    30.8    30.8
+   25          0.0000000992779    30.7    30.7
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000150855    30.4    30.4
+   27          0.0000000081317    30.4    30.4
+   28          0.0000000048996    29.2    29.2
+   29          0.0000000033650    32.4    32.4
+   30          0.0000000024616    33.6    33.6
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000004500    33.1    33.1
+   32          0.0000000002030    33.4    33.4
+   33          0.0000000001545    33.3    33.3
+   34          0.0000000001316    33.6    33.6
+   35          0.0000000001209    33.3    33.3
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000109    31.8    31.8
+   37          0.0000000000060    31.5    31.5
+   38          0.0000000000038    31.1    31.1
+   39          0.0000000000028    31.2    31.2
+   40          0.0000000000023    30.7    30.7
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000004    31.9    31.9
+ ---------------------------------------------
+ Iterations converged
+
+ Y   axis ( b2  symmetry)
+
+ Frequency =       0.0500000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.5667037518026    20.5    20.5
+    2          0.6071140274033    19.3    19.3
+    3          0.5010268637760    19.5    19.5
+    4          0.2355704858442    19.6    19.6
+    5          0.1795349230083    19.5    19.5
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0895971886754    20.0    20.0
+    7          0.0335986002902    21.0    21.0
+    8          0.0274485683954    20.6    20.6
+    9          0.0129703743169    20.9    20.9
+   10          0.0113442551224    21.3    21.3
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0023718233443    21.3    21.3
+   12          0.0013841318647    20.7    20.7
+   13          0.0008452936983    20.9    20.9
+   14          0.0006152634910    21.0    21.0
+   15          0.0004379599920    20.9    20.9
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000910241190    21.0    21.0
+   17          0.0000483174246    21.1    21.1
+   18          0.0000332500627    20.4    20.4
+   19          0.0000223889975    20.6    20.6
+   20          0.0000166576392    20.3    20.3
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000039303323    20.1    20.1
+   22          0.0000023218563    19.9    19.9
+   23          0.0000013660390    20.4    20.4
+   24          0.0000010512708    19.5    19.5
+   25          0.0000007623925    20.1    20.1
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000001797334    20.8    20.8
+   27          0.0000000915092    20.8    20.8
+   28          0.0000000658547    20.2    20.2
+   29          0.0000000445168    19.8    19.8
+   30          0.0000000347204    19.6    19.6
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000087494    19.5    19.5
+   32          0.0000000051180    18.8    18.8
+   33          0.0000000032887    19.4    19.4
+   34          0.0000000026095    20.5    20.5
+   35          0.0000000020518    20.6    20.6
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000004273    20.8    20.8
+   37          0.0000000002099    20.7    20.7
+   38          0.0000000001508    20.6    20.6
+   39          0.0000000001077    20.7    20.7
+   40          0.0000000000885    20.8    20.8
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000230    20.7    20.7
+   42          0.0000000000128    21.0    21.0
+   43          0.0000000000080    20.7    20.7
+   44          0.0000000000060    20.9    20.9
+   45          0.0000000000047    21.2    21.2
+ MICROCYCLE DIIS UPDATE:                   45                    5
+   46          0.0000000000013    21.2    21.2
+   47          0.0000000000006    19.6    19.6
+ ---------------------------------------------
+ Iterations converged
+ Forming RHS
+ Cpu & wall time / sec           62.0           62.0
+
+ CCSDT-YR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0271872355080    25.4    25.4
+    2          1.2112373858274    25.7    25.7
+    3          0.4078478132551    26.0    26.0
+    4          0.2293357860526    26.4    26.4
+    5          0.1042137478754    27.2    27.2
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0448116703643    27.1    27.1
+    7          0.0229946750349    27.4    27.4
+    8          0.0134087566076    28.4    28.4
+    9          0.0086247061168    28.6    28.6
+   10          0.0052034173376    28.5    28.5
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0008101385968    28.5    28.5
+   12          0.0004085225787    28.1    28.1
+   13          0.0002614099906    28.5    28.5
+   14          0.0001854330895    28.1    28.1
+   15          0.0001409066117    28.7    28.7
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000210763374    28.8    28.8
+   17          0.0000104970509    29.4    29.4
+   18          0.0000063329251    29.0    29.0
+   19          0.0000043639621    28.5    28.5
+   20          0.0000031618806    28.6    28.6
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000005831092    29.2    29.2
+   22          0.0000002474913    29.1    29.1
+   23          0.0000001678455    29.1    29.1
+   24          0.0000001229220    28.9    28.9
+   25          0.0000000992779    28.7    28.7
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000150855    28.6    28.6
+   27          0.0000000081317    28.6    28.6
+   28          0.0000000048996    29.5    29.5
+   29          0.0000000033650    30.4    30.4
+   30          0.0000000024616    30.2    30.2
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000004500    28.7    28.7
+   32          0.0000000002030    30.5    30.5
+   33          0.0000000001545    31.6    31.6
+   34          0.0000000001316    26.7    26.7
+   35          0.0000000001209    28.0    28.0
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000109    24.9    24.9
+   37          0.0000000000060    25.6    25.6
+   38          0.0000000000038    26.5    26.5
+   39          0.0000000000028    26.8    26.8
+   40          0.0000000000023    25.1    25.1
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000004    26.0    26.0
+ ---------------------------------------------
+ Iterations converged
+
+ Z   axis ( a1  symmetry)
+
+ Frequency =       0.0500000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.6025453429001    17.2    17.2
+    2          0.7114590006901    17.7    17.7
+    3          0.5922870993746    17.9    17.9
+    4          0.2491249582474    18.3    18.3
+    5          0.1880397840910    19.0    19.0
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0713150822795    19.1    19.1
+    7          0.0265852687211    18.4    18.4
+    8          0.0165584786092    18.4    18.4
+    9          0.0082549069257    18.7    18.7
+   10          0.0056926827051    19.0    19.0
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0010736818734    18.6    18.6
+   12          0.0006110446477    18.8    18.8
+   13          0.0003840840597    18.9    18.9
+   14          0.0002922156091    18.8    18.8
+   15          0.0002114930250    18.8    18.8
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000317628412    18.6    18.6
+   17          0.0000145963057    18.9    18.9
+   18          0.0000095350361    18.8    18.8
+   19          0.0000066105997    18.7    18.7
+   20          0.0000051783291    18.5    18.5
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000007838093    18.7    18.7
+   22          0.0000004188809    17.8    17.8
+   23          0.0000002446188    17.0    17.0
+   24          0.0000001848375    17.1    17.1
+   25          0.0000001340404    16.9    16.9
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000274933    16.9    16.9
+   27          0.0000000128308    17.0    17.0
+   28          0.0000000087201    17.0    17.0
+   29          0.0000000063702    17.3    17.3
+   30          0.0000000051654    17.1    17.1
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000007152    17.4    17.4
+   32          0.0000000003933    17.1    17.1
+   33          0.0000000002417    17.1    17.1
+   34          0.0000000001864    17.2    17.2
+   35          0.0000000001438    16.9    16.9
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000273    17.1    17.1
+   37          0.0000000000125    17.2    17.2
+   38          0.0000000000087    17.3    17.3
+   39          0.0000000000066    17.2    17.2
+   40          0.0000000000056    17.4    17.4
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000008    18.6    18.6
+ ---------------------------------------------
+ Iterations converged
+ Forming RHS
+ Cpu & wall time / sec           62.3           62.3
+
+ CCSDT-YR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0509796407558    25.7    25.7
+    2          1.3399088707057    26.1    26.1
+    3          0.4556800124007    26.9    26.9
+    4          0.2405757356974    26.8    26.8
+    5          0.1038392342976    26.9    26.9
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0346674045658    27.2    27.2
+    7          0.0149970742181    26.9    26.9
+    8          0.0084939029673    26.7    26.7
+    9          0.0050204993341    26.8    26.8
+   10          0.0031324613877    27.0    27.0
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0004182496319    26.8    26.8
+   12          0.0002122716858    26.4    26.4
+   13          0.0001450574551    27.2    27.2
+   14          0.0001093986045    26.9    26.9
+   15          0.0000878953492    26.8    26.8
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000077139965    26.5    26.5
+   17          0.0000036015579    26.3    26.3
+   18          0.0000022771239    27.7    27.7
+   19          0.0000017178286    27.9    27.9
+   20          0.0000014211410    29.3    29.3
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000001548289    28.3    28.3
+   22          0.0000000689890    29.3    29.3
+   23          0.0000000473453    29.7    29.7
+   24          0.0000000355999    29.1    29.1
+   25          0.0000000291143    29.2    29.2
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000027348    29.3    29.3
+   27          0.0000000012841    28.2    28.2
+   28          0.0000000008198    28.5    28.5
+   29          0.0000000006209    29.6    29.6
+   30          0.0000000005196    30.4    30.4
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000000614    30.3    30.3
+   32          0.0000000000315    30.8    30.8
+   33          0.0000000000231    29.5    29.5
+   34          0.0000000000185    30.5    30.5
+   35          0.0000000000157    31.2    31.2
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000011    30.4    30.4
+   37          0.0000000000005    30.6    30.6
+ ---------------------------------------------
+ Iterations converged
+
+ X   axis ( b1  symmetry)
+
+ Frequency =       0.1000000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.5667037518026    18.3    18.3
+    2          0.5892639552733    18.8    18.8
+    3          0.4894748871824    19.6    19.6
+    4          0.2829724962580    19.4    19.4
+    5          0.2116052417372    19.6    19.6
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.1106373909171    18.6    18.6
+    7          0.0439461085189    20.0    20.0
+    8          0.0360877057841    19.9    19.9
+    9          0.0195174888783    19.5    19.5
+   10          0.0166779075001    19.7    19.7
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0040873535399    20.3    20.3
+   12          0.0023853735849    19.7    19.7
+   13          0.0012892186836    20.0    20.0
+   14          0.0008912908358    20.0    20.0
+   15          0.0005640227117    20.3    20.3
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0001929728955    20.4    20.4
+   17          0.0001140121424    20.7    20.7
+   18          0.0000759915456    20.2    20.2
+   19          0.0000531344398    21.0    21.0
+   20          0.0000381048699    20.1    20.1
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000116843191    20.6    20.6
+   22          0.0000065084994    20.1    20.1
+   23          0.0000034018170    20.3    20.3
+   24          0.0000024767966    20.3    20.3
+   25          0.0000016075906    19.6    19.6
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000006189783    20.6    20.6
+   27          0.0000003600695    20.0    20.0
+   28          0.0000002482500    20.2    20.2
+   29          0.0000001727189    19.8    19.8
+   30          0.0000001263079    20.1    20.1
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000427271    20.2    20.2
+   32          0.0000000236131    19.4    19.4
+   33          0.0000000139669    19.9    19.9
+   34          0.0000000104748    17.4    17.4
+   35          0.0000000076199    17.4    17.4
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000023509    17.3    17.3
+   37          0.0000000013370    16.9    16.9
+   38          0.0000000009325    17.0    17.0
+   39          0.0000000006672    17.4    17.4
+   40          0.0000000004992    19.0    19.0
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000001857    16.5    16.5
+   42          0.0000000000972    16.4    16.4
+   43          0.0000000000584    17.0    17.0
+   44          0.0000000000403    17.7    17.7
+   45          0.0000000000293    17.2    17.2
+ MICROCYCLE DIIS UPDATE:                   45                    5
+   46          0.0000000000116    16.2    16.2
+   47          0.0000000000065    17.0    17.0
+   48          0.0000000000044    16.5    16.5
+   49          0.0000000000032    16.1    16.1
+   50          0.0000000000024    15.7    15.7
+ MICROCYCLE DIIS UPDATE:                   50                    5
+   51          0.0000000000010    16.2    16.2
+ ---------------------------------------------
+ Iterations converged
+ Forming RHS
+ Cpu & wall time / sec           53.0           53.0
+
+ CCSDT-YR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0207468467497    20.3    20.3
+    2          1.1540592612891    20.8    20.8
+    3          0.3764906074068    22.2    22.2
+    4          0.2026370038449    22.6    22.6
+    5          0.0889531089726    22.7    22.7
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0372137545926    23.1    23.1
+    7          0.0180247084775    23.2    23.2
+    8          0.0102441969697    23.1    23.1
+    9          0.0063336086266    23.0    23.0
+   10          0.0037548829870    22.9    22.9
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0005741190438    22.8    22.8
+   12          0.0002827225346    22.4    22.4
+   13          0.0001775103656    22.1    22.1
+   14          0.0001231949742    22.0    22.0
+   15          0.0000914451899    21.1    21.1
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000131074018    20.6    20.6
+   17          0.0000062345136    20.6    20.6
+   18          0.0000036888598    20.6    20.6
+   19          0.0000024981343    20.6    20.6
+   20          0.0000017956046    20.6    20.6
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000003131236    22.2    22.2
+   22          0.0000001305419    21.7    21.7
+   23          0.0000000866581    21.2    21.2
+   24          0.0000000620771    21.1    21.1
+   25          0.0000000487761    21.0    21.0
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000069848    21.0    21.0
+   27          0.0000000035798    21.3    21.3
+   28          0.0000000021099    21.9    21.9
+   29          0.0000000014286    22.0    22.0
+   30          0.0000000010466    21.8    21.8
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000001875    21.7    21.7
+   32          0.0000000000867    22.1    22.1
+   33          0.0000000000660    21.9    21.9
+   34          0.0000000000558    21.6    21.6
+   35          0.0000000000505    21.7    21.7
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000040    22.2    22.2
+   37          0.0000000000021    22.5    22.5
+   38          0.0000000000013    22.1    22.1
+   39          0.0000000000009    23.0    23.0
+ ---------------------------------------------
+ Iterations converged
+
+ Y   axis ( b2  symmetry)
+
+ Frequency =       0.1000000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.5667037518026    15.4    15.4
+    2          0.5892639552733    14.7    14.7
+    3          0.4894748871824    14.6    14.6
+    4          0.2829724962580    16.3    16.3
+    5          0.2116052417372    15.4    15.4
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.1106373909171    15.5    15.5
+    7          0.0439461085189    15.9    15.9
+    8          0.0360877057841    15.4    15.4
+    9          0.0195174888783    15.0    15.0
+   10          0.0166779075001    14.9    14.9
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0040873535399    15.0    15.0
+   12          0.0023853735848    15.2    15.2
+   13          0.0012892186836    15.4    15.4
+   14          0.0008912908358    12.7    12.7
+   15          0.0005640227117    12.5    12.5
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0001929728955    12.6    12.6
+   17          0.0001140121424    12.4    12.4
+   18          0.0000759915456    12.9    12.9
+   19          0.0000531344398    12.7    12.7
+   20          0.0000381048699    12.4    12.4
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000116843191    12.5    12.5
+   22          0.0000065084994    12.7    12.7
+   23          0.0000034018170    12.4    12.4
+   24          0.0000024767966    12.6    12.6
+   25          0.0000016075906    12.7    12.7
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000006189783    11.9    11.9
+   27          0.0000003600695     9.8     9.8
+   28          0.0000002482500     9.9     9.9
+   29          0.0000001727189     9.4     9.4
+   30          0.0000001263079     9.8     9.8
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000427271     9.9     9.9
+   32          0.0000000236131     9.9     9.9
+   33          0.0000000139669     9.6     9.6
+   34          0.0000000104748     9.5     9.5
+   35          0.0000000076199     9.5     9.5
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000023509     9.5     9.5
+   37          0.0000000013370     9.5     9.5
+   38          0.0000000009325     9.5     9.5
+   39          0.0000000006672     9.5     9.5
+   40          0.0000000004992     9.5     9.5
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000001857     9.5     9.5
+   42          0.0000000000972     9.6     9.6
+   43          0.0000000000584     9.8     9.8
+   44          0.0000000000403     9.8     9.8
+   45          0.0000000000293     9.9     9.9
+ MICROCYCLE DIIS UPDATE:                   45                    5
+   46          0.0000000000116     9.9     9.9
+   47          0.0000000000065     9.8     9.8
+   48          0.0000000000044     9.9     9.9
+   49          0.0000000000032    10.3    10.3
+   50          0.0000000000024    10.2    10.2
+ MICROCYCLE DIIS UPDATE:                   50                    5
+   51          0.0000000000010    10.2    10.2
+ ---------------------------------------------
+ Iterations converged
+ Forming RHS
+ Cpu & wall time / sec           35.6           35.6
+
+ CCSDT-YR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0207468467497    14.9    14.9
+    2          1.1540592612891    15.0    15.0
+    3          0.3764906074068    14.5    14.5
+    4          0.2026370038449    15.6    15.6
+    5          0.0889531089726    16.4    16.4
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0372137545926    15.4    15.4
+    7          0.0180247084775    15.7    15.7
+    8          0.0102441969697    15.4    15.4
+    9          0.0063336086266    16.1    16.1
+   10          0.0037548829870    15.7    15.7
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0005741190438    15.3    15.3
+   12          0.0002827225346    15.2    15.2
+   13          0.0001775103656    15.5    15.5
+   14          0.0001231949742    15.1    15.1
+   15          0.0000914451899    15.1    15.1
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000131074018    15.0    15.0
+   17          0.0000062345136    14.9    14.9
+   18          0.0000036888598    15.1    15.1
+   19          0.0000024981343    15.0    15.0
+   20          0.0000017956046    14.8    14.8
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000003131236    14.7    14.7
+   22          0.0000001305419    14.7    14.7
+   23          0.0000000866581    15.3    15.3
+   24          0.0000000620771    15.3    15.3
+   25          0.0000000487761    15.1    15.1
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000069848    15.6    15.6
+   27          0.0000000035798    15.6    15.6
+   28          0.0000000021099    16.1    16.1
+   29          0.0000000014286    15.5    15.5
+   30          0.0000000010466    15.7    15.7
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000001875    15.3    15.3
+   32          0.0000000000867    15.7    15.7
+   33          0.0000000000660    15.9    15.9
+   34          0.0000000000558    15.3    15.3
+   35          0.0000000000505    15.5    15.5
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000040    15.2    15.2
+   37          0.0000000000021    15.1    15.1
+   38          0.0000000000013    15.4    15.4
+   39          0.0000000000009    15.0    15.0
+ ---------------------------------------------
+ Iterations converged
+
+ Z   axis ( a1  symmetry)
+
+ Frequency =       0.1000000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.6025453429001    10.2    10.2
+    2          0.6907557613495    10.9    10.9
+    3          0.5811160090076    11.2    11.2
+    4          0.3048223743193    11.1    11.1
+    5          0.2205226680852    10.7    10.7
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0852192160070    10.9    10.9
+    7          0.0310132211271    10.9    10.9
+    8          0.0195950260280    11.0    11.0
+    9          0.0095735382871    11.1    11.1
+   10          0.0065866461088    11.1    11.1
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0015174127363    11.1    11.1
+   12          0.0008358064817    11.0    11.0
+   13          0.0004630275826    11.2    11.2
+   14          0.0003343003469    11.3    11.3
+   15          0.0002074722035    11.3    11.3
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000573844615    11.1    11.1
+   17          0.0000273255794    11.7    11.7
+   18          0.0000170826595    11.2    11.2
+   19          0.0000108631404    11.5    11.5
+   20          0.0000076066816    11.0    11.0
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000017794609    11.3    11.3
+   22          0.0000008963171    11.3    11.3
+   23          0.0000004831906    11.3    11.3
+   24          0.0000003476063    11.0    11.0
+   25          0.0000002235032    11.0    11.0
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000789101    11.0    11.0
+   27          0.0000000378093    11.4    11.4
+   28          0.0000000247389    11.1    11.1
+   29          0.0000000162792    10.7    10.7
+   30          0.0000000119418    11.4    11.4
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000025363    11.7    11.7
+   32          0.0000000013113    11.5    11.5
+   33          0.0000000007350    11.2    11.2
+   34          0.0000000005371    11.4    11.4
+   35          0.0000000003667    11.9    11.9
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000001234    11.2    11.2
+   37          0.0000000000587    11.9    11.9
+   38          0.0000000000398    11.6    11.6
+   39          0.0000000000276    11.0    11.0
+   40          0.0000000000215    11.0    11.0
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000041    10.7    10.7
+   42          0.0000000000022    10.9    10.9
+   43          0.0000000000013    11.1    11.1
+   44          0.0000000000010    10.8    10.8
+   45          0.0000000000008    10.9    10.9
+ ---------------------------------------------
+ Iterations converged
+ Forming RHS
+ Cpu & wall time / sec           36.8           36.8
+
+ CCSDT-YR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0385911034406    16.1    16.1
+    2          1.2673207595019    16.1    16.1
+    3          0.4204441842314    14.6    14.6
+    4          0.2134782461975    16.3    16.3
+    5          0.0897442039114    17.2    17.2
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0296385884157    17.4    17.4
+    7          0.0123189158680    16.6    16.6
+    8          0.0068019501736    17.3    17.3
+    9          0.0039045516846    16.7    16.7
+   10          0.0023882494729    16.7    16.7
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0003159395428    16.3    16.3
+   12          0.0001577074172    15.7    15.7
+   13          0.0001053903696    16.3    16.3
+   14          0.0000776832911    16.6    16.6
+   15          0.0000607606345    15.5    15.5
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000051838113    15.7    15.7
+   17          0.0000023547190    15.4    15.4
+   18          0.0000014641078    15.8    15.8
+   19          0.0000010829086    17.0    17.0
+   20          0.0000008770216    17.1    17.1
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000000940343    16.5    16.5
+   22          0.0000000411480    16.6    16.6
+   23          0.0000000276876    16.1    16.1
+   24          0.0000000203541    15.5    15.5
+   25          0.0000000161995    15.8    15.8
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000014810    15.5    15.5
+   27          0.0000000006723    16.0    16.0
+   28          0.0000000004213    15.5    15.5
+   29          0.0000000003130    15.4    15.4
+   30          0.0000000002564    15.6    15.6
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000000298    15.3    15.3
+   32          0.0000000000151    15.5    15.5
+   33          0.0000000000109    15.2    15.2
+   34          0.0000000000084    15.0    15.0
+   35          0.0000000000070    14.9    14.9
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000005    15.9    15.9
+ ---------------------------------------------
+ Iterations converged
+
+ X   axis ( b1  symmetry)
+
+ Frequency =      -0.0500000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.5667037518026    10.0    10.0
+    2          0.6506601048721    10.1    10.1
+    3          0.5326269915242    10.1    10.1
+    4          0.1334555384648    10.1    10.1
+    5          0.1483140905810    10.0    10.0
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0589202105143     9.9     9.9
+    7          0.0232072509814     9.8     9.8
+    8          0.0185563979386     9.8     9.8
+    9          0.0106563385186     9.8     9.8
+   10          0.0095150867594     9.8     9.8
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0010792468568     9.8     9.8
+   12          0.0006345034830    10.2    10.2
+   13          0.0005116161568    10.2    10.2
+   14          0.0004515653996    10.2    10.2
+   15          0.0004100924417    10.1    10.1
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000288070396     9.9     9.9
+   17          0.0000131016865    10.1    10.1
+   18          0.0000103097659     9.8     9.8
+   19          0.0000080038394    10.2    10.2
+   20          0.0000073507258    10.1    10.1
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000007407524    10.1    10.1
+   22          0.0000004434634    10.1    10.1
+   23          0.0000003321022    10.1    10.1
+   24          0.0000003034684    10.1    10.1
+   25          0.0000002791019    10.0    10.0
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000248325    10.0    10.0
+   27          0.0000000112438    10.1    10.1
+   28          0.0000000089904    10.1    10.1
+   29          0.0000000072045    10.1    10.1
+   30          0.0000000068418    10.1    10.1
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000006637    10.0    10.0
+   32          0.0000000004031    10.1    10.1
+   33          0.0000000002951    10.0    10.0
+   34          0.0000000002705    10.4    10.4
+   35          0.0000000002498    10.2    10.2
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000246    10.3    10.3
+   37          0.0000000000114    10.3    10.3
+   38          0.0000000000093    10.2    10.2
+   39          0.0000000000078    10.5    10.5
+   40          0.0000000000076    10.5    10.5
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000007    10.6    10.6
+ ---------------------------------------------
+ Iterations converged
+ Forming RHS
+ Cpu & wall time / sec           35.8           35.8
+
+ CCSDT-YR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0384150307158    14.1    14.1
+    2          1.3426048907960    14.5    14.5
+    3          0.4853327044866    15.3    15.3
+    4          0.3011056675809    16.3    16.3
+    5          0.1481497385366    16.6    16.6
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0683517491013    16.1    16.1
+    7          0.0403465463737    15.8    15.8
+    8          0.0248096290749    16.4    16.4
+    9          0.0174858485060    16.4    16.4
+   10          0.0109606086746    17.4    17.4
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0018045104852    16.7    16.7
+   12          0.0009501315365    15.9    15.9
+   13          0.0006293646693    16.1    16.1
+   14          0.0004652595937    16.7    16.7
+   15          0.0003691234711    16.8    16.8
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000618116833    16.2    16.2
+   17          0.0000344148332    15.9    15.9
+   18          0.0000217593518    15.8    15.8
+   19          0.0000156697877    15.7    15.7
+   20          0.0000114953925    15.4    15.4
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000024159504    15.5    15.5
+   22          0.0000010747672    15.4    15.4
+   23          0.0000007498852    15.4    15.4
+   24          0.0000005710649    15.5    15.5
+   25          0.0000004872450    15.8    15.8
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000910349    16.1    16.1
+   27          0.0000000550885    16.3    16.3
+   28          0.0000000350813    17.3    17.3
+   29          0.0000000252832    17.6    17.6
+   30          0.0000000185617    17.1    17.1
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000033322    17.0    17.0
+   32          0.0000000013853    16.6    16.6
+   33          0.0000000010018    17.1    17.1
+   34          0.0000000008470    17.0    17.0
+   35          0.0000000007956    17.2    17.2
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000001098    17.9    17.9
+   37          0.0000000000700    16.8    16.8
+   38          0.0000000000478    16.7    16.7
+   39          0.0000000000375    17.5    17.5
+   40          0.0000000000319    16.4    16.4
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000044    15.8    15.8
+   42          0.0000000000018    15.6    15.6
+   43          0.0000000000013    15.5    15.5
+   44          0.0000000000011    15.6    15.6
+   45          0.0000000000010    15.4    15.4
+ ---------------------------------------------
+ Iterations converged
+
+ Y   axis ( b2  symmetry)
+
+ Frequency =      -0.0500000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.5667037518026    10.3    10.3
+    2          0.6506601048721    10.7    10.7
+    3          0.5326269915242    11.3    11.3
+    4          0.1334555384648    10.7    10.7
+    5          0.1483140905810    11.2    11.2
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0589202105143    11.5    11.5
+    7          0.0232072509814    11.1    11.1
+    8          0.0185563979386    10.5    10.5
+    9          0.0106563385186     9.9     9.9
+   10          0.0095150867594    10.9    10.9
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0010792468568    10.9    10.9
+   12          0.0006345034830    10.8    10.8
+   13          0.0005116161568    10.9    10.9
+   14          0.0004515653996    10.8    10.8
+   15          0.0004100924417    10.9    10.9
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000288070396    10.7    10.7
+   17          0.0000131016864    10.6    10.6
+   18          0.0000103097658    10.2    10.2
+   19          0.0000080038394    10.1    10.1
+   20          0.0000073507258    10.1    10.1
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000007407524    10.3    10.3
+   22          0.0000004434634    10.2    10.2
+   23          0.0000003321022    10.1    10.1
+   24          0.0000003034684    10.2    10.2
+   25          0.0000002791019    10.4    10.4
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000248325    10.4    10.4
+   27          0.0000000112438     9.8     9.8
+   28          0.0000000089904    10.2    10.2
+   29          0.0000000072045    10.2    10.2
+   30          0.0000000068418    10.3    10.3
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000006637    10.2    10.2
+   32          0.0000000004031    10.2    10.2
+   33          0.0000000002951    10.1    10.1
+   34          0.0000000002705    10.1    10.1
+   35          0.0000000002498    10.1    10.1
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000246    10.1    10.1
+   37          0.0000000000114    10.1    10.1
+   38          0.0000000000093    10.2    10.2
+   39          0.0000000000078    10.4    10.4
+   40          0.0000000000076     9.9     9.9
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000007     9.8     9.8
+ ---------------------------------------------
+ Iterations converged
+ Forming RHS
+ Cpu & wall time / sec           32.7           32.7
+
+ CCSDT-YR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0384150307158    13.5    13.5
+    2          1.3426048907960    13.5    13.5
+    3          0.4853327044866    13.7    13.7
+    4          0.3011056675809    13.8    13.8
+    5          0.1481497385366    14.0    14.0
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0683517491013    14.1    14.1
+    7          0.0403465463737    14.1    14.1
+    8          0.0248096290749    14.1    14.1
+    9          0.0174858485060    14.1    14.1
+   10          0.0109606086746    14.1    14.1
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0018045104852    14.1    14.1
+   12          0.0009501315365    14.1    14.1
+   13          0.0006293646693    14.1    14.1
+   14          0.0004652595937    14.1    14.1
+   15          0.0003691234711    14.1    14.1
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000618116833    14.1    14.1
+   17          0.0000344148332    14.1    14.1
+   18          0.0000217593518    14.1    14.1
+   19          0.0000156697877    14.1    14.1
+   20          0.0000114953925    14.1    14.1
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000024159504    14.1    14.1
+   22          0.0000010747672    14.1    14.1
+   23          0.0000007498852    14.1    14.1
+   24          0.0000005710649    14.1    14.1
+   25          0.0000004872450    14.1    14.1
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000910349    14.1    14.1
+   27          0.0000000550885    14.1    14.1
+   28          0.0000000350813    14.1    14.1
+   29          0.0000000252832    14.1    14.1
+   30          0.0000000185617    14.1    14.1
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000033322    14.1    14.1
+   32          0.0000000013853    14.1    14.1
+   33          0.0000000010018    14.1    14.1
+   34          0.0000000008470    14.1    14.1
+   35          0.0000000007956    14.1    14.1
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000001098    14.1    14.1
+   37          0.0000000000700    14.1    14.1
+   38          0.0000000000478    14.1    14.1
+   39          0.0000000000375    14.3    14.3
+   40          0.0000000000319    14.4    14.4
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000044    14.3    14.3
+   42          0.0000000000018    14.3    14.3
+   43          0.0000000000013    14.4    14.4
+   44          0.0000000000011    14.5    14.5
+   45          0.0000000000010    14.4    14.4
+ ---------------------------------------------
+ Iterations converged
+
+ Z   axis ( a1  symmetry)
+
+ Frequency =      -0.0500000 / au
+
+ CCSDT-LR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          0.6025453429001     9.8     9.8
+    2          0.7613316516240    10.0    10.0
+    3          0.6246302404627    10.3    10.3
+    4          0.1459886380073    10.4    10.4
+    5          0.1667041670486    10.7    10.7
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0532906165905    11.1    11.1
+    7          0.0230995037514    11.2    11.2
+    8          0.0150134864732    10.9    10.9
+    9          0.0102054924070    10.8    10.8
+   10          0.0080772904041    11.0    11.0
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0006935864961    11.0    11.0
+   12          0.0004119815499    10.9    10.9
+   13          0.0003271210457    10.9    10.9
+   14          0.0002949624174    11.0    11.0
+   15          0.0002690392401    10.7    10.7
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000138614734    10.7    10.7
+   17          0.0000065472181    10.6    10.6
+   18          0.0000050311532    10.4    10.4
+   19          0.0000044865009    10.6    10.6
+   20          0.0000043188895    10.6    10.6
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000002780976    10.7    10.7
+   22          0.0000001631446    10.9    10.9
+   23          0.0000001246684    11.3    11.3
+   24          0.0000001104163    11.2    11.2
+   25          0.0000001005437    11.0    11.0
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000062668    10.8    10.8
+   27          0.0000000029014    11.2    11.2
+   28          0.0000000022013    11.1    11.1
+   29          0.0000000019893    11.1    11.1
+   30          0.0000000019431    11.6    11.6
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000001364    11.4    11.4
+   32          0.0000000000828    11.5    11.5
+   33          0.0000000000659    11.4    11.4
+   34          0.0000000000598    11.3    11.3
+   35          0.0000000000568    11.1    11.1
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000033    10.6    10.6
+   37          0.0000000000015    11.0    11.0
+   38          0.0000000000011    11.0    11.0
+   39          0.0000000000010    11.2    11.2
+   40          0.0000000000010    11.0    11.0
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000001    10.8    10.8
+ ---------------------------------------------
+ Iterations converged
+ Forming RHS
+ Cpu & wall time / sec           35.8           35.8
+
+ CCSDT-YR iterations
+ ---------------------------------------------
+ Iter          Residuum            Cpu    Wall
+ ---------------------------------------------
+    1          1.0718895223378    14.8    14.8
+    2          1.5024725244223    15.4    15.4
+    3          0.5403123499441    15.9    15.9
+    4          0.3104163012217    15.9    15.9
+    5          0.1419775506256    15.6    15.6
+ MICROCYCLE DIIS UPDATE:                    5                    5
+    6          0.0487645824200    15.2    15.2
+    7          0.0233267231567    15.3    15.3
+    8          0.0138850222229    15.5    15.5
+    9          0.0087541874857    15.3    15.3
+   10          0.0056772109752    14.5    14.5
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0007775999676    14.5    14.5
+   12          0.0004056516440    14.5    14.5
+   13          0.0002885896643    14.5    14.5
+   14          0.0002271699827    14.5    14.5
+   15          0.0001927163670    14.5    14.5
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000187866075    14.5    14.5
+   17          0.0000093221079    14.5    14.5
+   18          0.0000060970065    14.6    14.6
+   19          0.0000047735765    14.6    14.6
+   20          0.0000041143756    14.6    14.6
+ MICROCYCLE DIIS UPDATE:                   20                    5
+   21          0.0000004764040    14.6    14.6
+   22          0.0000002205653    14.6    14.6
+   23          0.0000001560521    14.6    14.6
+   24          0.0000001226624    14.5    14.5
+   25          0.0000001062898    14.5    14.5
+ MICROCYCLE DIIS UPDATE:                   25                    5
+   26          0.0000000110938    14.5    14.5
+   27          0.0000000056290    14.5    14.5
+   28          0.0000000037098    14.5    14.5
+   29          0.0000000029081    14.5    14.5
+   30          0.0000000025321    14.5    14.5
+ MICROCYCLE DIIS UPDATE:                   30                    5
+   31          0.0000000003163    14.5    14.5
+   32          0.0000000001619    14.5    14.5
+   33          0.0000000001233    14.5    14.5
+   34          0.0000000001045    14.5    14.5
+   35          0.0000000000953    14.5    14.5
+ MICROCYCLE DIIS UPDATE:                   35                    5
+   36          0.0000000000077    14.5    14.5
+   37          0.0000000000038    14.5    14.5
+   38          0.0000000000025    14.5    14.5
+   39          0.0000000000019    14.5    14.5
+   40          0.0000000000017    14.5    14.5
+ MICROCYCLE DIIS UPDATE:                   40                    5
+   41          0.0000000000002    14.5    14.5
+ ---------------------------------------------
+ Iterations converged
+
+ CCSDT Quadratic Response
+ Hyperpolarizability beta(-0.1000000; 0.0500000, 0.0500000)
+ -----------------------------------------------
+ beta(X,X,Z) =       -0.701963900 / au
+ beta(X,Z,X) =       -0.701963900 / au
+ beta(Y,Y,Z) =       -0.701963900 / au
+ beta(Y,Z,Y) =       -0.701963900 / au
+ beta(Z,X,X) =       -0.573841387 / au
+ beta(Z,Y,Y) =       -0.573841387 / au
+ beta(Z,Z,Z) =       -8.774008610 / au
+ -----------------------------------------------
+ Cpu & wall time / sec         8596.8         8596.8
+
+ Parallel integral file used       3 records with       0 large values
+
+
+ Task  times  cpu:    30031.2s     wall:    30031.2s
+
+
+                                NWChem Input Module
+                                -------------------
+
+
+ Summary of allocated global arrays
+-----------------------------------
+  No active global arrays
+
+
+MA_summarize_allocated_blocks: starting scan ...
+MA_summarize_allocated_blocks: scan completed: 0 heap blocks, 0 stack blocks
+MA usage statistics:
+
+	allocation statistics:
+					      heap	     stack
+					      ----	     -----
+	current number of blocks	         0	         0
+	maximum number of blocks	        18	        56
+	current total bytes		         0	         0
+	maximum total bytes		   4209208	  22510216
+	maximum total K-bytes		      4210	     22511
+	maximum total M-bytes		         5	        23
+
+
+                                     CITATION
+                                     --------
+                Please cite the following reference when publishing
+                           results obtained with NWChem:
+
+          E. Apra, E. J. Bylaska, W. A. de Jong, N. Govind, K. Kowalski,
+       T. P. Straatsma, M. Valiev, H. J. J. van Dam, Y. Alexeev, J. Anchell,
+       V. Anisimov, F. W. Aquino, R. Atta-Fynn, J. Autschbach, N. P. Bauman,
+     J. C. Becca, D. E. Bernholdt, K. Bhaskaran-Nair, S. Bogatko, P. Borowski,
+         J. Boschen, J. Brabec, A. Bruner, E. Cauet, Y. Chen, G. N. Chuev,
+      C. J. Cramer, J. Daily, M. J. O. Deegan, T. H. Dunning Jr., M. Dupuis,
+   K. G. Dyall, G. I. Fann, S. A. Fischer, A. Fonari, H. Fruchtl, L. Gagliardi,
+      J. Garza, N. Gawande, S. Ghosh, K. Glaesemann, A. W. Gotz, J. Hammond,
+       V. Helms, E. D. Hermes, K. Hirao, S. Hirata, M. Jacquelin, L. Jensen,
+   B. G. Johnson, H. Jonsson, R. A. Kendall, M. Klemm, R. Kobayashi, V. Konkov,
+      S. Krishnamoorthy, M. Krishnan, Z. Lin, R. D. Lins, R. J. Littlefield,
+      A. J. Logsdail, K. Lopata, W. Ma, A. V. Marenich, J. Martin del Campo,
+   D. Mejia-Rodriguez, J. E. Moore, J. M. Mullin, T. Nakajima, D. R. Nascimento,
+    J. A. Nichols, P. J. Nichols, J. Nieplocha, A. Otero-de-la-Roza, B. Palmer,
+    A. Panyala, T. Pirojsirikul, B. Peng, R. Peverati, J. Pittner, L. Pollack,
+   R. M. Richard, P. Sadayappan, G. C. Schatz, W. A. Shelton, D. W. Silverstein,
+   D. M. A. Smith, T. A. Soares, D. Song, M. Swart, H. L. Taylor, G. S. Thomas,
+            V. Tipparaju, D. G. Truhlar, K. Tsemekhman, T. Van Voorhis,
+      A. Vazquez-Mayagoitia, P. Verma, O. Villa, A. Vishnu, K. D. Vogiatzis,
+        D. Wang, J. H. Weare, M. J. Williamson, T. L. Windus, K. Wolinski,
+        A. T. Wong, Q. Wu, C. Yang, Q. Yu, M. Zacharias, Z. Zhang, Y. Zhao,
+                                and R. J. Harrison
+                        "NWChem: Past, present, and future
+                         J. Chem. Phys. 152, 184102 (2020)
+                               doi:10.1063/5.0004997
+
+                                      AUTHORS
+                                      -------
+        E. Apra, E. J. Bylaska, N. Govind, K. Kowalski, D. Mejia-Rodriguez,
+        N. P. Bauman, A. Panyala, R. J. Harrison, M. Valiev, W. A. de Jong,
+       T. P. Straatsma, H. J. J. van Dam, D. Wang, T. L. Windus, J. Hammond,
+     J. Autschbach, R. de P. Soares, A. Kunitsa, K. Bhaskaran-Nair, J. Brabec,
+      K. Lopata, S. A. Fischer, S. Krishnamoorthy, M. Jacquelin, R. Goswami,
+       A. Woods, W. Ma, M. Klemm, O. Villa, Y. Chen, V. Anisimov, F. Aquino,
+     S. Hirata, M. T. Hackler, E. Hermes, L. Jensen, J. E. Moore, J. C. Becca,
+      V. Konjkov, T. Risthaus, M. Malagoli, A. Marenich, A. Otero-de-la-Roza,
+        J. Mullin, P. Nichols, R. Peverati, J. Pittner, Y. Zhao, P.-D. Fan,
+        A. Fonari, M. J. Williamson, J. R. Rehr, M. Dupuis, D. Silverstein,
+    D. M. A. Smith, J. Nieplocha, V. Tipparaju, M. Krishnan, B. E. Van Kuiken,
+        A. Vazquez-Mayagoitia, M. Swart, Q. Wu, T. Van Voorhis, A. A. Auer,
+     M. Nooijen, L. D. Crosby, E. Brown, G. Cisneros, G. I. Fann, H. Fruchtl,
+   J. Garza, K. Hirao, R. A. Kendall, J. A. Nichols, K. Tsemekhman, K. Wolinski,
+     J. Anchell, D. E. Bernholdt, P. Borowski, T. Clark, D. Clerc, H. Dachsel,
+   M. J. O. Deegan, K. Dyall, D. Elwood, E. Glendening, M. Gutowski, A. C. Hess,
+         J. Jaffe, B. G. Johnson, J. Ju, R. Kobayashi, R. Kutteh, Z. Lin,
+   R. Littlefield, X. Long, B. Meng, T. Nakajima, S. Niu, L. Pollack, M. Rosing,
+   K. Glaesemann, G. Sandrone, M. Stave, H. Taylor, G. Thomas, J. H. van Lenthe,
+                               A. T. Wong, Z. Zhang.
+
+ Total times  cpu:    30031.3s     wall:    30031.3s
+[0] ARMCI Warning: Freed 1 leaked allocations
