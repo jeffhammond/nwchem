@@ -68,6 +68,9 @@ Olsen basis [3], spherical d (5d), R = 2.13713 bohr, all electrons correlated, S
 | zxx | 0.050 | 1.059929 | 1.0599  | — | 1.7108  | 1.7540  |
 | zxx | 0.100 | 15.897729 | 15.8977 | — | 18.4551 | 18.2797 |
 
+Basis note: the Olsen et al. paper prints 4231.61 for the first C s exponent; the inputs use
+4232.61 (Dunning DZP / NWChem library value). This is believed not to matter.
+
 The paper also tabulates CC3 and CCSDTQ; CCSDT differs from FCI by the expected
 higher-excitation amount. Energies (NWChem, Olsen basis, spherical): CCSD total
 −38.015754434 Eh, CCSDT total −38.017579470 Eh.

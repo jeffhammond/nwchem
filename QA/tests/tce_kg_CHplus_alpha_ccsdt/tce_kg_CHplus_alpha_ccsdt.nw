@@ -20,6 +20,10 @@
 # spherical d (see tce_okg_CHplus_beta_*).
 # CCSDT alpha at w = 0 (static), 0.05 and 0.1. Close to the 1Pi pole (0.1187):
 # tight convergence, long run.
+#
+# Basis note: the Olsen et al. paper prints 4231.61 for the first (contracted) C s
+# exponent; the inputs below use 4232.61, the value in the Dunning DZP tables (and the
+# NWChem library). This is believed to have no visible effect on the results.
 echo
 start tce_kg_CHplus_alpha_ccsdt
 

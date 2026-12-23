@@ -19,6 +19,10 @@
 # Note: the paper table gives the Cartesian-d basis; the 2007 beta paper uses
 # spherical d (see tce_okg_CHplus_beta_*).
 # CCSD alpha at w = 0, 0.05 (SHG frequency task) and 0.1.
+#
+# Basis note: the Olsen et al. paper prints 4231.61 for the first (contracted) C s
+# exponent; the inputs below use 4232.61, the value in the Dunning DZP tables (and the
+# NWChem library). This is believed to have no visible effect on the results.
 echo
 start tce_kg_CHplus_alpha_ccsd
 

@@ -23,6 +23,10 @@
 #
 # NWChem prints beta(Z,Z,Z), beta(X,X,Z) and beta(Z,X,X) for each task below.
 # CCSDT is slow (about 1 hour per frequency); all four frequencies are run here.
+#
+# Basis note: the Olsen et al. paper prints 4231.61 for the first (contracted) C s
+# exponent; the inputs below use 4232.61, the value in the Dunning DZP tables (and the
+# NWChem library). This is believed to have no visible effect on the results.
 echo
 start tce_okg_CHplus_beta_ccsdt
 
