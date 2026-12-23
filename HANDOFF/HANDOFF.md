@@ -3,6 +3,26 @@
 Temporary file. Remove `HANDOFF/` (this file, `PR_ccsdt_qr_report.md`, `logs/`) with a
 rebase before merging. Written 2026-12-23.
 
+## Status at disconnect (2026-12-23 ~09:25 kermit time)
+
+- Kermit HF CCSDT test job: 3 of 7 frequencies done (ω = 0, 0.05, 0.075 reproduce the paper
+  and the earlier runs), ~1.5 h per frequency, ETA ~15:00-16:00 kermit time. Check
+  `/raid/jehammond/qa_kg/tce_oneill_hf_beta_ccsdt/DONE`.
+- No jobs are running on the local machine. `/tmp/.../scratchpad` data (inputs, other logs)
+  is not durable; everything needed is in `HANDOFF/logs/` and the test inputs.
+- Upstream issue filed: nwchemgit/nwchem#1322 (d-aug-cc-pvdz library stores rounded diffuse
+  exponents; HF CCSD β comparison with DALTON/CFOUR). Draft text: `~/NWChem/issue_daug_basis.md`.
+  Earlier issues: #1318 (CCSD dynamic β), #1319, #1320 (QA).
+- The user pushed `tce-qr-ccsdt-dynamic-beta` to `origin` at `a75c78c971`. Local commits made
+  after that are NOT pushed: `ab901ef741`, `25919c88f1`, `c9d9e645fd`, `bc1cfc8df2`
+  (comments in the test inputs, HANDOFF text). Plus whatever this commit adds.
+- Test inputs carry notes: Olsen paper prints 4231.61 for the first C s exponent (inputs use
+  4232.61, believed immaterial); HF inputs use the unrounded d-aug exponents because the
+  NWChem library `d-aug-cc-pvdz` is rounded (see #1322).
+- No reference `.out` has been installed in `QA/tests/*` yet. Not registered in the QA lists.
+  The PR report in this directory still lacks the HF CCSDT column from the kermit log and the
+  full CH⁺ ω = 0.05 numbers (take them from the CCSDT β test log).
+
 ## Where things stand
 
 CCSDT quadratic-response β at ω ≠ 0 is fixed (regenerated `ccsdt_lr_beta_1..4`, Λ
