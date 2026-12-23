@@ -30,20 +30,27 @@ never the in-house cross-check code).
 
 ## New QA tests (inputs committed; reference .out not yet installed)
 
-`QA/tests/{tce_kg_chp_alpha_ccsd, tce_kg_chp_alpha_ccsdt, tce_oneill_chp_beta_ccsd,
-tce_oneill_chp_beta_ccsdt, tce_oneill_hf_beta_ccsd, tce_oneill_hf_beta_ccsdt}/*.nw`.
+`QA/tests/{tce_kg_CHplus_alpha_ccsd, tce_kg_CHplus_alpha_ccsdt, tce_okg_CHplus_beta_ccsd,
+tce_okg_CHplus_beta_ccsdt, tce_okg_HF_beta_ccsd, tce_okg_HF_beta_ccsdt}/*.nw`.
 Paper tables are in `#` comments. Logs from my runs are in `HANDOFF/logs/`:
-- `tce_kg_chp_alpha_ccsd.out`, `tce_kg_chp_alpha_ccsdt.out`, `tce_oneill_chp_beta_ccsd.out`
-  (local gfortran, 1 rank); `tce_oneill_chp_beta_ccsdt.out`, `tce_oneill_hf_beta_ccsd.out`
+- `tce_kg_CHplus_alpha_ccsd.out`, `tce_kg_CHplus_alpha_ccsdt.out`, `tce_okg_CHplus_beta_ccsd.out`
+  (local gfortran, 1 rank); `tce_okg_CHplus_beta_ccsdt.out`, `tce_okg_HF_beta_ccsd.out`
   (kermit nvfortran, 8 ranks). Check each against the paper comments, then install as
   `QA/tests/<name>/<name>.out` (show the user the reference first).
-- **`tce_oneill_hf_beta_ccsdt` has no log yet**: it is running on kermit (see below).
+- **`tce_okg_HF_beta_ccsdt` has no log yet**: it is running on kermit (see below).
 - HF ω = 0.2 is deliberately not run: 2ω = 0.4 is above the ¹Π pole (0.378), the CCSD
   response solver hits maxiter. CCSDT tests use thresh 1e-10 (1e-12 / 1e-11 hit maxiter near
   the pole in CH⁺ ω = 0.05 / 0.1).
 - Not yet registered in `QA/dotcetests` / `doqmtests*`: CCSD ones can be active; CCSDT and
   HF ones should be commented like the existing `tce_hyperpolar_ccsdt_*` lines (need
   `CCSDTLR=1 CCSDTQ=1`; runtimes are hours).
+
+## Test naming
+
+Tests were renamed after the runs: `chp`->`CHplus`, `oneill`->`okg`, `hf`->`HF`. The logs in
+`HANDOFF/logs/` carry the new file names but still contain the old `start` names inside; before
+installing one as a QA reference, rerun with the committed input or replace the old name in
+the log, and kermit run directories keep the old names.
 
 ## Kermit state
 
@@ -53,17 +60,17 @@ the user builds there).
   env `/raid/jehammond/setup_ccsdt.sh`, binary `bin/LINUX64/nwchem` (nvfortran, optimized,
   `CCSDTLR CCSDTQ EACCSD IPCCSD MRCC_METHODS`). Use `NWCHEM_MODULES="smallqm tce"` for faster
   builds. Runtime needs `LD_LIBRARY_PATH=/opt/nvidia/hpc_sdk/Linux_x86_64/26.3/compilers/lib`.
-- Running (nohup, independent of any session): `/raid/jehammond/qa_kg/tce_oneill_hf_beta_ccsdt/`
+- Running (nohup, independent of any session): `/raid/jehammond/qa_kg/tce_okg_HF_beta_ccsdt/`
   (8 ranks, cores 164-171, started 2026-12-23 04:46 kermit time, ~1.2-1.5 h per frequency,
   7 frequencies; ETA ~13:00-15:00 kermit time). Done when `DONE` exists; output
-  `tce_oneill_hf_beta_ccsdt.out`. A trailing `cache_put_flush assert` MPI warning is harmless.
-- Finished: `/raid/jehammond/qa_kg/{tce_oneill_chp_beta_ccsdt,tce_oneill_hf_beta_ccsd}`,
+  `tce_oneill_hf_beta_ccsdt.out` (old name; the test was renamed afterwards). A trailing `cache_put_flush assert` MPI warning is harmless.
+- Finished: `/raid/jehammond/qa_kg/{tce_oneill_chp_beta_ccsdt,tce_oneill_hf_beta_ccsd}` (old names),
   `/raid/jehammond/hf28_run/*` (HF CCSDT all axes at 0, 0.05, 0.075 and dynamic α).
 
 ## Remaining work
 
 1. When the kermit HF CCSDT log finishes: verify against the Table II comments in the input,
-   copy to `HANDOFF/logs/` and `QA/tests/tce_oneill_hf_beta_ccsdt/`.
+   copy to `HANDOFF/logs/` and `QA/tests/tce_okg_HF_beta_ccsdt/`.
 2. Install the `.out` references (after the user has seen them), register tests, commit.
 3. Fill the HF CCSDT column and the CH⁺ ω = 0.05 xxz/zxx and ω = 0.1 zxx CCSDT numbers into
    `PR_ccsdt_qr_report.md` (CH⁺ ω = 0.1 CCSDT: zzz −16.652754112, zxx 18.455069651,

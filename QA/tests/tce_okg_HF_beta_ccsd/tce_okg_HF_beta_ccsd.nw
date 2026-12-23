@@ -36,9 +36,8 @@
 # w = 0.2 is not run: 2w = 0.4 lies above the 1Pi pole (0.378) and the iterative
 # response solver does not converge there.
 # Excitation energies: 1Pi 0.3779 (CCSD) 0.3813 (CCSDT); 1Sigma+ 0.4795 (CCSD) 0.4847 (CCSDT).
-# CCSDT: very long run (hours per frequency).
 echo
-start tce_oneill_hf_beta_ccsdt
+start tce_okg_HF_beta_ccsd
 
 memory stack 1000 mb heap 300 mb global 2000 mb
 
@@ -69,8 +68,8 @@ scf
 end
 tce
   freeze atomic
-  ccsdt
-  thresh 1e-10
+  ccsd
+  thresh 1e-12
   maxiter 2000
   io ga
 end

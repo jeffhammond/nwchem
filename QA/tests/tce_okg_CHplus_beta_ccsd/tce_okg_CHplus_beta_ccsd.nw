@@ -23,7 +23,7 @@
 #
 # NWChem prints beta(Z,Z,Z), beta(X,X,Z) and beta(Z,X,X) for each task below.
 echo
-start tce_oneill_chp_beta_ccsd
+start tce_okg_CHplus_beta_ccsd
 
 memory stack 1000 mb heap 300 mb global 2000 mb
 

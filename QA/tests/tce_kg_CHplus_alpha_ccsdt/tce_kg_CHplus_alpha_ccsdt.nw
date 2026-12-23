@@ -17,10 +17,11 @@
 #   zz          8.5415    8.6057    8.6063    8.6063
 #
 # Note: the paper table gives the Cartesian-d basis; the 2007 beta paper uses
-# spherical d (see tce_oneill_chp_beta_*).
-# CCSD alpha at w = 0, 0.05 (SHG frequency task) and 0.1.
+# spherical d (see tce_okg_CHplus_beta_*).
+# CCSDT alpha at w = 0 (static), 0.05 and 0.1. Close to the 1Pi pole (0.1187):
+# tight convergence, long run.
 echo
-start tce_kg_chp_alpha_ccsd
+start tce_kg_CHplus_alpha_ccsdt
 
 memory stack 1000 mb heap 300 mb global 2000 mb
 
@@ -76,15 +77,13 @@ scf
   maxiter 200
 end
 tce
-  ccsd
-  thresh 1e-12
+  ccsdt
+  thresh 1e-10
   maxiter 2000
   io ga
 end
 set tce:lineresp T
 set tce:leftresp T
 set tce:respaxis T T T
-set tce:shgfreq 0.05
-task tce energy
-set tce:shgfreq 0.1
+set tce:afreq 0.05 0.1
 task tce energy
