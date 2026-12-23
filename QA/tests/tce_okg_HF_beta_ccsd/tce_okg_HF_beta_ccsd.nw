@@ -4,7 +4,10 @@
 # R = 1.7328 bohr.  The doubly augmented basis here is the aug-cc-pVDZ basis plus one
 # extra diffuse function per angular momentum with exponent zeta_min**2/zeta_next
 # (the construction used by DALTON and MRCC), with spherical d functions.
-# NWChem's library d-aug-cc-pvdz uses rounded published exponents instead; with it the
+# NOTE: this is d-aug-cc-pVDZ with the exact (unrounded) doubly-augmenting exponents.
+# NWChem's library d-aug-cc-pvdz stores rounded values for these exponents (F s 0.0250,
+# p 0.0208, d 0.131; H s 0.00725, p 0.0273), which is why they are given explicitly here.
+# With the library basis the
 # CCSDT beta_zzz at w = 0, 0.05, 0.075 is -8.32455, -8.77100, -9.38171 (paper -8.3274,
 # -8.7740, -9.3850), so the explicit exponents are needed to reproduce the paper.
 #

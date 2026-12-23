@@ -88,7 +88,9 @@ Basis: aug-cc-pVDZ plus an extra diffuse shell per angular momentum with exponen
 ζ_min²/ζ_next (the "formula" d-aug basis that DALTON and MRCC generate): F s 0.024962476,
 p 0.020825124, d 0.131278049; H s 0.007249734, p 0.027346630. NWChem's library
 `d-aug-cc-pvdz` uses rounded published exponents that differ from this by 1e-3 to 2e-3
-relative; that difference is large enough to matter at the printed precision.
+relative; that difference is large enough to matter at the printed precision (CCSDT
+β_zzz with the library basis at R = 1.7328: −8.32455, −8.77100, −9.38171). The test inputs
+use the exact, unrounded exponents and say so in a comment.
 SCF total energy −100.033642490 Eh; nuclear repulsion 5.193905817 Eh.
 β_zzz in au:
 
