@@ -13,7 +13,6 @@ fi
 ./runtests.mpi.unix procs $np tce_ozone_2eorb
 ./runtests.mpi.unix procs $np tce_h2o_dipole
 ./runtests.mpi.unix procs $np tce_h2o_eomcc
-exit
 ./runtests.mpi.unix procs $np tce_polar_ccsd_small
 ./runtests.mpi.unix procs $np tce_hyperpolar_ccsd_small
 ./runtests.mpi.unix procs $np tce_hyperpolar_ccsd_shg
