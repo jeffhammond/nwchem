@@ -1,0 +1,44 @@
+# CCSD dipole polarizability at imaginary frequencies, alpha(i*omega), of H2
+# (R = 1.4 bohr, cc-pVDZ).  CCSD is exact (= full CI) for two electrons, so
+# the reference values are the exact full-CI sum-over-states
+#     alpha_zz(i*w) = 2 sum_n w_n0 |<0|z|n>|^2 / (w_n0^2 + w^2)
+# (and likewise for xx = yy) from a full diagonalisation in the same basis.
+#
+#   i*omega / au      alpha_xx = alpha_yy      alpha_zz
+#   0.0000            1.143307066389           6.320121900832
+#   0.1000            1.138191047695           6.097115476719
+#   0.2500            1.112066143674           5.150269598813
+#   0.5000            1.027814262224           3.341397160475
+#   1.0000            0.788802094410           1.432157295438
+#
+# The molecule is on the z axis.
+echo
+start tce_ccsd_imag_alpha_h2
+
+memory stack 500 mb heap 100 mb global 500 mb
+
+geometry units bohr noautoz nocenter
+  symmetry c2v
+  H 0 0 0
+  H 0 0 1.4
+end
+basis spherical
+  * library cc-pvdz
+end
+scf
+  rhf
+  singlet
+  thresh 1e-11
+  tol2e 1e-14
+  maxiter 200
+end
+tce
+  ccsd
+  thresh 1e-10
+  maxiter 500
+  io ga
+end
+set tce:imagresp T
+set tce:ifreq 0.0 0.1 0.25 0.5 1.0
+set tce:respaxis T T T
+task tce energy

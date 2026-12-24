@@ -526,6 +526,38 @@ c
      1    call errquit('tce_init: failed to write bnumfreq',0,RTDB_ERR)
       endif
 c
+c     Polarizability at imaginary frequencies, alpha(i*omega).  The
+c     imaginary frequencies are given by tce:ifreq (real numbers, i*w).
+c     The response amplitudes reuse the storage of the real-frequency
+c     linear response: the "+omega" slot holds Re T(1) and the "-omega"
+c     slot holds Im T(1) (see ccsd_ir_alpha).  The real-frequency list
+c     is therefore replaced by the imaginary one.
+c
+      if (.not.rtdb_get(rtdb,'tce:imagresp',mt_log,1,imagresp)) then
+        imagresp=.false.
+      endif
+      if (imagresp) then
+        if (.not.rtdb_get_info(rtdb,'tce:ifreq',ma_type,inumfreq,
+     1    date)) then
+          call errquit('tce_init: imagresp requires tce:ifreq',0,
+     1                 INPUT_ERR)
+        endif
+        if (inumfreq.gt.maxnumfreq) then
+          call errquit('tce_init: too many tce:ifreq values',
+     1                 inumfreq,INPUT_ERR)
+        endif
+        if (.not.rtdb_get(rtdb,'tce:ifreq',mt_dbl,inumfreq,imfreq))
+     1    call errquit('tce_init: failed to read ifreq',0,RTDB_ERR)
+        anumfreq = inumfreq
+        do i = 1, inumfreq
+          afreq(i) = imfreq(i)
+        enddo
+        lineresp = .true.
+        left = .true.
+        if (.not.rtdb_put(rtdb,'tce:left',mt_log,1,left))
+     1  call errquit('tce_init: failed to write left',0,RTDB_ERR)
+      endif
+c
 c     frequency pairs (w1,w2) for the quadratic response function
 c     beta(-(w1+w2);w1,w2), from the process-specific keywords
 c       tce:shgfreq  w   ->  (w, w)   second harmonic generation

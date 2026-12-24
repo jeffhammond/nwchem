@@ -1,0 +1,43 @@
+# CCSD dipole polarizability at imaginary frequencies, alpha(i*omega), of He.
+# CCSD is exact (= full CI) for two electrons, so the reference values are
+# the exact full-CI sum-over-states
+#     alpha(i*w) = 2 sum_n w_n0 |<0|z|n>|^2 / (w_n0^2 + w^2)
+# in the same cc-pVDZ basis (all singlet FCI states).
+#
+#   i*omega / au      alpha (xx = yy = zz)
+#   0.0000            0.302747273908
+#   0.1000            0.302381092204
+#   0.2500            0.300473079762
+#   0.5000            0.293850984466
+#   1.0000            0.270045057168
+#
+# Method: the response equation (A - i*w) T = -xi is solved through the
+# real problem (A*A + w**2) Z = -xi, with Re T = A Z and Im T = w Z.
+echo
+start tce_ccsd_imag_alpha_he
+
+memory stack 500 mb heap 100 mb global 500 mb
+
+geometry units bohr noautoz nocenter
+  He 0 0 0
+end
+basis spherical
+  * library cc-pvdz
+end
+scf
+  rhf
+  singlet
+  thresh 1e-11
+  tol2e 1e-14
+  maxiter 200
+end
+tce
+  ccsd
+  thresh 1e-10
+  maxiter 500
+  io ga
+end
+set tce:imagresp T
+set tce:ifreq 0.0 0.1 0.25 0.5 1.0
+set tce:respaxis T T T
+task tce energy
