@@ -93,6 +93,7 @@ echo 'Please check the final values for the last optimized structure.'
 ./runtests.unix procs $np tce_okg_HF_beta_ccsd
 ./runtests.unix procs $np tce_ccsd_imag_alpha_he
 ./runtests.unix procs $np tce_ccsd_imag_alpha_h2
+./runtests.unix procs $np tce_ccsd_imag_alpha_li
 # CCSDT quadratic response needs a build with CCSDTLR=1 CCSDTQ=1
 if ($?CCSDTLR) then
   ./runtests.unix procs $np tce_hyperpolar_ccsdt_shg
