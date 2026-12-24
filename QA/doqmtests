@@ -102,6 +102,7 @@ if ($?CCSDTLR) then
   ./runtests.unix procs $np tce_okg_CHplus_beta_ccsdt
   ./runtests.unix procs $np tce_okg_HF_beta_ccsdt
   ./runtests.unix procs $np tce_dalton_H3_beta_ccsdt
+  ./runtests.unix procs $np tce_ccsdt_imag_alpha_h3
 endif
 ./runtests.unix procs $np tce_eomsd_eomsol1
 ./runtests.unix procs $np tce_eomsd_eomsol2

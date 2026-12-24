@@ -111,7 +111,7 @@ c
      5       k_tr1_offset,k_tr2_offset,alphak(1,1,omegacount))
       enddo ! omegacount loop
 c
-      if (c6resp) call ccsd_ir_c6(alphak)
+      if (c6resp) call ccsd_ir_c6(alphak,'CCSD')
 c
  9431 format(/,1x,'Imaginary frequency = ',f15.7,' i / au')
  9440 format(1x,A3,' axis ( ',A4,'symmetry)')
@@ -452,7 +452,7 @@ c     AVG uses the isotropic polarizability (trace/3), which is the
 c     orientation-averaged C6; XX..YZ are the same integral of a single
 c     tensor component and ANI that of the anisotropy.
 c
-      subroutine ccsd_ir_c6(alphak)
+      subroutine ccsd_ir_c6(alphak,label)
       implicit none
 #include "global.fh"
 #include "mafdecls.fh"
@@ -462,6 +462,7 @@ c
 #include "tce_main.fh"
 #include "tce_prop.fh"
       double precision alphak(3,3,maxnumfreq)
+      character*(*) label
       double precision pi
       parameter (pi=3.14159265358979323846264338327950288419d0)
       integer k
@@ -497,23 +498,23 @@ c
       enddo
       if (nodezero) then
         if (c6grid.eq.1) then
-          write(LuOut,9500) 'Gauss-Legendre',c6npts,c6w0
+          write(LuOut,9500) label,'Gauss-Legendre',c6npts,c6w0
         else
-          write(LuOut,9500) 'Gauss-Chebyshev',c6npts,0.0d0
+          write(LuOut,9500) label,'Gauss-Chebyshev',c6npts,0.0d0
         endif
         do i = 1, 8
           if (respaxis(1).and.respaxis(2).and.respaxis(3)) then
-            write(LuOut,9501) cname(i),c6(i)
+            write(LuOut,9501) label,cname(i),c6(i)
           endif
         enddo
         write(LuOut,9502)
         call util_flush(LuOut)
       endif
- 9500 format(/,1x,'CCSD Casimir-Polder dispersion coefficients',/,
+ 9500 format(/,1x,A,' Casimir-Polder dispersion coefficients',/,
      1  1x,'C6 = 3/pi Int alpha(i w)**2 dw,  ',A,' quadrature, ',i3,
      2  ' points, w0 = ',f8.4,/,
      3  1x,'--------------------------------------------------')
- 9501 format(1x,'CCSD C6 ',A4,' = ',f20.10)
+ 9501 format(1x,A,' C6 ',A4,' = ',f20.10)
  9502 format(1x,'--------------------------------------------------')
       return
       end
