@@ -53,6 +53,7 @@ c
 c
       integer rtdb
       integer axis,omegacount,ibase
+      double precision alphak(3,3,maxnumfreq)
       integer d_a0,d_f1,d_v2,d_d1(3)
       integer d_t1,d_t2,d_lambda1,d_lambda2
       integer d_tr1(*),d_tr2(*)
@@ -107,8 +108,10 @@ c
      2       d_t1,d_t2,d_lambda1,d_lambda2,d_tr1,d_tr2,
      3       k_a0_offset,k_f1_offset,k_v2_offset,k_d1_offset,
      4       k_t1_offset,k_t2_offset,k_l1_offset,k_l2_offset,
-     5       k_tr1_offset,k_tr2_offset)
+     5       k_tr1_offset,k_tr2_offset,alphak(1,1,omegacount))
       enddo ! omegacount loop
+c
+      if (c6resp) call ccsd_ir_c6(alphak)
 c
  9431 format(/,1x,'Imaginary frequency = ',f15.7,' i / au')
  9440 format(1x,A3,' axis ( ',A4,'symmetry)')
@@ -266,7 +269,7 @@ c
      2           d_t1,d_t2,d_lambda1,d_lambda2,d_tr1,d_tr2,
      3           k_a0_offset,k_f1_offset,k_v2_offset,k_d1_offset,
      4           k_t1_offset,k_t2_offset,k_l1_offset,k_l2_offset,
-     5           k_tr1_offset,k_tr2_offset)
+     5           k_tr1_offset,k_tr2_offset,alphaout)
       implicit none
       integer ibase
 #include "rtdb.fh"
@@ -295,6 +298,7 @@ c
       double precision cpu,wall
       double precision alpha1,alpha2
       double precision alpha(3,3)
+      double precision alphaout(3,3)
       double precision alphaiso
       character*1 axisname(3)
       data axisname/'X','Y','Z'/
@@ -392,6 +396,12 @@ c           ordering gives the same real part
       cpu=cpu+util_cpusec()
       wall=wall+util_wallsec()
 c
+      do i = 1, 3
+        do j = 1, i
+          alphaout(i,j) = alpha(i,j)
+          alphaout(j,i) = alpha(i,j)
+        enddo
+      enddo
       alphaiso = (alpha(1,1)+alpha(2,2)+alpha(3,3))/3.0d0
       if (nodezero) then
         write(LuOut,9434) "CCSD Imaginary-Frequency",omega,
@@ -429,5 +439,81 @@ c
      8  1x,'------------------------------------------------------',/
      9  1x,'Isotropic   = ',f17.10,/
      1  1x,'------------------------------------------------------')
+      return
+      end
+c
+c
+c     Casimir-Polder dispersion coefficient from alpha(i*omega) on the
+c     quadrature of tce_c6_grid:
+c
+c       C6(like pair) = 3/pi  Int_0^oo  alpha(i w)**2  dw .
+c
+c     AVG uses the isotropic polarizability (trace/3), which is the
+c     orientation-averaged C6; XX..YZ are the same integral of a single
+c     tensor component and ANI that of the anisotropy.
+c
+      subroutine ccsd_ir_c6(alphak)
+      implicit none
+#include "global.fh"
+#include "mafdecls.fh"
+#include "errquit.fh"
+#include "stdio.fh"
+#include "tce.fh"
+#include "tce_main.fh"
+#include "tce_prop.fh"
+      double precision alphak(3,3,maxnumfreq)
+      double precision pi
+      parameter (pi=3.14159265358979323846264338327950288419d0)
+      integer k
+      double precision c6(8),v(8),aiso,dani2
+      character*4 cname(8)
+      data cname/'XX  ','YY  ','ZZ  ','XY  ','XZ  ','YZ  ','AVG ',
+     1           'ANI '/
+      logical nodezero
+      integer i
+c
+      nodezero=(ga_nodeid().eq.0)
+      do i = 1, 8
+        c6(i) = 0.0d0
+      enddo
+      do k = 1, anumfreq
+        v(1) = alphak(1,1,k)
+        v(2) = alphak(2,2,k)
+        v(3) = alphak(3,3,k)
+        v(4) = alphak(2,1,k)
+        v(5) = alphak(3,1,k)
+        v(6) = alphak(3,2,k)
+        aiso = (v(1)+v(2)+v(3))/3.0d0
+        dani2 = 0.5d0*((v(1)-v(2))**2+(v(2)-v(3))**2+(v(3)-v(1))**2)
+     1        + 3.0d0*(v(4)**2+v(5)**2+v(6)**2)
+        v(7) = aiso
+        do i = 1, 7
+          c6(i) = c6(i) + c6wt(k)*v(i)*v(i)
+        enddo
+        c6(8) = c6(8) + c6wt(k)*dani2
+      enddo
+      do i = 1, 8
+        c6(i) = 3.0d0/pi*c6(i)
+      enddo
+      if (nodezero) then
+        if (c6grid.eq.1) then
+          write(LuOut,9500) 'Gauss-Legendre',c6npts,c6w0
+        else
+          write(LuOut,9500) 'Gauss-Chebyshev',c6npts,0.0d0
+        endif
+        do i = 1, 8
+          if (respaxis(1).and.respaxis(2).and.respaxis(3)) then
+            write(LuOut,9501) cname(i),c6(i)
+          endif
+        enddo
+        write(LuOut,9502)
+        call util_flush(LuOut)
+      endif
+ 9500 format(/,1x,'CCSD Casimir-Polder dispersion coefficients',/,
+     1  1x,'C6 = 3/pi Int alpha(i w)**2 dw,  ',A,' quadrature, ',i3,
+     2  ' points, w0 = ',f8.4,/,
+     3  1x,'--------------------------------------------------')
+ 9501 format(1x,'CCSD C6 ',A4,' = ',f20.10)
+ 9502 format(1x,'--------------------------------------------------')
       return
       end
