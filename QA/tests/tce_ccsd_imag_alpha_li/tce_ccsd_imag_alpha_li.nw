@@ -1,0 +1,41 @@
+# CCSD dipole polarizability at imaginary frequencies, alpha(i*omega), of the
+# Li atom (2S, cc-pVDZ, all electrons correlated) with an ROHF reference:
+# open-shell test of the imaginary-frequency response.
+#
+# Reference values from an independent ROHF-CCSD response implementation
+# (CCSD is not exact for three electrons, so these are not full-CI values);
+# the xx = yy = zz components agree to better than 1e-9.
+#
+#   i*omega / au      alpha
+#   0.0000            167.58351643390
+#   0.1000             53.35004453196
+#   0.5000              3.19137762182
+#   1.0000              0.84403402510
+echo
+start tce_ccsd_imag_alpha_li
+
+memory stack 500 mb heap 100 mb global 500 mb
+
+geometry units bohr noautoz nocenter
+  Li 0 0 0
+end
+basis spherical
+  * library cc-pvdz
+end
+scf
+  rohf
+  doublet
+  thresh 1e-11
+  tol2e 1e-14
+  maxiter 200
+end
+tce
+  ccsd
+  thresh 1e-10
+  maxiter 500
+  io ga
+end
+set tce:imagresp T
+set tce:ifreq 0.0 0.1 0.5 1.0
+set tce:respaxis T T T
+task tce energy
