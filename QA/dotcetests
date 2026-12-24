@@ -22,6 +22,7 @@ fi
 ./runtests.mpi.unix procs $np tce_ccsd_imag_alpha_he
 ./runtests.mpi.unix procs $np tce_ccsd_imag_alpha_h2
 ./runtests.mpi.unix procs $np tce_ccsd_imag_alpha_li
+./runtests.mpi.unix procs $np tce_ccsd_c6_he
 # CCSDT quadratic response needs a build with CCSDTLR=1 CCSDTQ=1
 if [[ ! -z "$CCSDTLR" ]]; then
   ./runtests.mpi.unix procs $np tce_hyperpolar_ccsdt_shg
