@@ -428,6 +428,23 @@ def main():
                     f"{set_to_digits(line_tokens[itok], 2):.3f}\n")
 
             # ----------------------------------------------------------------
+            # CCSD polarizability at imaginary frequency, one line per
+            # component: "CCSD alpha(i*omega) ZZ at i*  0.10000 =  1.2345"
+            # ----------------------------------------------------------------
+            if re.search(r'CCSD alpha\(i\*omega\)', line):
+                line_tokens = line.split()
+                num_line_tokens = len(line_tokens)
+                for itok in range(num_line_tokens - 1):
+                    if not quiet:
+                        print(f"{line_tokens[itok]} ", end='')
+                    file_output.write(f"{line_tokens[itok]} ")
+                itok = num_line_tokens - 1
+                if not quiet:
+                    print(f"{set_to_digits(line_tokens[itok], 5):.6f}")
+                file_output.write(
+                    f"{set_to_digits(line_tokens[itok], 5):.6f}\n")
+
+            # ----------------------------------------------------------------
             # Total energy: SCF/DFT/CCSD/MP2/MCSCF/RIMP2/RISCF/BAND/PAW/
             #               WFN1/xTB
             # Original Perl [1]: printf "%.5f", set_to_digits($tok, 5)
