@@ -36,6 +36,7 @@ c
       character*255 basisname  ! Basis set name
       character*255 scftype    ! Type of SCF
       character*4 hftype
+      character*16 c6gname     ! C6 quadrature grid name
       character*3 onoff1,onoff2
       integer i,j,n
       integer nclosed, nopen
@@ -536,7 +537,41 @@ c
       if (.not.rtdb_get(rtdb,'tce:imagresp',mt_log,1,imagresp)) then
         imagresp=.false.
       endif
-      if (imagresp) then
+      if (.not.rtdb_get(rtdb,'tce:c6',mt_log,1,c6resp)) then
+        c6resp=.false.
+      endif
+      if (c6resp) imagresp = .true.
+      if (imagresp.and.c6resp) then
+c
+c       Casimir-Polder C6 = 3/pi Int alpha(iw)**2 dw: the imaginary
+c       frequencies are the nodes of a quadrature, preceded by w = 0
+c         tce:c6grid  gl | chebyshev     (default gl)
+c         tce:c6npts  number of nodes    (default 32)
+c         tce:c6w0    scale of the gl grid (default 0.5; the DALTON
+c                     16-point grid is  gl, 16, 0.2)
+c
+        c6grid = 1
+        if (rtdb_cget(rtdb,'tce:c6grid',1,c6gname)) then
+          if (c6gname(1:2).eq.'gl'.or.c6gname(1:2).eq.'GL') then
+            c6grid = 1
+          elseif (c6gname(1:3).eq.'che'.or.c6gname(1:3).eq.'CHE') then
+            c6grid = 2
+          else
+            call errquit('tce_init: unknown tce:c6grid (gl|chebyshev)',
+     1                   0,INPUT_ERR)
+          endif
+        endif
+        if (.not.rtdb_get(rtdb,'tce:c6npts',mt_int,1,c6npts))
+     1    c6npts = 32
+        if (.not.rtdb_get(rtdb,'tce:c6w0',mt_dbl,1,c6w0))
+     1    c6w0 = 0.5d0
+        if ((c6npts.lt.1).or.(c6npts+1.gt.maxnumfreq))
+     1    call errquit('tce_init: bad tce:c6npts',c6npts,INPUT_ERR)
+        inumfreq = c6npts + 1
+        imfreq(1) = 0.0d0
+        c6wt(1)   = 0.0d0
+        call tce_c6_grid(c6grid,c6npts,c6w0,imfreq(2),c6wt(2))
+      else if (imagresp) then
         if (.not.rtdb_get_info(rtdb,'tce:ifreq',ma_type,inumfreq,
      1    date)) then
           call errquit('tce_init: imagresp requires tce:ifreq',0,
@@ -548,6 +583,8 @@ c
         endif
         if (.not.rtdb_get(rtdb,'tce:ifreq',mt_dbl,inumfreq,imfreq))
      1    call errquit('tce_init: failed to read ifreq',0,RTDB_ERR)
+      endif
+      if (imagresp) then
         anumfreq = inumfreq
         do i = 1, inumfreq
           afreq(i) = imfreq(i)

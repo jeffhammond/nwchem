@@ -431,7 +431,8 @@ def main():
             # CCSD polarizability at imaginary frequency, one line per
             # component: "CCSD alpha(i*omega) ZZ at i*  0.10000 =  1.2345"
             # ----------------------------------------------------------------
-            if re.search(r'CCSD alpha\(i\*omega\)', line):
+            if re.search(r'CCSD alpha\(i\*omega\)', line) or \
+               re.search(r'CCSD C6 ', line):
                 line_tokens = line.split()
                 num_line_tokens = len(line_tokens)
                 for itok in range(num_line_tokens - 1):
