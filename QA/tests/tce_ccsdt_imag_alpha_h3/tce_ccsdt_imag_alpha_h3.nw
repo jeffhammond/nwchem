@@ -1,0 +1,52 @@
+# CCSDT dipole polarizability at imaginary frequencies, alpha(i*omega), of a
+# scalene H3 doublet (UHF reference, cc-pVDZ, C1, geometry in bohr).  For three
+# electrons CCSDT is exact (= full CI), so the reference is the DALTON MCSCF
+# response module *C6 (imaginary-frequency linear response) with an
+# all-orbital CAS (3 electrons in 15 orbitals, doublet), which is also FCI.
+# DALTON total energy -1.578900241898.  DALTON prints alpha(i*omega) on the
+# omega**2 grid of its .GSLEGN quadrature (Gauss-Legendre, 16 points, w0 = 0.2);
+# the two frequencies below are nodes 7 and 11 of that grid:
+#   i*omega = 0.1121089979 (omega**2 = 0.0125684)
+#   i*omega = 0.5380302259 (omega**2 = 0.2894765)
+#
+#   component   0.1121089979   0.5380302259   (DALTON, 7 digits)
+#   xx           1.6213783      1.4404668
+#   yy           6.1365540      3.3722263
+#   zy          -0.6207689     -0.1356915
+#   zz           8.7684845      3.8132568
+#
+# Static (omega = 0) alpha(xx,yy,zy,zz) = 1.6306875, 7.4552400, 0.5887908,
+# 11.0471353 from the same DALTON run equals the CCSDT linear response.
+# Method: the response equation (A - i*w) T = -xi is solved through the
+# real problem (A*A + w**2) Z = -xi, with Re T = A Z and Im T = w Z.
+echo
+start tce_ccsdt_imag_alpha_h3
+
+memory stack 800 mb heap 100 mb global 800 mb
+
+geometry units bohr noautoz nocenter noautosym
+  symmetry c1
+  H 0.0 0.0 0.0
+  H 0.0 0.0 2.0
+  H 0.0 1.5 0.8
+end
+basis spherical
+  * library cc-pvdz
+end
+scf
+  uhf
+  doublet
+  thresh 1e-11
+  tol2e 1e-14
+  maxiter 200
+end
+tce
+  ccsdt
+  thresh 1e-10
+  maxiter 2000
+  io ga
+end
+set tce:imagresp T
+set tce:ifreq 0.1121089979 0.5380302259
+set tce:respaxis T T T
+task tce energy

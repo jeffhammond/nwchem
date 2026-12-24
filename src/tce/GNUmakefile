@@ -130,7 +130,7 @@ ifdef CCSDTLR
     CCSDLR=1
     SUBDIRS += ccsdt_alpha_offdiag ccsdt_alpha_new ccsdt_yr ccsdt_beta ccsdt_eta
     LIB_DEFINES += -DCCSDTLR
-    OBJ_OPTIMIZE += ccsdt_qr_beta.o ccsdt_qr_lam.o ccsdt_qr_y1x.o ccsdt_qr_y2x.o ccsdt_qr_voffset.o
+    OBJ_OPTIMIZE += ccsdt_ir_alpha.o ccsdt_qr_beta.o ccsdt_qr_lam.o ccsdt_qr_y1x.o ccsdt_qr_y2x.o ccsdt_qr_voffset.o
 endif
 
 ifdef CCSDT

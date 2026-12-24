@@ -4280,10 +4280,20 @@ c Tsource
 ! -------------
 ! CCSDT-LR
 ! -------------
-        if (lineresp.and.imagresp) call errquit(
-     1    'tce_energy: imaginary-frequency response is CCSD only',
-     2    0,INPUT_ERR)
-        if (lineresp) then
+        if (lineresp.and.imagresp) then
+#if !defined(CCSDTLR)
+      CALL ERRQUIT('CCSDTLR not compiled (tce_energy.F)',0,CAPMIS_ERR)
+#else
+          call ccsdt_ir_alpha(rtdb,d_a0,d_f1,d_v2,d_d1,
+     1         d_t1,d_t2,d_t3,d_lambda1,d_lambda2,d_lambda3,
+     2         d_tr1,d_tr2,d_tr3,
+     3         k_a0_offset,k_f1_offset,k_v2_offset,k_d1_offset,
+     4         k_t1_offset,k_t2_offset,k_t3_offset,
+     5         k_l1_offset,k_l2_offset,k_l3_offset,
+     6         k_tr1_offset,k_tr2_offset,k_tr3_offset,
+     7         size_tr1,size_tr2,size_tr3)
+#endif
+        elseif (lineresp) then
 #if !defined(CCSDTLR)
       CALL ERRQUIT('CCSDTLR not compiled (tce_energy.F)',0,CAPMIS_ERR)
 #else
@@ -5089,10 +5099,20 @@ c
 ! CCSDTQ-LR
 ! -------------
  2437   continue
-        if (lineresp.and.imagresp) call errquit(
-     1    'tce_energy: imaginary-frequency response is CCSD only',
-     2    0,INPUT_ERR)
-        if (lineresp) then
+        if (lineresp.and.imagresp) then
+#if !defined(CCSDTLR)
+      CALL ERRQUIT('CCSDTLR not compiled (tce_energy.F)',0,CAPMIS_ERR)
+#else
+          call ccsdt_ir_alpha(rtdb,d_a0,d_f1,d_v2,d_d1,
+     1         d_t1,d_t2,d_t3,d_lambda1,d_lambda2,d_lambda3,
+     2         d_tr1,d_tr2,d_tr3,
+     3         k_a0_offset,k_f1_offset,k_v2_offset,k_d1_offset,
+     4         k_t1_offset,k_t2_offset,k_t3_offset,
+     5         k_l1_offset,k_l2_offset,k_l3_offset,
+     6         k_tr1_offset,k_tr2_offset,k_tr3_offset,
+     7         size_tr1,size_tr2,size_tr3)
+#endif
+        elseif (lineresp) then
 !
 !          if (nodezero) write(LuOut,*) "lineresp is go"
           do omegacount=1,anumfreq
