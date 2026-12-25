@@ -127,13 +127,16 @@ c
       integer d_f1,d_v2,d_d1(3),d_t1,d_t2,d_t3
       integer d_tr1(*),d_tr2(*),d_tr3(*)
       integer d_rr1(3),d_rr2(3),d_rr3(3)
+      integer d_ri1(3),d_ri2(3),d_ri3(3)
+      integer cxdiis
+      parameter (cxdiis=8)
       integer k_f1_offset,k_v2_offset,k_d1_offset(3)
       integer k_t1_offset,k_t2_offset,k_t3_offset
       integer k_tr1_offset(3),k_tr2_offset(3),k_tr3_offset(3)
       integer size_tr1(3),size_tr2(3),size_tr3(3)
       double precision omega
       double precision cpu,wall
-      double precision residual,rr1,rr2,rr3
+      double precision residual,rr1,rr2,rr3,ri1,ri2,ri3
       character*255 filename
       character*5 rr1filename(3)
       data rr1filename/'rr1x ','rr1y ','rr1z '/
@@ -141,6 +144,12 @@ c
       data rr2filename/'rr2x ','rr2y ','rr2z '/
       character*5 rr3filename(3)
       data rr3filename/'rr3x ','rr3y ','rr3z '/
+      character*5 ri1filename(3)
+      data ri1filename/'ri1x ','ri1y ','ri1z '/
+      character*5 ri2filename(3)
+      data ri2filename/'ri2x ','ri2y ','ri2z '/
+      character*5 ri3filename(3)
+      data ri3filename/'ri3x ','ri3y ','ri3z '/
       logical nodezero
 c
       nodezero=(ga_nodeid().eq.0)
@@ -202,72 +211,121 @@ c
         call errquit('ccsdt_ir_iter: maxiter exceeded',iter,CALC_ERR)
       endif
 c
-c     omega > 0
+c     omega > 0: coupled real/imaginary system
 c
+c       Rr = A Tr + omega Ti + xi = 0
+c       Ri = A Ti - omega Tr      = 0
+c
+c     with Tr in slot ibase and Ti in slot ibase+3, solved with a
+c     2x2-block Jacobi preconditioner and DIIS over all six amplitude
+c     sets (tce_diis_cx).
+c
+      call tce_zero(d_tr1(axis+rslot),size_tr1(axis))
+      call tce_zero(d_tr2(axis+rslot),size_tr2(axis))
+      call tce_zero(d_tr3(axis+rslot),size_tr3(axis))
       call tce_zero(d_tr1(axis+zslot),size_tr1(axis))
       call tce_zero(d_tr2(axis+zslot),size_tr2(axis))
       call tce_zero(d_tr3(axis+zslot),size_tr3(axis))
-      call tce_diis_init()
+      call tce_diis_cx_init()
       do iter=1,maxiter
         cpu=-util_cpusec()
         wall=-util_wallsec()
         if (nodezero.and.(iter.eq.1)) write(LuOut,9400) "CCSDT-IR"
 c
-c       W = A Z  (kept in the Re T slot)
+c       Rr = A Tr + omega Ti + xi
 c
-        call tce_zero(d_tr1(axis+rslot),size_tr1(axis))
-        call tce_zero(d_tr2(axis+rslot),size_tr2(axis))
-        call tce_zero(d_tr3(axis+rslot),size_tr3(axis))
-        call ccsdt_ir_applya(axis,
+        call tce_filename(rr1filename(axis),filename)
+        call createfile(filename,d_rr1(axis),size_tr1(axis))
+        call tce_zero(d_rr1(axis),size_tr1(axis))
+        call tce_filename(rr2filename(axis),filename)
+        call createfile(filename,d_rr2(axis),size_tr2(axis))
+        call tce_zero(d_rr2(axis),size_tr2(axis))
+        call tce_filename(rr3filename(axis),filename)
+        call createfile(filename,d_rr3(axis),size_tr3(axis))
+        call tce_zero(d_rr3(axis),size_tr3(axis))
+        call daxpyfile(1,omega,d_tr1(axis+zslot),d_rr1(axis),
+     1       size_tr1(axis))
+        call daxpyfile(1,omega,d_tr2(axis+zslot),d_rr2(axis),
+     1       size_tr2(axis))
+        call daxpyfile(1,omega,d_tr3(axis+zslot),d_rr3(axis),
+     1       size_tr3(axis))
+        call ccsdt_ir_applya(axis,d_rr1(axis),d_rr2(axis),d_rr3(axis),
      1       d_tr1(axis+rslot),d_tr2(axis+rslot),d_tr3(axis+rslot),
-     2       d_tr1(axis+zslot),d_tr2(axis+zslot),d_tr3(axis+zslot),
-     3       d_f1,d_v2,d_t1,d_t2,d_t3,
-     4       k_f1_offset,k_v2_offset,
-     5       k_t1_offset,k_t2_offset,k_t3_offset,
-     6       k_tr1_offset,k_tr2_offset,k_tr3_offset)
-        call reconcilefile(d_tr1(axis+rslot),size_tr1(axis))
-        call reconcilefile(d_tr2(axis+rslot),size_tr2(axis))
-        call reconcilefile(d_tr3(axis+rslot),size_tr3(axis))
-c
-c       R = omega**2 Z + xi + A W
-c
-        call ccsdt_ir_resid(axis,omega*omega,
-     1       d_rr1,d_rr2,d_rr3,rr1filename,rr2filename,rr3filename,
-     2       d_tr1(axis+rslot),d_tr2(axis+rslot),d_tr3(axis+rslot),
-     3       d_f1,d_v2,d_d1,d_t1,d_t2,d_t3,
-     4       k_f1_offset,k_v2_offset,k_d1_offset,
-     5       k_t1_offset,k_t2_offset,k_t3_offset,
-     6       k_tr1_offset,k_tr2_offset,k_tr3_offset,
-     7       size_tr1,size_tr2,size_tr3,.false.,
-     8       d_tr1(axis+zslot),d_tr2(axis+zslot),d_tr3(axis+zslot))
+     2       d_f1,d_v2,d_t1,d_t2,d_t3,
+     3       k_f1_offset,k_v2_offset,
+     4       k_t1_offset,k_t2_offset,k_t3_offset,
+     5       k_tr1_offset,k_tr2_offset,k_tr3_offset)
+        call ccsdt_o1(d_rr1(axis),d_d1(axis),d_t1,d_t2,
+     1       k_tr1_offset(axis),k_d1_offset(axis),
+     2       k_t1_offset,k_t2_offset)
+        call ccsdt_o2(d_rr2(axis),d_d1(axis),d_t1,d_t2,d_t3,
+     1       k_tr2_offset(axis),k_d1_offset(axis),
+     2       k_t1_offset,k_t2_offset,k_t3_offset)
+        call ccsdt_o3(d_rr3(axis),d_d1(axis),d_t1,d_t2,d_t3,
+     1       k_tr3_offset(axis),k_d1_offset(axis),
+     2       k_t1_offset,k_t2_offset,k_t3_offset)
+        call reconcilefile(d_rr1(axis),size_tr1(axis))
+        call reconcilefile(d_rr2(axis),size_tr2(axis))
+        call reconcilefile(d_rr3(axis),size_tr3(axis))
         call tce_residual_tr1(d_rr1(axis),k_tr1_offset(axis),rr1)
         call tce_residual_tr2(d_rr2(axis),k_tr2_offset(axis),rr2)
         call tce_residual_tr3(d_rr3(axis),k_tr3_offset(axis),rr3)
 c
-        residual = max(rr1,rr2,rr3)
+c       Ri = A Ti - omega Tr
+c
+        call tce_filename(ri1filename(axis),filename)
+        call createfile(filename,d_ri1(axis),size_tr1(axis))
+        call tce_zero(d_ri1(axis),size_tr1(axis))
+        call tce_filename(ri2filename(axis),filename)
+        call createfile(filename,d_ri2(axis),size_tr2(axis))
+        call tce_zero(d_ri2(axis),size_tr2(axis))
+        call tce_filename(ri3filename(axis),filename)
+        call createfile(filename,d_ri3(axis),size_tr3(axis))
+        call tce_zero(d_ri3(axis),size_tr3(axis))
+        call daxpyfile(1,-omega,d_tr1(axis+rslot),d_ri1(axis),
+     1       size_tr1(axis))
+        call daxpyfile(1,-omega,d_tr2(axis+rslot),d_ri2(axis),
+     1       size_tr2(axis))
+        call daxpyfile(1,-omega,d_tr3(axis+rslot),d_ri3(axis),
+     1       size_tr3(axis))
+        call ccsdt_ir_applya(axis,d_ri1(axis),d_ri2(axis),d_ri3(axis),
+     1       d_tr1(axis+zslot),d_tr2(axis+zslot),d_tr3(axis+zslot),
+     2       d_f1,d_v2,d_t1,d_t2,d_t3,
+     3       k_f1_offset,k_v2_offset,
+     4       k_t1_offset,k_t2_offset,k_t3_offset,
+     5       k_tr1_offset,k_tr2_offset,k_tr3_offset)
+        call reconcilefile(d_ri1(axis),size_tr1(axis))
+        call reconcilefile(d_ri2(axis),size_tr2(axis))
+        call reconcilefile(d_ri3(axis),size_tr3(axis))
+        call tce_residual_tr1(d_ri1(axis),k_tr1_offset(axis),ri1)
+        call tce_residual_tr2(d_ri2(axis),k_tr2_offset(axis),ri2)
+        call tce_residual_tr3(d_ri3(axis),k_tr3_offset(axis),ri3)
+c
+        residual = max(rr1,rr2,rr3,ri1,ri2,ri3)
         cpu=cpu+util_cpusec()
         wall=wall+util_wallsec()
         if (nodezero) write(LuOut,9420) iter,residual,cpu,wall
         if (residual .lt. thresh) then
           if (nodezero) write(LuOut,9410)
+          call deletefile(d_ri3(axis))
+          call deletefile(d_ri2(axis))
+          call deletefile(d_ri1(axis))
           call deletefile(d_rr3(axis))
           call deletefile(d_rr2(axis))
           call deletefile(d_rr1(axis))
-          call tce_diis_tidy()
-c         Z -> Im T = omega Z
-          call dscalfile(omega,d_tr1(axis+zslot),size_tr1(axis))
-          call dscalfile(omega,d_tr2(axis+zslot),size_tr2(axis))
-          call dscalfile(omega,d_tr3(axis+zslot),size_tr3(axis))
+          call tce_diis_cx_init()
           return
         endif
-        call tce_diis3(.false.,iter,.true.,.true.,.true.,.false.,
-     1       d_rr1(axis),d_tr1(axis+zslot),k_tr1_offset(axis),
-     2       size_tr1(axis),
-     3       d_rr2(axis),d_tr2(axis+zslot),k_tr2_offset(axis),
-     4       size_tr2(axis),
-     5       d_rr3(axis),d_tr3(axis+zslot),k_tr3_offset(axis),
-     6       size_tr3(axis),
-     7       dummy,dummy,dummy,dummy,omega,2)
+        call tce_diis_cx(cxdiis,omega,
+     1       d_rr1(axis),d_rr2(axis),d_rr3(axis),
+     2       d_ri1(axis),d_ri2(axis),d_ri3(axis),
+     3       d_tr1(axis+rslot),d_tr2(axis+rslot),d_tr3(axis+rslot),
+     4       d_tr1(axis+zslot),d_tr2(axis+zslot),d_tr3(axis+zslot),
+     5       k_tr1_offset(axis),k_tr2_offset(axis),k_tr3_offset(axis),
+     6       size_tr1(axis),size_tr2(axis),size_tr3(axis))
+        call deletefile(d_ri3(axis))
+        call deletefile(d_ri2(axis))
+        call deletefile(d_ri1(axis))
         call deletefile(d_rr3(axis))
         call deletefile(d_rr2(axis))
         call deletefile(d_rr1(axis))

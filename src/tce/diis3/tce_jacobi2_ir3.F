@@ -102,7 +102,7 @@ c
                 denom = ( 
      1             -dbl_mb(k_evl_sorted+int_mb(k_offset+p1b-1)+p1-1)
      2             -dbl_mb(k_evl_sorted+int_mb(k_offset+p2b-1)+p2-1)
-     3             -dbl_mb(k_evl_sorted+int_mb(k_offset+p3b-1)+p2-1)
+     3             -dbl_mb(k_evl_sorted+int_mb(k_offset+p3b-1)+p3-1)
      4             +dbl_mb(k_evl_sorted+int_mb(k_offset+h4b-1)+h4-1) 
      5             +dbl_mb(k_evl_sorted+int_mb(k_offset+h5b-1)+h5-1) 
      6             +dbl_mb(k_evl_sorted+int_mb(k_offset+h6b-1)+h6-1) 
