@@ -17,6 +17,7 @@ C         i1 ( h8 p4 h1 h2 )_ot + = -1 * Sum ( p7 ) * o ( h8 p7 )_o * t ( p4 p7 
 #include "util.fh"
 #include "errquit.fh"
 #include "tce.fh"
+#include "tce_cc3.fh"
       INTEGER d_i0
       INTEGER k_i0_offset
       INTEGER d_o1
@@ -39,33 +40,33 @@ C         i1 ( h8 p4 h1 h2 )_ot + = -1 * Sum ( p7 ) * o ( h8 p7 )_o * t ( p4 p7 
       CALL OFFSET_ccsdt_o3_3_1(l_i1_offset,k_i1_offset,size_i1)
       CALL TCE_FILENAME('ccsdt_o3_3_1_i1',filename)
       CALL CREATEFILE(filename,d_i1,size_i1)
-      CALL ccsdt_o3_3_1(d_o1,k_o1_offset,d_t1,k_t1_offset,d_i1,k_i1_offs
-     &et)
+      IF ((.not.cc3_on).or.cc3_xdress) CALL ccsdt_o3_3_1(d_o1,k_o1_offse
+     &t,d_t1,k_t1_offset,d_i1,k_i1_offset)
       CALL RECONCILEFILE(d_i1,size_i1)
-      CALL ccsdt_o3_3(d_t3,k_t3_offset,d_i1,k_i1_offset,d_i0,k_i0_offset
-     &)
+      IF ((.not.cc3_on).or.cc3_xdress) CALL ccsdt_o3_3(d_t3,k_t3_offset,
+     &d_i1,k_i1_offset,d_i0,k_i0_offset)
       CALL DELETEFILE(d_i1)
       IF (.not.MA_POP_STACK(l_i1_offset)) CALL ERRQUIT('ccsdt_o3',-1,MA_
      &ERR)
       CALL OFFSET_ccsdt_o3_4_1(l_i1_offset,k_i1_offset,size_i1)
       CALL TCE_FILENAME('ccsdt_o3_4_1_i1',filename)
       CALL CREATEFILE(filename,d_i1,size_i1)
-      CALL ccsdt_o3_4_1(d_o1,k_o1_offset,d_t3,k_t3_offset,d_i1,k_i1_offs
-     &et)
+      IF ((.not.cc3_on).or.cc3_xdress) CALL ccsdt_o3_4_1(d_o1,k_o1_offse
+     &t,d_t3,k_t3_offset,d_i1,k_i1_offset)
       CALL RECONCILEFILE(d_i1,size_i1)
-      CALL ccsdt_o3_4(d_t1,k_t1_offset,d_i1,k_i1_offset,d_i0,k_i0_offset
-     &)
+      IF ((.not.cc3_on).or.cc3_xdress) CALL ccsdt_o3_4(d_t1,k_t1_offset,
+     &d_i1,k_i1_offset,d_i0,k_i0_offset)
       CALL DELETEFILE(d_i1)
       IF (.not.MA_POP_STACK(l_i1_offset)) CALL ERRQUIT('ccsdt_o3',-1,MA_
      &ERR)
       CALL OFFSET_ccsdt_o3_5_1(l_i1_offset,k_i1_offset,size_i1)
       CALL TCE_FILENAME('ccsdt_o3_5_1_i1',filename)
       CALL CREATEFILE(filename,d_i1,size_i1)
-      CALL ccsdt_o3_5_1(d_o1,k_o1_offset,d_t2,k_t2_offset,d_i1,k_i1_offs
-     &et)
+      IF (.not.cc3_on) CALL ccsdt_o3_5_1(d_o1,k_o1_offset,d_t2,k_t2_offs
+     &et,d_i1,k_i1_offset)
       CALL RECONCILEFILE(d_i1,size_i1)
-      CALL ccsdt_o3_5(d_t2,k_t2_offset,d_i1,k_i1_offset,d_i0,k_i0_offset
-     &)
+      IF (.not.cc3_on) CALL ccsdt_o3_5(d_t2,k_t2_offset,d_i1,k_i1_offset
+     &,d_i0,k_i0_offset)
       CALL DELETEFILE(d_i1)
       IF (.not.MA_POP_STACK(l_i1_offset)) CALL ERRQUIT('ccsdt_o3',-1,MA_
      &ERR)
