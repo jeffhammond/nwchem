@@ -507,6 +507,7 @@ c
 #include "tce.fh"
 #include "tce_main.fh"
 #include "tce_prop.fh"
+#include "tce_cc3.fh"
 c
       integer i,j,axisA,axisB,islot
       integer d_a0,d_f1,d_v2,d_d1(3)
@@ -529,11 +530,14 @@ c
       double precision alphaout(3,3)
       double precision alphaiso
       character*1 axisname(3)
+      character*5 mname
       data axisname/'X','Y','Z'/
       character*255 filename
       logical nodezero
 c
       nodezero=(ga_nodeid().eq.0)
+      mname='CCSDT'
+      if (cc3_on) mname='CC3'
       cpu=-util_cpusec()
       wall=-util_wallsec()
       islot = ibase + 3
@@ -648,7 +652,7 @@ c
       enddo
       alphaiso = (alpha(1,1)+alpha(2,2)+alpha(3,3))/3.0d0
       if (nodezero) then
-        write(LuOut,9434) "CCSDT Imaginary-Frequency",omega,
+        write(LuOut,9434) trim(mname)//" Imaginary-Frequency",omega,
      1    alpha(1,1),alpha(2,1),alpha(3,1),
      2    alpha(2,1),alpha(2,2),alpha(3,2),
      3    alpha(3,1),alpha(3,2),alpha(3,3),
@@ -660,8 +664,9 @@ c       component, for regression testing
             if (respaxis(axisA).and.respaxis(axisB).and.
      1          ((axisA.eq.axisB).or.
      2           (dabs(alpha(axisA,axisB)).gt.1.0d-8))) then
-              write(LuOut,9437) axisname(axisA),axisname(axisB),omega,
-     1                          alpha(axisA,axisB)
+              write(LuOut,9437) trim(mname),axisname(axisA),
+     1                          axisname(axisB),omega,
+     2                          alpha(axisA,axisB)
             endif
           enddo
         enddo
@@ -669,7 +674,7 @@ c       component, for regression testing
         call util_flush(LuOut)
       endif
 c
- 9437 format(1x,'CCSDT alpha(i*omega) ',A1,A1,' at i*',f10.5,
+ 9437 format(1x,A,' alpha(i*omega) ',A1,A1,' at i*',f10.5,
      1  ' = ',f20.10)
  9020 format(1x,'Cpu & wall time / sec',2f15.1)
  9434 format(/,1x,A,' polarizability alpha(i*omega) / au',/

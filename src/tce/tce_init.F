@@ -21,6 +21,7 @@ c
 #include "tce_diis.fh"
 #include "tce_prop.fh"
 #include "tce_restart.fh"
+#include "tce_cc3.fh"
 #include "dra.fh"
 
 #ifdef MRCC_METHODS
@@ -534,6 +535,22 @@ c     linear response: the "+omega" slot holds Re T(1) and the "-omega"
 c     slot holds Im T(1) (see ccsd_ir_alpha).  The real-frequency list
 c     is therefore replaced by the imaginary one.
 c
+c
+c     CC3 (set tce:cc3 T, with model ccsdt): the CCSDT code with the
+c     triples-row terms that are not in the CC3 equations switched off
+c     (ground state, Lambda, Jacobian, response).  set tce:cc3xdress T
+c     additionally keeps [X^,T3] with the T1-transformed perturbation.
+c
+      if (.not.rtdb_get(rtdb,'tce:cc3',mt_log,1,cc3_on)) then
+        cc3_on=.false.
+      endif
+      if (.not.rtdb_get(rtdb,'tce:cc3xdress',mt_log,1,cc3_xdress)) then
+        cc3_xdress=.false.
+      endif
+      if (cc3_on.and.(model.ne.'ccsdt')) then
+        call errquit('tce_init: tce:cc3 requires the ccsdt model',0,
+     1               INPUT_ERR)
+      endif
       if (.not.rtdb_get(rtdb,'tce:imagresp',mt_log,1,imagresp)) then
         imagresp=.false.
       endif
