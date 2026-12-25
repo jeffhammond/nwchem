@@ -22,6 +22,7 @@
 #include "tce_diis.fh"
 #include "tce_prop.fh"
 #include "tce_restart.fh"
+#include "tce_cc3.fh"
 !#include "paw_params.fh"
 !
 !     CI, CC, & MBPT
@@ -580,6 +581,7 @@ cducc
       logical excitedfragment
 !
       logical ccsdtleft
+      character*8 ccsdtname
       logical tce_skip_scf
       nodezero=ga_nodeid().eq.0
       ccsdtleft=.false.
@@ -643,6 +645,8 @@ cducc
 !     ==========
 !
       call tce_init(rtdb)
+      ccsdtname='CCSDT'
+      if (cc3_on) ccsdtname='CC3'
       if (.not.rtdb_get(rtdb,'tce:densmat',mt_log,1,idens))
      1   call errquit('tce_energy:rtdb_get densmat failed',0, RTDB_ERR)
       if (nodezero) call util_flush(LuOut)
@@ -3778,7 +3782,8 @@ c end of Tsource
           cpu=-util_cpusec()
           wall=-util_wallsec()
           if(.not.ucc4) then
-           if (nodezero.and.(iter.eq.1)) write(LuOut,9050) "CCSDT"
+           if (nodezero.and.(iter.eq.1))
+     1       write(LuOut,9050) trim(ccsdtname)
           else !ucc4
            if (nodezero.and.(iter.eq.1)) write(LuOut,9050) "UCC4"
           endif
@@ -3876,8 +3881,8 @@ c
             if (nodezero) then
              if(.not.ucc4) then
               write(LuOut,9060)
-              write(LuOut,9070) "CCSDT",corr
-              write(LuOut,9080) "CCSDT",ref + corr
+              write(LuOut,9070) trim(ccsdtname),corr
+              write(LuOut,9080) trim(ccsdtname),ref + corr
              else 
               write(LuOut,9060)
               write(LuOut,9070) "UCC(4)",corr
@@ -3895,6 +3900,15 @@ c
                 write(LuOut,9082) "T triples",r3
               endif
             endif
+#if defined(CCSDTLR)
+            if (rtdb_get(rtdb,'tce:cc3jactest',mt_log,1,ccsdtleft))
+     1      then
+              if (ccsdtleft) call cc3_jactest(d_f1,d_v2,d_t1,d_t2,d_t3,
+     1          k_f1_offset,k_v2_offset,k_t1_offset,k_t2_offset,
+     2          k_t3_offset,size_t1,size_t2,size_t3)
+              ccsdtleft=.false.
+            endif
+#endif
             call deletefile(d_r3)
             call deletefile(d_r2)
             call deletefile(d_r1)
@@ -4127,7 +4141,8 @@ c Tsource
         do iter=1,maxiter
           cpu=-util_cpusec()
           wall=-util_wallsec()
-          if (nodezero.and.(iter.eq.1)) write(LuOut,9400) "CCSDT Lambda"
+          if (nodezero.and.(iter.eq.1))
+     1      write(LuOut,9400) trim(ccsdtname)//" Lambda"
           call tce_filename('lr1',filename)
           call createfile(filename,d_lr1,size_l1)
           call ccsdt_lambda1(d_f1,d_lr1,d_t1,d_t2,d_t3,d_v2,d_lambda1,
@@ -4211,7 +4226,7 @@ c Tsource
             dipole_cor_t = dsqrt( dipole_cor(1)*dipole_cor(1) +
      1                            dipole_cor(2)*dipole_cor(2) +
      2                            dipole_cor(3)*dipole_cor(3) )
-            if (nodezero) write(LuOut,9430) "CCSDT",
+            if (nodezero) write(LuOut,9430) trim(ccsdtname),
      1                    dipole_cor(1),dipole_cor(1)*debye,
      2                    dipole_cor(2),dipole_cor(2)*debye,
      3                    dipole_cor(3),dipole_cor(3)*debye,
@@ -4352,7 +4367,7 @@ c
               cpu=-util_cpusec()
               wall=-util_wallsec()
               if (nodezero.and.(iter.eq.1))
-     &          write(LuOut,9400) "CCSDT-LR"
+     &          write(LuOut,9400) trim(ccsdtname)//"-LR"
 !
               call tce_filename(rr1filename(axis),filename)
               call createfile(filename,d_rr1(axis),size_tr1(axis))
@@ -4619,7 +4634,8 @@ c
           if ((.not.(respaxis(1).and.respaxis(2).and.respaxis(3)))
      1        .and.nodezero) write(LuOut,9911)
 !
-          if (nodezero) write(LuOut,9434) "CCSDT Linear Response",
+          if (nodezero) write(LuOut,9434)
+     &      trim(ccsdtname)//" Linear Response",
      1      afreq(omegacount),auXnm/afreq(omegacount),
      2      alpha(1,1),alpha(2,1),alpha(3,1),
      3      au2ang3*alpha(1,1),au2ang3*alpha(2,1),au2ang3*alpha(3,1),

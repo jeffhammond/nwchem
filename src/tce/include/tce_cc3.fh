@@ -1,0 +1,15 @@
+c
+c     CC3 switches (see cc3_toggle_gen.py).  CC3 is obtained from the
+c     stored-T3 CCSDT code by not evaluating the triples-row terms
+c     that are absent from the CC3 equations
+c        <mu3|[F,T3] + [H^,T2]|HF> = 0 ,  H^ = exp(-T1) H exp(T1) ,
+c     (Koch, Christiansen, Jorgensen, Sanchez de Meras, Helgaker,
+c     J. Chem. Phys. 106, 1808 (1997)) and their derivatives.
+c        cc3_on      the CC3 model (set with  set tce:cc3 T )
+c        cc3_xdress  keep [X^,T3] with the T1-transformed perturbation
+c                    X^ in the triples row of the response equations
+c                    (default: the untransformed X acting on T3 only)
+c
+      logical cc3_on
+      logical cc3_xdress
+      common /tce_cc3_com/ cc3_on,cc3_xdress
