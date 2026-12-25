@@ -31,6 +31,7 @@ if [[ ! -z "$CCSDTLR" ]]; then
   ./runtests.mpi.unix procs $np tce_okg_HF_beta_ccsdt
   ./runtests.mpi.unix procs $np tce_dalton_H3_beta_ccsdt
   ./runtests.mpi.unix procs $np tce_ccsdt_imag_alpha_h3
+  ./runtests.mpi.unix procs $np tce_cc3_lih
 fi
 ./runtests.mpi.unix procs $np tce_rohf_uccsd
 ./runtests.mpi.unix procs $np tce_active_ccsdt

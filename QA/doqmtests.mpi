@@ -243,6 +243,7 @@ if [[ ! -z "$CCSDTLR" ]]; then
   ./runtests.mpi.unix procs $np tce_okg_HF_beta_ccsdt
   ./runtests.mpi.unix procs $np tce_dalton_H3_beta_ccsdt
   ./runtests.mpi.unix procs $np tce_ccsdt_imag_alpha_h3
+  ./runtests.mpi.unix procs $np tce_cc3_lih
 fi
 let "myexit+=$?"
 ./runtests.mpi.unix procs $np tce_eomsd_eomsol1
