@@ -1,0 +1,9 @@
+c
+c     DIIS history of the coupled real/imaginary response solver
+c
+      integer cxmax
+      parameter (cxmax = 12)
+      integer cxfile(12,cxmax)
+      logical cxexist(12,cxmax)
+      integer cxptr,cxnum,cxmagic
+      common /tce_diis_cx_com/ cxfile,cxexist,cxptr,cxnum,cxmagic
