@@ -1,0 +1,10 @@
+Retired code kept only for comparison with its replacements; not part of the
+build (no makefile here, not listed in any SUBDIRS). To be deleted.
+
+Imaginary-frequency (alpha(i*omega)) response, replaced by
+ccsd_ir_alpha.F / ccsdt_ir_alpha.F and diis3/tce_diis_cx*.F, tce_jacobi_cx.F:
+  ccsd_imaginary.F       old driver (was never built)
+  tce_diis3.F, tce_diis3c.F
+                         DIIS for the squared (A*A + omega**2) system
+  tce_jacobi_ir[1-4].F, tce_jacobi2_ir[1-4].F
+                         Jacobi steps used only by tce_diis3 / tce_diis3c
