@@ -15,7 +15,6 @@ tce
   freeze core
   ccsdt
   io ga
-  2eorb
 end
 
 set tce:lineresp T
