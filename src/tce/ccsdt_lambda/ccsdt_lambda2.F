@@ -296,54 +296,54 @@ C                 i3 ( h3 h4 h6 h10 p1 p7 )_yt + = -1 * Sum ( p9 ) * t ( p9 h10 
       CALL OFFSET_ccsdt_lambda2_10_1(l_i1_offset,k_i1_offset,size_i1)
       CALL TCE_FILENAME('ccsdt_lambda2_10_1_i1',filename)
       CALL CREATEFILE(filename,d_i1,size_i1)
-      IF (.not.cc3_on) CALL ccsdt_lambda2_10_1(d_f1,k_f1_offset,d_i1,k_i
-     &1_offset)
+      IF ((.not.cc3_on).or.cc3_omega) CALL ccsdt_lambda2_10_1(d_f1,k_f1_
+     &offset,d_i1,k_i1_offset)
       CALL OFFSET_ccsdt_lambda2_10_2_1(l_i2_offset,k_i2_offset,size_i2)
       CALL TCE_FILENAME('ccsdt_lambda2_10_2_1_i2',filename)
       CALL CREATEFILE(filename,d_i2,size_i2)
-      IF (.not.cc3_on) CALL ccsdt_lambda2_10_2_1(d_f1,k_f1_offset,d_i2,k
-     &_i2_offset)
+      IF ((.not.cc3_on).or.cc3_omega) CALL ccsdt_lambda2_10_2_1(d_f1,k_f
+     &1_offset,d_i2,k_i2_offset)
       CALL OFFSET_ccsdt_lambda2_10_2_2_1(l_i3_offset,k_i3_offset,size_i3
      &)
       CALL TCE_FILENAME('ccsdt_lambda2_10_2_2_1_i3',filename)
       CALL CREATEFILE(filename,d_i3,size_i3)
-      IF (.not.cc3_on) CALL ccsdt_lambda2_10_2_2_1(d_f1,k_f1_offset,d_i3
-     &,k_i3_offset)
-      IF (.not.cc3_on) CALL ccsdt_lambda2_10_2_2_2(d_t1,k_t1_offset,d_v2
-     &,k_v2_offset,d_i3,k_i3_offset)
+      IF ((.not.cc3_on).or.cc3_omega) CALL ccsdt_lambda2_10_2_2_1(d_f1,k
+     &_f1_offset,d_i3,k_i3_offset)
+      IF ((.not.cc3_on).or.cc3_omega) CALL ccsdt_lambda2_10_2_2_2(d_t1,k
+     &_t1_offset,d_v2,k_v2_offset,d_i3,k_i3_offset)
       CALL RECONCILEFILE(d_i3,size_i3)
-      IF (.not.cc3_on) CALL ccsdt_lambda2_10_2_2(d_t1,k_t1_offset,d_i3,k
-     &_i3_offset,d_i2,k_i2_offset)
+      IF ((.not.cc3_on).or.cc3_omega) CALL ccsdt_lambda2_10_2_2(d_t1,k_t
+     &1_offset,d_i3,k_i3_offset,d_i2,k_i2_offset)
       CALL DELETEFILE(d_i3)
       IF (.not.MA_POP_STACK(l_i3_offset)) CALL ERRQUIT('ccsdt_lambda2',-
      &1,MA_ERR)
-      IF (.not.cc3_on) CALL ccsdt_lambda2_10_2_3(d_t1,k_t1_offset,d_v2,k
-     &_v2_offset,d_i2,k_i2_offset)
+      IF ((.not.cc3_on).or.cc3_omega) CALL ccsdt_lambda2_10_2_3(d_t1,k_t
+     &1_offset,d_v2,k_v2_offset,d_i2,k_i2_offset)
       IF (.not.cc3_on) CALL ccsdt_lambda2_10_2_4(d_t2,k_t2_offset,d_v2,k
      &_v2_offset,d_i2,k_i2_offset)
       CALL RECONCILEFILE(d_i2,size_i2)
-      IF (.not.cc3_on) CALL ccsdt_lambda2_10_2(d_t1,k_t1_offset,d_i2,k_i
-     &2_offset,d_i1,k_i1_offset)
+      IF ((.not.cc3_on).or.cc3_omega) CALL ccsdt_lambda2_10_2(d_t1,k_t1_
+     &offset,d_i2,k_i2_offset,d_i1,k_i1_offset)
       CALL DELETEFILE(d_i2)
       IF (.not.MA_POP_STACK(l_i2_offset)) CALL ERRQUIT('ccsdt_lambda2',-
      &1,MA_ERR)
       CALL OFFSET_ccsdt_lambda2_10_3_1(l_i2_offset,k_i2_offset,size_i2)
       CALL TCE_FILENAME('ccsdt_lambda2_10_3_1_i2',filename)
       CALL CREATEFILE(filename,d_i2,size_i2)
-      IF (.not.cc3_on) CALL ccsdt_lambda2_10_3_1(d_f1,k_f1_offset,d_i2,k
-     &_i2_offset)
-      IF (.not.cc3_on) CALL ccsdt_lambda2_10_3_2(d_t1,k_t1_offset,d_v2,k
-     &_v2_offset,d_i2,k_i2_offset)
+      IF ((.not.cc3_on).or.cc3_omega) CALL ccsdt_lambda2_10_3_1(d_f1,k_f
+     &1_offset,d_i2,k_i2_offset)
+      IF ((.not.cc3_on).or.cc3_omega) CALL ccsdt_lambda2_10_3_2(d_t1,k_t
+     &1_offset,d_v2,k_v2_offset,d_i2,k_i2_offset)
       IF (.not.cc3_on) CALL ccsdt_lambda2_10_3_3(d_t2,k_t2_offset,d_v2,k
      &_v2_offset,d_i2,k_i2_offset)
       CALL RECONCILEFILE(d_i2,size_i2)
-      IF (.not.cc3_on) CALL ccsdt_lambda2_10_3(d_t1,k_t1_offset,d_i2,k_i
-     &2_offset,d_i1,k_i1_offset)
+      IF ((.not.cc3_on).or.cc3_omega) CALL ccsdt_lambda2_10_3(d_t1,k_t1_
+     &offset,d_i2,k_i2_offset,d_i1,k_i1_offset)
       CALL DELETEFILE(d_i2)
       IF (.not.MA_POP_STACK(l_i2_offset)) CALL ERRQUIT('ccsdt_lambda2',-
      &1,MA_ERR)
-      IF (.not.cc3_on) CALL ccsdt_lambda2_10_4(d_t1,k_t1_offset,d_v2,k_v
-     &2_offset,d_i1,k_i1_offset)
+      IF ((.not.cc3_on).or.cc3_omega) CALL ccsdt_lambda2_10_4(d_t1,k_t1_
+     &offset,d_v2,k_v2_offset,d_i1,k_i1_offset)
       CALL OFFSET_ccsdt_lambda2_10_5_1(l_i2_offset,k_i2_offset,size_i2)
       CALL TCE_FILENAME('ccsdt_lambda2_10_5_1_i2',filename)
       CALL CREATEFILE(filename,d_i2,size_i2)
@@ -364,8 +364,8 @@ C                 i3 ( h3 h4 h6 h10 p1 p7 )_yt + = -1 * Sum ( p9 ) * t ( p9 h10 
       IF (.not.cc3_on) CALL ccsdt_lambda2_10_8(d_t3,k_t3_offset,d_v2,k_v
      &2_offset,d_i1,k_i1_offset)
       CALL RECONCILEFILE(d_i1,size_i1)
-      IF (.not.cc3_on) CALL ccsdt_lambda2_10(d_y3,k_y3_offset,d_i1,k_i1_
-     &offset,d_i0,k_i0_offset)
+      IF ((.not.cc3_on).or.cc3_omega) CALL ccsdt_lambda2_10(d_y3,k_y3_of
+     &fset,d_i1,k_i1_offset,d_i0,k_i0_offset)
       CALL DELETEFILE(d_i1)
       IF (.not.MA_POP_STACK(l_i1_offset)) CALL ERRQUIT('ccsdt_lambda2',-
      &1,MA_ERR)

@@ -645,8 +645,8 @@ C         i1 ( h2 p1 )_vc + = 1 * Sum ( h4 p3 ) * c ( p3 h4 )_c * v ( h2 h4 p1 p
       CALL CREATEFILE(filename,d_i2,size_i2)
       CALL ccsdt_lr_alpha_offdiag_1_6_1(d_t1,k_t1_offset,d_y2,k_y2_offse
      &t,d_i2,k_i2_offset)
-      IF (.not.cc3_on) CALL ccsdt_lr_alpha_offdiag_1_6_2(d_t2,k_t2_offse
-     &t,d_y3,k_y3_offset,d_i2,k_i2_offset)
+      CALL ccsdt_lr_alpha_offdiag_1_6_2(d_t2,k_t2_offset,d_y3,k_y3_offse
+     &t,d_i2,k_i2_offset)
       CALL RECONCILEFILE(d_i2,size_i2)
       CALL ccsdt_lr_alpha_offdiag_1_6(d_b2,k_b2_offset,d_i2,k_i2_offset,
      &d_i1,k_i1_offset)
@@ -671,8 +671,8 @@ C         i1 ( h2 p1 )_vc + = 1 * Sum ( h4 p3 ) * c ( p3 h4 )_c * v ( h2 h4 p1 p
       CALL CREATEFILE(filename,d_i2,size_i2)
       CALL ccsdt_lr_alpha_offdiag_1_8_1(d_b1,k_b1_offset,d_y2,k_y2_offse
      &t,d_i2,k_i2_offset)
-      IF (.not.cc3_on) CALL ccsdt_lr_alpha_offdiag_1_8_2(d_b2,k_b2_offse
-     &t,d_y3,k_y3_offset,d_i2,k_i2_offset)
+      CALL ccsdt_lr_alpha_offdiag_1_8_2(d_b2,k_b2_offset,d_y3,k_y3_offse
+     &t,d_i2,k_i2_offset)
       CALL RECONCILEFILE(d_i2,size_i2)
       CALL ccsdt_lr_alpha_offdiag_1_8(d_t2,k_t2_offset,d_i2,k_i2_offset,
      &d_i1,k_i1_offset)
@@ -980,8 +980,8 @@ C         i1 ( h2 p1 )_vc + = 1 * Sum ( h4 p3 ) * c ( p3 h4 )_c * v ( h2 h4 p1 p
       CALL CREATEFILE(filename,d_i2,size_i2)
       CALL ccsdt_lr_alpha_offdiag_5_6_1(d_t1,k_t1_offset,d_y2,k_y2_offse
      &t,d_i2,k_i2_offset)
-      IF (.not.cc3_on) CALL ccsdt_lr_alpha_offdiag_5_6_2(d_t2,k_t2_offse
-     &t,d_y3,k_y3_offset,d_i2,k_i2_offset)
+      CALL ccsdt_lr_alpha_offdiag_5_6_2(d_t2,k_t2_offset,d_y3,k_y3_offse
+     &t,d_i2,k_i2_offset)
       CALL RECONCILEFILE(d_i2,size_i2)
       CALL ccsdt_lr_alpha_offdiag_5_6(d_a2,k_a2_offset,d_i2,k_i2_offset,
      &d_i1,k_i1_offset)
@@ -1006,8 +1006,8 @@ C         i1 ( h2 p1 )_vc + = 1 * Sum ( h4 p3 ) * c ( p3 h4 )_c * v ( h2 h4 p1 p
       CALL CREATEFILE(filename,d_i2,size_i2)
       CALL ccsdt_lr_alpha_offdiag_5_8_1(d_a1,k_a1_offset,d_y2,k_y2_offse
      &t,d_i2,k_i2_offset)
-      IF (.not.cc3_on) CALL ccsdt_lr_alpha_offdiag_5_8_2(d_a2,k_a2_offse
-     &t,d_y3,k_y3_offset,d_i2,k_i2_offset)
+      CALL ccsdt_lr_alpha_offdiag_5_8_2(d_a2,k_a2_offset,d_y3,k_y3_offse
+     &t,d_i2,k_i2_offset)
       CALL RECONCILEFILE(d_i2,size_i2)
       CALL ccsdt_lr_alpha_offdiag_5_8(d_t2,k_t2_offset,d_i2,k_i2_offset,
      &d_i1,k_i1_offset)
@@ -1096,8 +1096,8 @@ C         i1 ( h2 p1 )_vc + = 1 * Sum ( h4 p3 ) * c ( p3 h4 )_c * v ( h2 h4 p1 p
       CALL CREATEFILE(filename,d_i2,size_i2)
       CALL ccsdt_lr_alpha_offdiag_9_2_1(d_a2,k_a2_offset,d_y2,k_y2_offse
      &t,d_i2,k_i2_offset)
-      IF (.not.cc3_on) CALL ccsdt_lr_alpha_offdiag_9_2_2(d_a3,k_a3_offse
-     &t,d_y3,k_y3_offset,d_i2,k_i2_offset)
+      IF ((.not.cc3_on).or.cc3_fdress) CALL ccsdt_lr_alpha_offdiag_9_2_2
+     &(d_a3,k_a3_offset,d_y3,k_y3_offset,d_i2,k_i2_offset)
       CALL ccsdt_lr_alpha_offdiag_9_2_3(d_c1,k_c1_offset,d_y1,k_y1_offse
      &t,d_i2,k_i2_offset)
       CALL RECONCILEFILE(d_i2,size_i2)
@@ -1124,11 +1124,11 @@ C         i1 ( h2 p1 )_vc + = 1 * Sum ( h4 p3 ) * c ( p3 h4 )_c * v ( h2 h4 p1 p
      &ize_i2)
       CALL TCE_FILENAME('ccsdt_lr_alpha_offdiag_9_4_1_i2',filename)
       CALL CREATEFILE(filename,d_i2,size_i2)
-      IF (.not.cc3_on) CALL ccsdt_lr_alpha_offdiag_9_4_1(d_b1,k_b1_offse
-     &t,d_y3,k_y3_offset,d_i2,k_i2_offset)
+      IF ((.not.cc3_on).or.cc3_fdress) CALL ccsdt_lr_alpha_offdiag_9_4_1
+     &(d_b1,k_b1_offset,d_y3,k_y3_offset,d_i2,k_i2_offset)
       CALL RECONCILEFILE(d_i2,size_i2)
-      IF (.not.cc3_on) CALL ccsdt_lr_alpha_offdiag_9_4(d_a3,k_a3_offset,
-     &d_i2,k_i2_offset,d_i1,k_i1_offset)
+      IF ((.not.cc3_on).or.cc3_fdress) CALL ccsdt_lr_alpha_offdiag_9_4(d
+     &_a3,k_a3_offset,d_i2,k_i2_offset,d_i1,k_i1_offset)
       CALL DELETEFILE(d_i2)
       IF (.not.MA_POP_STACK(l_i2_offset)) CALL ERRQUIT('ccsdt_lr_alpha_o
      &ffdiag',-1,MA_ERR)
@@ -1138,8 +1138,8 @@ C         i1 ( h2 p1 )_vc + = 1 * Sum ( h4 p3 ) * c ( p3 h4 )_c * v ( h2 h4 p1 p
       CALL CREATEFILE(filename,d_i2,size_i2)
       CALL ccsdt_lr_alpha_offdiag_9_5_1(d_b2,k_b2_offset,d_y2,k_y2_offse
      &t,d_i2,k_i2_offset)
-      IF (.not.cc3_on) CALL ccsdt_lr_alpha_offdiag_9_5_2(d_b3,k_b3_offse
-     &t,d_y3,k_y3_offset,d_i2,k_i2_offset)
+      IF ((.not.cc3_on).or.cc3_fdress) CALL ccsdt_lr_alpha_offdiag_9_5_2
+     &(d_b3,k_b3_offset,d_y3,k_y3_offset,d_i2,k_i2_offset)
       CALL RECONCILEFILE(d_i2,size_i2)
       CALL ccsdt_lr_alpha_offdiag_9_5(d_c1,k_c1_offset,d_i2,k_i2_offset,
      &d_i1,k_i1_offset)
@@ -1164,11 +1164,11 @@ C         i1 ( h2 p1 )_vc + = 1 * Sum ( h4 p3 ) * c ( p3 h4 )_c * v ( h2 h4 p1 p
      &ize_i2)
       CALL TCE_FILENAME('ccsdt_lr_alpha_offdiag_9_7_1_i2',filename)
       CALL CREATEFILE(filename,d_i2,size_i2)
-      IF (.not.cc3_on) CALL ccsdt_lr_alpha_offdiag_9_7_1(d_c1,k_c1_offse
-     &t,d_y3,k_y3_offset,d_i2,k_i2_offset)
+      IF ((.not.cc3_on).or.cc3_fdress) CALL ccsdt_lr_alpha_offdiag_9_7_1
+     &(d_c1,k_c1_offset,d_y3,k_y3_offset,d_i2,k_i2_offset)
       CALL RECONCILEFILE(d_i2,size_i2)
-      IF (.not.cc3_on) CALL ccsdt_lr_alpha_offdiag_9_7(d_b3,k_b3_offset,
-     &d_i2,k_i2_offset,d_i1,k_i1_offset)
+      IF ((.not.cc3_on).or.cc3_fdress) CALL ccsdt_lr_alpha_offdiag_9_7(d
+     &_b3,k_b3_offset,d_i2,k_i2_offset,d_i1,k_i1_offset)
       CALL DELETEFILE(d_i2)
       IF (.not.MA_POP_STACK(l_i2_offset)) CALL ERRQUIT('ccsdt_lr_alpha_o
      &ffdiag',-1,MA_ERR)

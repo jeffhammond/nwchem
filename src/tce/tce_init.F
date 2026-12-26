@@ -545,7 +545,13 @@ c
         cc3_on=.false.
       endif
       if (.not.rtdb_get(rtdb,'tce:cc3xdress',mt_log,1,cc3_xdress)) then
-        cc3_xdress=.false.
+        cc3_xdress=.true.
+      endif
+      if (.not.rtdb_get(rtdb,'tce:cc3fdress',mt_log,1,cc3_fdress)) then
+        cc3_fdress=.false.
+      endif
+      if (.not.rtdb_get(rtdb,'tce:cc3omega',mt_log,1,cc3_omega)) then
+        cc3_omega=.false.
       endif
       if (cc3_on.and.(model.ne.'ccsdt')) then
         call errquit('tce_init: tce:cc3 requires the ccsdt model',0,

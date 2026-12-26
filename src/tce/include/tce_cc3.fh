@@ -10,6 +10,14 @@ c        cc3_xdress  keep [X^,T3] with the T1-transformed perturbation
 c                    X^ in the triples row of the response equations
 c                    (default: the untransformed X acting on T3 only)
 c
+c        cc3_fdress  keep f*T1**m*T3 (m>0), the T1-transformed Fock
+c                    operator acting on T3 (experimental, off)
+c        cc3_omega   keep the Lambda terms of the form y3 * (Omega_1 or
+c                    Omega_2 object) with the CC3 counting inside, instead
+c                    of dropping them whole (experimental, off)
+c
       logical cc3_on
       logical cc3_xdress
-      common /tce_cc3_com/ cc3_on,cc3_xdress
+      logical cc3_fdress
+      logical cc3_omega
+      common /tce_cc3_com/ cc3_on,cc3_xdress,cc3_fdress,cc3_omega
