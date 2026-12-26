@@ -3,13 +3,15 @@
 # polarizability is the z component (respaxis F F T).
 # DALTON CC3 reference (same geometry and basis, all electrons correlated):
 #   total energy -7.6021077986  (NWChem CC3 -7.6021077986)
-#   static alpha(zz) 12.9559198882 (CC3 linear response, from the Cauchy
-#   moment run .DISPCF).  NWChem with tce:cc3xdress T gives 12.9559231
-#   (difference 3.2e-6); without cc3xdress 12.9559945; CCSDT gives
-#   12.9610267.  The T1-transformed perturbation must be kept in the
-#   triples row of the response equations, hence cc3xdress.
-# EOM-CC3 A1 excitation energies, DALTON *CCEXCI .NCCEXCI: 0.1020084408,
-# 0.2442804419, 0.3073875755 hartree.
+#   static alpha(zz) 12.9559198881 (CC3 linear response, from the Cauchy
+#   moment run .DISPCF, .THRLEQ 1e-11); NWChem gives 12.955919887711
+#   (difference 4e-10).  CCSDT gives 12.9610267.  The CC3 response triples
+#   equation contains the T1-transformed perturbation acting on T3 and
+#   (1/2)[[X^,T2],T2] (Christiansen, Koch, Jorgensen, CPL 243, 409 (1995)).
+# EOM-CC3 A1 excitation energies, DALTON *CCEXCI .NCCEXCI with
+#   .TOLSC 1.0D-12 (the default 1e-4 limits the agreement to ~1e-6):
+#   0.102005827287, 0.244274474344, 0.30738454708 hartree (NWChem EOM-CC3
+#   with this code: 0.102005827277, 0.2442744743, 0.3073845470).
 echo
 start tce_cc3_lih
 
@@ -37,7 +39,6 @@ tce
   io ga
 end
 set tce:cc3 T
-set tce:cc3xdress T
 set tce:lineresp T
 set tce:respaxis F F T
 set tce:afreq 0.0
