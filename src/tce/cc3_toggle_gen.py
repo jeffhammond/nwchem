@@ -204,32 +204,39 @@ def classify(facs, extra):
         n[e] += 1
     return n[1], n[2], n[3], V, ylev
 
-def feasible(cum, xdress):
+def feasible(cum):
     n1, n2, n3, V, ylev = cum
-    if n2 >= 2 or n3 >= 2:
+    if n2 >= 3 or n3 >= 2:
+        return False
+    if n2 == 2 and (n3 != 0 or 'v' in V or 'f' in V):
         return False
     if n3 == 1 and n2 >= 1:
         return False
     if n3 == 1 and 'v' in V:
         return False
-    if n3 == 1 and n1 >= 1 and not xdress and 'f' in V:
-        return False
     if 'X' in V and 'f' in V and n3 == 1:
         return False
     return True
 
-def keep_leaf(cum, xdress):
+def leaf_class(cum):
+    """None: never part of CC3; '': always; otherwise the name of the
+    option (T1-dressed f or X acting on T3) that switches the term on"""
     n1, n2, n3, V, ylev = cum
-    if not feasible(cum, xdress):
-        return False
+    if not feasible(cum):
+        return None
     if n3 == 0:
-        return n2 == 1 and 'X' not in V
+        if n2 == 1 and 'X' not in V:
+            return ''
+        # (1/2)[[X^,T2],T2] of the CC3 response triples equation
+        if n2 == 2 and V == {'X'}:
+            return ''
+        return None
     # n3 == 1, n2 == 0
     if V == {'f'}:
-        return n1 == 0
+        return '' if n1 == 0 else 'fdress'
     if V == {'X'}:
-        return n1 == 0 or xdress
-    return False
+        return '' if n1 == 0 else 'xdress'
+    return None
 
 def omega_type(top):
     ys = [(nm, ix) for nm, ix in top['fidx'] if nm == 'y' and len(ix) == 6]
@@ -244,60 +251,65 @@ def omega_type(top):
     return len(ix) >= 2 and all(i in top['sumidx'] for i in ix)
 
 def decide2(nodes, extra, rowfilter):
-    """skip level per node: 0 keep, 1 always skipped in CC3, 2 skipped
-    in CC3 unless the T1-dressed [X,T3] option is on"""
-    bare = decide(nodes, extra, rowfilter, False)
-    dres = decide(nodes, extra, rowfilter, True)
-    out = {}
-    for k in bare:
-        if bare[k] and dres[k]:
-            out[k] = 1
-        elif bare[k]:
-            out[k] = 2
-        else:
-            out[k] = 0
-    return out
-
-def decide(nodes, extra, rowfilter, xdress):
-    """return dict path-tuple -> skip bool"""
+    """for every node a set of requirement-sets (a DNF over the options
+    fdress, xdress, omega): the node is evaluated in CC3 iff all the options
+    of one requirement-set are on.  frozenset() = always."""
     res = {}
+    kids = {}
     for nd in nodes:
-        # cumulative facs
+        if nd['parent'] is not None:
+            kids.setdefault(tuple(nd['parent']['path']), []).append(nd)
+    for nd in nodes:
         facs = []
         p = nd
         while p:
             facs = p['facs'] + facs
             p = p['parent']
         cum = classify(facs, extra)
-        ylev = cum[4]
-        # lines  y3 * (all-indices-contracted H^ object): these are the
-        # terms proportional to the singles/doubles residuals (Omega_1,
-        # Omega_2, zero at convergence) that the TCE Lambda equations
-        # carry; they are dropped as a whole in CC3 (a partial sum of such
-        # an object would not vanish)
-        anc = nd
-        while anc['parent']:
-            anc = anc['parent']
-        top = anc
-        if rowfilter == 'y' and omega_type(top):
-            res[tuple(nd['path'])] = True
+        top = nd
+        while top['parent']:
+            top = top['parent']
+        om = (rowfilter == 'y' and omega_type(top))
+        if rowfilter == 'y' and cum[4] != 3 and not om:
+            res[tuple(nd['path'])] = {frozenset()}
             continue
-        # rows that are unchanged in CC3
-        if rowfilter == 'y' and ylev != 3:
-            res[tuple(nd['path'])] = False
-            continue
-        if nd['haschild'] or any(re.fullmatch(r'i\d+', nm) for nm, k in nd['facs']):
-            skip = not feasible(cum, xdress)
-        else:
-            skip = not keep_leaf(cum, xdress)
-        res[tuple(nd['path'])] = skip
-    # prune non-leaf nodes whose whole subtree is dropped
-    for nd in reversed(nodes):
         if nd['haschild']:
-            ch = [c for c in nodes if c['parent'] is nd]
-            if all(res[tuple(c['path'])] for c in ch):
-                res[tuple(nd['path'])] = True
+            continue
+        if any(re.fullmatch(r'i\d+', nm) for nm, k in nd['facs']):
+            ok = feasible(cum)
+            req = frozenset(['omega']) if om else frozenset()
+            res[tuple(nd['path'])] = {req} if ok else set()
+            continue
+        c = leaf_class(cum)
+        if c is None:
+            res[tuple(nd['path'])] = set()
+        else:
+            r = set()
+            if c:
+                r.add(c)
+            if om:
+                r.add('omega')
+            res[tuple(nd['path'])] = {frozenset(r)}
+    for nd in reversed(nodes):
+        k = tuple(nd['path'])
+        if nd['haschild']:
+            acc = set()
+            for c in kids.get(k, []):
+                acc |= res.get(tuple(c['path']), set())
+            res[k] = acc
     return res
+
+def condition(reqs):
+    """Fortran logical expression for a DNF, or None if always on"""
+    if frozenset() in reqs:
+        return None
+    if not reqs:
+        return '.false.'
+    terms = []
+    for r in sorted(reqs, key=lambda r: sorted(r)):
+        terms.append('(' + '.and.'.join('cc3_' + o for o in sorted(r)) + ')'
+                     if len(r) > 1 else 'cc3_' + sorted(r)[0])
+    return '.or.'.join(terms)
 
 def patch(fname, outname, extra, rowfilter, text=None):
     lines = (text if text is not None else open(fname).read()).split('\n')
@@ -322,12 +334,13 @@ def patch(fname, outname, extra, rowfilter, text=None):
                 path = tuple(int(x) for x in suffix.split('_'))
                 callnames.add(path)
                 ncalls += 1
-                lev = dec.get(path, 0)
-                if lev:
-                    if lev == 1:
+                reqs = dec.get(path, set())
+                cond = condition(reqs)
+                if cond is not None:
+                    if cond == '.false.':
                         st2 = 'IF (.not.cc3_on) ' + st
                     else:
-                        st2 = 'IF ((.not.cc3_on).or.cc3_xdress) ' + st
+                        st2 = 'IF ((.not.cc3_on).or.' + cond + ') ' + st
                     newl = reflow(st2)
                     nskip += 1
         out.extend(newl)
