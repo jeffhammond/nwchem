@@ -68,6 +68,8 @@ alpha(i w) = sum_k (-1)^k D(2k) w^(2k).
 | HF/cc-pVDZ ground state energy | -100.230180391926 | -100.2301803919 | < 1e-10 |
 | LiH/4-31G ground state energy | -7.602107798554642 | -7.6021077986 | < 1e-10 |
 | LiH static alpha_zz | 12.955919887711 | 12.9559198881 | -4e-10 |
+| HF/cc-pVDZ static alpha_xx | 1.596147134690 | 1.59614713469 | < 1e-11 |
+| HF/cc-pVDZ static alpha_zz | 4.184931060828 | 4.18493106082 | < 1e-11 |
 | LiH EOM A1 root 1 | 0.102005827277 | 0.102005827287 | 1e-11 |
 | LiH EOM A1 root 2 | 0.2442744743 | 0.244274474344 | ~1e-10 |
 | LiH EOM A1 root 3 | 0.3073845470 | 0.30738454708 | ~1e-10 |
