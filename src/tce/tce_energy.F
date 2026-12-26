@@ -4126,12 +4126,10 @@ c
         call errquit('tce_energy: maxiter exceeded',iter,CALC_ERR)
 
  2327 continue
-c Tsource
-      if(intorb) then
-         d_v2=d_v2copy
-         k_v2_offset=k_v2copy_offset
-      endif !qducc
-c Tsource 
+c  With 2eorb the CCSDT iterations use the integrals mapped to the
+c  full v2 layout (d_v2aux); the left-hand (Lambda) and response parts
+c  need the same layout, so the compressed 2eorb integrals are restored
+c  only at the end of the CCSDT section (hashv2: key not found otherwise).
 ! -------------
 ! CCSDT   left
 ! -------------
@@ -4647,6 +4645,9 @@ c
      9      au2ang3*alphaevr(1),au2ang3*alphaevr(2),au2ang3*alphaevr(3),
      1      alphaiso,au2ang3*alphaiso,
      2      alphaani,au2ang3*alphaani
+          if (nodezero.and.cc3_on) then
+            write(LuOut,9438) alpha(1,1),alpha(2,2),alpha(3,3)
+          endif
           if (nodezero) write(LuOut,9020) cpu, wall
           call util_flush(LuOut)
 !
@@ -4675,6 +4676,12 @@ c
 ! CCSDTLR
 #endif
         endif ! leftresp
+c Tsource
+      if(intorb) then
+         d_v2=d_v2copy
+         k_v2_offset=k_v2copy_offset
+      endif !qducc
+c Tsource
 ! CCSDT
 #endif
       endif
@@ -10845,6 +10852,7 @@ c
      1  1x,'YZZ ',2f15.7,/
      2  1x,'ZZZ ',2f15.7,/
      3  1x,'--------------------------------')
+ 9438 format(1x,'CC3 alpha diagonal (xx,yy,zz) ',3f20.12)
  9434 format(/,1x,A,' polarizability / au ',/
      1  1x,'Frequency  = ',f15.7,' / au',/
      1  1x,'Wavelength = ',f15.7,' / nm',/
