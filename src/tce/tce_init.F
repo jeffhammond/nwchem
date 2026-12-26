@@ -884,6 +884,21 @@ c     ----------------------
 c
       intorb=.false.
       if (model2e.eq.'2eorb') intorb=.true.
+c
+c     2eorb does not work with CCSDT or CCSDTQ (the Lambda and response
+c     code stops late with "hashv2: key not found", see
+c     jeffhammond/nwchem#12), so it is ignored for them.
+c
+      if (intorb.and.((model.eq.'ccsdt').or.(model.eq.'ccsdtq'))) then
+        intorb=.false.
+        if (ga_nodeid().eq.0) then
+          write(LuOut,*)
+          write(LuOut,*) 'WARNING: 2eorb is ignored for ',
+     1      model(1:len_trim(model)),'; the standard 2-e integral ',
+     2      'storage is used.'
+          write(LuOut,*)
+        endif
+      endif
       if(intorb) then
         if(.not.((hftype.eq.'RHF').or.(hftype.eq.'ROHF'))) then
           call errquit('tce_init: 2eorb needs RHF/ROHF ref.',0,RTDB_ERR)
