@@ -4126,10 +4126,12 @@ c
         call errquit('tce_energy: maxiter exceeded',iter,CALC_ERR)
 
  2327 continue
-c  With 2eorb the CCSDT iterations use the integrals mapped to the
-c  full v2 layout (d_v2aux); the left-hand (Lambda) and response parts
-c  need the same layout, so the compressed 2eorb integrals are restored
-c  only at the end of the CCSDT section (hashv2: key not found otherwise).
+c Tsource
+      if(intorb) then
+         d_v2=d_v2copy
+         k_v2_offset=k_v2copy_offset
+      endif !qducc
+c Tsource 
 ! -------------
 ! CCSDT   left
 ! -------------
@@ -4676,12 +4678,6 @@ c
 ! CCSDTLR
 #endif
         endif ! leftresp
-c Tsource
-      if(intorb) then
-         d_v2=d_v2copy
-         k_v2_offset=k_v2copy_offset
-      endif !qducc
-c Tsource
 ! CCSDT
 #endif
       endif
