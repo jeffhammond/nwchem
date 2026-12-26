@@ -5,9 +5,10 @@ Branch `tce-cc3` (based on `tce-imaginary-response`).  Nothing was pushed.
 ## What was done
 
 `set tce:cc3 T` (model `ccsdt`) switches the CCSDT code into CC3 while T3 stays
-stored.  `set tce:cc3xdress T` keeps the T1-transformed perturbation in the
-triples row of the response equations (needed to match Dalton, see below).
-Both are read in `tce_init` and live in the common block of
+stored.  The T1-transformed perturbation acting on T3 and the
+(1/2)[[X^,T2],T2] term are kept in the triples row of the response equations
+(both needed to match Dalton; `set tce:cc3xdress F` removes the first one,
+for experiments).  The switches are read in `tce_init` and live in the common block of
 `src/tce/include/tce_cc3.fh`.  Output labels say CC3 instead of CCSDT.
 
 ### Definition used (Koch, Christiansen, Jorgensen, Sanchez de Meras,
@@ -35,8 +36,11 @@ the root, and wraps the CALL in `IF (.not.cc3_on)`.  A row-3 monomial is kept if
   factors; vertices or Fock elements) -- the `[H^,T2]` term;
 * or it has exactly one T3-type factor and nothing else but the bare Fock
   matrix -- the `[F,T3]` term;
-* or (response only, `cc3xdress`) one T3-type factor with the perturbation
-  X and any number of T1 (T1-transformed X).
+* or (response only, `cc3xdress`, default on) one T3-type factor with the
+  perturbation X and any number of T1 (T1-transformed X);
+* or (response only) two T2-type factors and the perturbation X, no T3 --
+  the (1/2)[[X^,T2],T2] term that DALTON's CC3 response triples equation
+  contains (cc3_xi_cont.F: <L3|[X,T3]|HF> + <L3|[[X,T2],T2]|HF> + ...).
 
 Amplitude-type factors are t, and the derivative/response amplitudes x, a, b,
 c; a derivative with respect to a T_n amplitude counts as a T_n factor.  For
@@ -63,16 +67,26 @@ alpha(i w) = sum_k (-1)^k D(2k) w^(2k).
 |---|---|---|---|
 | HF/cc-pVDZ ground state energy | -100.230180391926 | -100.2301803919 | < 1e-10 |
 | LiH/4-31G ground state energy | -7.602107798554642 | -7.6021077986 | < 1e-10 |
-| LiH static alpha_zz, cc3xdress (QA test `tce_cc3_lih`) | 12.9559231 | 12.9559198882 | +3.2e-6 |
-| LiH static alpha_zz, bare X | 12.9559945 | 12.9559198882 | +7.5e-5 |
-| LiH static alpha_zz, CCSDT (for scale) | 12.9610267 | 12.9559198882 | +5.1e-3 |
-| LiH EOM A1 root 1 | 0.1020058273 | 0.1020084408 | -2.6e-6 |
-| LiH EOM A1 root 2 | 0.2442744743 | 0.2442804419 | -6.0e-6 |
-| LiH EOM A1 root 3 | 0.3073845470 | 0.3073875755 | -3.0e-6 |
+| LiH static alpha_zz | 12.955919887711 | 12.9559198881 | -4e-10 |
+| LiH EOM A1 root 1 | 0.102005827277 | 0.102005827287 | 1e-11 |
+| LiH EOM A1 root 2 | 0.2442744743 | 0.244274474344 | ~1e-10 |
+| LiH EOM A1 root 3 | 0.3073845470 | 0.30738454708 | ~1e-10 |
 
-(The EOM numbers were obtained with the Jacobian toggles of the final
-generator but with plain EOM-CCSDT driven from a CC3 ground state; EOM-CCSDT
-itself gives 0.1019857278, 0.2442437992, 0.3073798495.)
+For scale: CCSDT static alpha_zz 12.9610267; without the (1/2)[[X^,T2],T2]
+term and with the dressed X, NWChem gave 12.9559231 (3e-6 off); with a bare X
+and without that term, 12.9559945.
+
+The Dalton excitation energies above need `.TOLSC 1.0D-12` in `*CCEXCI`: the
+default self-consistency threshold (1e-4) for the omega-dependent CC3
+eigenvalue problem leaves errors of about 1e-6 (earlier Dalton roots
+0.1020084408, 0.2442804419, 0.3073875755 were that artifact).  The
+HF/cc-pVDZ static polarizability comparison (Dalton xx=yy 1.59614713469,
+zz 4.18493106082) with the final build was NOT completed.
+
+An independent dense determinant-space implementation of CC3 (sandbox, not in
+the repository) reproduces the CCSD/CC3/CCSDT energies, the EOM-CC3 roots
+(0.102005827224, 0.244274474395, 0.307384547086) and, by finite field, the
+static alpha with the (1/2)[[X^,T2],T2] term (12.9559198898, noise ~5e-9).
 
 Finite-difference Jacobian test (`set tce:cc3jactest T`, subroutine
 `cc3_jactest.F`): J*T versus [Omega(T(1+d)) - Omega(T(1-d))]/(2d) with
@@ -81,33 +95,14 @@ d = 1e-4, LiH/4-31G, cc3 on: the difference norm is 1.5e-14 (row 1),
 toggled Jacobian is therefore the exact derivative of the toggled CC3
 equations, rows 1-3.
 
-### What did not match
-
-The static polarizability is reproduced to 2.5e-7 relative (3.2e-6 absolute)
-with `cc3xdress`, which removes 99.94 % of the CCSDT-CC3 gap; without it the
-error is 7.5e-5.  The EOM energies differ from DALTON by 3-6e-6, i.e. about
-12-40 % of the (2.3e-5) CCSDT-to-CC3 shift is not reproduced.  The Jacobian
-is an exact derivative of our equations and the ground state energy agrees to
-1e-10 (insensitive to errors in T3 of that size), so the remaining difference
-is in the definition of the triples row used by DALTON versus the monomial
-counting here (an extra or a missing small term in row 3 involving T1), not in
-the plumbing.  This was not diagnosed further.  Any claim of an exact
-agreement of CC3 alpha(w) with DALTON is therefore NOT made; the checks
-above are agreement to a few 1e-6.
-
 ### CCSDT unchanged with the toggle off
 
 * `tce_ccsdt_imag_alpha_h3` (1 process): energies and alpha(i*omega) agree
   with the reference .out to 1e-10 (last digit and sign of zero only).
-* `tce_polar_ccsdt_small` (Ne, d2h, freeze core, 2eorb; reference was run on
-  16 processes): ground-state energy agrees to 1.2e-10, but the run aborts in
-  the Lambda iterations with `hashv2: key not found` with 1 and with 2
-  processes.  The seven drivers are textually identical to the originals
-  when the wrappers are stripped, and the remaining edits (labels, switches)
-  cannot affect a hash lookup, so this is most likely a failure that already
-  exists on `tce-imaginary-response` for this d2h/freeze-core case, but
-  that was NOT verified on an unmodified build.  Please run this test on an
-  unmodified build to confirm.
+* `tce_polar_ccsdt_small` uses 2eorb, which is broken with CCSDT and above
+  (`hashv2: key not found` in the Lambda part: the 2eorb integral layout is
+  swapped back before Lambda).  This is independent of CC3; the main branch
+  ignores 2eorb for CCSDT and higher with a warning.  No CC3 input uses 2eorb.
 
 ### Not done
 
