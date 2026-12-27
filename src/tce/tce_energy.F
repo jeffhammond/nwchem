@@ -4101,7 +4101,7 @@ c Tsource
           r1 = ddotfile(d_lr1,d_lr1,size_l1)
           r2 = ddotfile(d_lr2,d_lr2,size_l2)
           r3 = ddotfile(d_lr3,d_lr3,size_l3)
-          residual = max(r1,r2,r3)
+          residual = dsqrt(max(r1,r2,r3))
           cpu=cpu+util_cpusec()
           wall=wall+util_wallsec()
           if (nodezero) write(LuOut,9420) iter,residual,cpu,wall
@@ -4710,7 +4710,7 @@ c Tsource
               rr1 = ddotfile(d_yrr1(axis),d_yrr1(axis),size_yr1(axis))
               rr2 = ddotfile(d_yrr2(axis),d_yrr2(axis),size_yr2(axis))
               rr3 = ddotfile(d_yrr3(axis),d_yrr3(axis),size_yr3(axis))
-              residual = max(rr1,rr2,rr3)
+              residual = dsqrt(max(rr1,rr2,rr3))
               cpu=cpu+util_cpusec()
               wall=wall+util_wallsec()
               if (nodezero) write(LuOut,9420) iter,residual,cpu,wall
@@ -5392,7 +5392,7 @@ c Tsource
           r2 = ddotfile(d_lr2,d_lr2,size_l2)
           r3 = ddotfile(d_lr3,d_lr3,size_l3)
           r4 = ddotfile(d_lr4,d_lr4,size_l4)
-          residual = max(r1,r2,r3,r4)
+          residual = dsqrt(max(r1,r2,r3,r4))
           cpu=cpu+util_cpusec()
           wall=wall+util_wallsec()
           if (nodezero) write(LuOut,9420) iter,residual,cpu,wall
