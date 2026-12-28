@@ -254,6 +254,7 @@ if [[ ! -z "$CCSDTLR" ]]; then
   let "myexit+=$?"
   ./runtests.mpi.unix procs $np tce_ccsdt_imag_alpha_h3
   ./runtests.mpi.unix procs $np tce_cc3_lih
+  ./runtests.mpi.unix procs $np tce_cc3_beta_lih
 fi
 ./runtests.mpi.unix procs $np tce_eomsd_eomsol1
 let "myexit+=$?"
