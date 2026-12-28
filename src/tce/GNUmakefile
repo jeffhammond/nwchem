@@ -28,7 +28,7 @@ OBJ_OPTIMIZE = tce_tile.o tce_ao1e.o tce_mo1e.o tce_ao2e.o \
       tce_restart.o tce_restart_triples.o tce_restart_quadruples.o \
       tce_dens_hh_offset.o tce_dens_hp_offset.o tce_dens_pp_offset.o tce_dens_ph_offset.o \
       get_mo_rdm_hh.o get_mo_rdm_hp.o get_mo_rdm_ph.o get_mo_rdm_pp.o \
-      ao_rdm_write.o tce_prop_start.o tce_property.o tce_diagnose_t1.o \
+      ao_rdm_write.o tce_property.o tce_diagnose_t1.o \
       tce_fourindex_driver.o tce_fock_create.o tce_multipole_create.o tce_reference_check.o \
       tce_fourindex_cleanup.o tce_fock_destroy.o tce_multipole_destroy.o \
       tce_create_t1.o tce_create_t2.o tce_create_t3.o tce_create_t4.o \
