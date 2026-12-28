@@ -180,15 +180,19 @@ def driver_calls(lines, base):
                     calls.add(tuple(int(x) for x in suf.split('_')))
     return calls
 
+# per-job renaming of tensor names (ccsdt_eta* use f for the perturbation)
+RENAME = {}
+
 def classify(facs, extra):
     """return (n1,n2,n3, vertices set, ylev)"""
     n = {1: 0, 2: 0, 3: 0}
     V = set()
     ylev = None
     for nm, k in facs:
+        nm = RENAME.get(nm, nm)
         if re.fullmatch(r'i\d+', nm):
             continue
-        if nm in ('t', 'x', 'a', 'b', 'c', 'z'):
+        if nm in ('t', 'x', 'a', 'b', 'c', 'z', 'tr', 'tra', 'trb', 'trc'):
             n[k // 2] += 1
         elif nm == 'y':
             ylev = k // 2
@@ -246,7 +250,7 @@ def omega_type(top):
     if len(others) != 1:
         return False
     nm, ix = others[0]
-    if nm in ('t', 'x', 'a', 'b', 'c', 'z'):
+    if nm in ('t', 'x', 'a', 'b', 'c', 'z', 'tr', 'tra', 'trb', 'trc'):
         return False
     return len(ix) >= 2 and all(i in top['sumidx'] for i in ix)
 
@@ -364,6 +368,20 @@ JOBS = [
     ('ccsdt_lambda/ccsdt_lambda2.F', [2], 'y'),
     ('ccsdt_lambda/ccsdt_lambda3.F', [3], 'y'),
     ('ccsdt_alpha_offdiag/ccsdt_lr_alpha_offdiag.F', [], 'y'),
+    # quadratic response (beta): third derivative terms, Lambda(1) equation
+    ('ccsdt_beta/ccsdt_lr_beta_1.F', [], 'y'),
+    ('ccsdt_beta/ccsdt_lr_beta_2.F', [], 'y'),
+    ('ccsdt_beta/ccsdt_lr_beta_3.F', [], 'y'),
+    ('ccsdt_beta/ccsdt_lr_beta_4.F', [], 'y'),
+    ('ccsdt_yr/ccsdt_y_tr1.F', [1], 'y'),
+    ('ccsdt_yr/ccsdt_y_tr2.F', [2], 'y'),
+    ('ccsdt_yr/ccsdt_y_tr3.F', [3], 'y'),
+    ('ccsdt_eta/ccsdt_eta1.F', [1], 'y', {'f': 'o'}),
+    ('ccsdt_eta/ccsdt_eta2.F', [2], 'y', {'f': 'o'}),
+    ('ccsdt_eta/ccsdt_eta3.F', [3], 'y', {'f': 'o'}),
+    ('eomccsdt/eomccsdt_y1.F', [1], 'y'),
+    ('eomccsdt/eomccsdt_y2.F', [2], 'y'),
+    ('eomccsdt/eomccsdt_y3.F', [3], 'y'),
 ]
 
 if __name__ == '__main__':
@@ -371,7 +389,11 @@ if __name__ == '__main__':
     import subprocess
     top = sys.argv[1]
     rev = sys.argv[2] if len(sys.argv) > 2 else 'tce-imaginary-response'
-    for f, extra, rf in JOBS:
+    for job in JOBS:
+        f, extra, rf = job[:3]
+        RENAME.clear()
+        if len(job) > 3:
+            RENAME.update(job[3])
         orig = subprocess.run(['git', 'show', '%s:src/tce/%s' % (rev, f)], cwd=top,
                               capture_output=True, text=True, check=True).stdout
         patch(f, top + '/' + f, extra, rf, text=orig)

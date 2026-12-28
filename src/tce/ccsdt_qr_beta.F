@@ -17,6 +17,7 @@
 #include "tce.fh"
 #include "tce_main.fh"
 #include "tce_prop.fh"
+#include "tce_cc3.fh"
 #include "tce_restart.fh"
 c
 c     CCSDT quadratic response beta(-(w1+w2);w1,w2) for the frequency
@@ -231,6 +232,7 @@ c
 #include "tce.fh"
 #include "tce_main.fh"
 #include "tce_prop.fh"
+#include "tce_cc3.fh"
 c
 c     Solve (A-omega) X = -xi for the CCSDT first-order amplitudes of
 c     the dipole perturbation along axis.  The amplitudes are stored in
@@ -366,6 +368,7 @@ c
 #include "tce.fh"
 #include "tce_main.fh"
 #include "tce_prop.fh"
+#include "tce_cc3.fh"
 c
 c     Solve  omega*L(1) + L(1) A + eta + L(0) F X = 0  for the CCSDT
 c     first-order multipliers of the dipole perturbation along axis.
@@ -495,6 +498,11 @@ c
       call reconcilefile(d_b3(axis),size_yr3(axis))
 c
       if (omega.ne.0.0d0) then
+c       In CC3 the Lambda(0)-triples terms below (and those of
+c       ccsdt_qr_y_tr2x) are dropped: they are the first-order form of
+c       the terms proportional to the CCSDT residual that the CCSDT
+c       Lambda equations do not contain explicitly, and CC3 has none
+c       (checked against DALTON CC3 at omega.ne.0).
 c       singles: Lambda0 doubles . X singles
         call tce_filename('lamc1',filename)
         call createfile(filename,dc,size_yr1(axis))
@@ -502,8 +510,9 @@ c       singles: Lambda0 doubles . X singles
         call ccsd_qr_ly2x1(d_y2,k_y2_offset,d_tr1(axis),
      1       k_tr1_offset(axis),dc,k_yr1_offset(axis),irrep_d)
 c       singles: Lambda0 triples . X doubles
-        call ccsdt_qr_ly3x2(d_y3,k_y3_offset,d_tr2(axis),
-     1       k_tr2_offset(axis),dc,k_yr1_offset(axis),irrep_d)
+        if (.not.cc3_on) call ccsdt_qr_ly3x2(d_y3,
+     1       k_y3_offset,d_tr2(axis),
+     2       k_tr2_offset(axis),dc,k_yr1_offset(axis),irrep_d)
         call reconcilefile(dc,size_yr1(axis))
         call daxpyfile(1,-omega,dc,d_b1(axis),size_yr1(axis))
         call deletefile(dc)
@@ -511,8 +520,9 @@ c       doubles: Lambda0 triples . X singles
         call tce_filename('lamc2',filename)
         call createfile(filename,dc,size_yr2(axis))
         call tce_zero(dc,size_yr2(axis))
-        call ccsdt_qr_ly3x1(d_y3,k_y3_offset,d_tr1(axis),
-     1       k_tr1_offset(axis),dc,k_yr2_offset(axis),irrep_d)
+        if (.not.cc3_on) call ccsdt_qr_ly3x1(d_y3,
+     1       k_y3_offset,d_tr1(axis),
+     2       k_tr1_offset(axis),dc,k_yr2_offset(axis),irrep_d)
         call reconcilefile(dc,size_yr2(axis))
         call daxpyfile(1,-omega,dc,d_b2(axis),size_yr2(axis))
         call deletefile(dc)
@@ -636,6 +646,7 @@ c
 #include "tce.fh"
 #include "tce_main.fh"
 #include "tce_prop.fh"
+#include "tce_cc3.fh"
 c
 c     beta(-(w1+w2);w1,w2) = -1/2 [ F(-ws,w1,w2) + F(ws,-w1,-w2) ]
 c     (see ccsd_qr_beta_eval); static: beta = -F.
@@ -764,6 +775,7 @@ c
 #include "tce.fh"
 #include "tce_main.fh"
 #include "tce_prop.fh"
+#include "tce_cc3.fh"
 c
 c     F(a,b,c) for the three perturbations whose first-order amplitudes
 c     are at the frequencies with indices ifr(1:3).  The terms are
