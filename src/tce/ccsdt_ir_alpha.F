@@ -82,7 +82,7 @@ c
           endif ! respaxis(axis)
         enddo ! axis loop
 c
-        call ccsdt_ir_alpha_eval(omega,ibase,
+        call ccsdt_ir_alpha_eval(rtdb,omega,ibase,
      1       d_a0,d_f1,d_v2,d_d1,
      2       d_t1,d_t2,d_t3,d_lambda1,d_lambda2,d_lambda3,
      3       d_tr1,d_tr2,d_tr3,
@@ -488,7 +488,7 @@ c
 c     Evaluate alpha(i*omega) from Re T (slot ibase) and Im T
 c     (slot ibase+3).
 c
-      subroutine ccsdt_ir_alpha_eval(omega,ibase,
+      subroutine ccsdt_ir_alpha_eval(rtdb,omega,ibase,
      1           d_a0,d_f1,d_v2,d_d1,
      2           d_t1,d_t2,d_t3,d_lambda1,d_lambda2,d_lambda3,
      3           d_tr1,d_tr2,d_tr3,
@@ -498,6 +498,7 @@ c
      7           k_tr1_offset,k_tr2_offset,k_tr3_offset,
      8           size_tr1,size_tr2,size_tr3,alphaout)
       implicit none
+      integer rtdb
       integer ibase
 #include "global.fh"
 #include "mafdecls.fh"
@@ -668,6 +669,8 @@ c       component, for regression testing
         write(LuOut,9020) cpu,wall
         call util_flush(LuOut)
       endif
+      call tce_alpha_debug(rtdb,"CCSDT Imaginary-Frequency",
+     1  omega,alpha)
 c
  9437 format(1x,'CCSDT alpha(i*omega) ',A1,A1,' at i*',f10.5,
      1  ' = ',f20.10)
