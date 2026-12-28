@@ -464,6 +464,8 @@ c       component, for regression testing
         write(LuOut,9020) cpu,wall
         call util_flush(LuOut)
       endif
+      call tce_alpha_debug(rtdb,"CCSD Imaginary-Frequency",
+     1  omega,alpha)
 c
  9437 format(1x,'CCSD alpha(i*omega) ',A1,A1,' at i*',f10.5,
      1  ' = ',f20.10)

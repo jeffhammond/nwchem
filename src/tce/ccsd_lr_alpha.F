@@ -577,6 +577,8 @@ c
      1      alphaiso,au2ang3*alphaiso,alphaani,au2ang3*alphaani
         endif
       endif
+      call tce_alpha_debug(rtdb,"CCSD Linear Response",
+     1  dabs(omega),alpha)
 c
       if (nodezero) write(LuOut,9020) cpu, wall
       call util_flush(LuOut)
@@ -759,6 +761,55 @@ c
       return
       end
 
+c
+c
+c
+      subroutine tce_alpha_debug(rtdb,title,omega,alpha)
+c
+c $Id$
+c
+c     Debug print of the dipole polarizability tensor in full double
+c     precision, scientific notation (17 significant digits), so that
+c     it can be compared to any precision.  The usual 7-digit
+c     polarizability tables are unchanged.
+c
+c     Enabled by    set tce:alphadebug T
+c
+c     Output lines are of the form (lower triangle mirrored)
+c       ALPHA_DEBUG <title> omega= <omega>
+c       ALPHA_DEBUG row i  a(i,1) a(i,2) a(i,3)  (three rows)
+c
+      implicit none
+#include "global.fh"
+#include "mafdecls.fh"
+#include "rtdb.fh"
+#include "stdio.fh"
+      integer rtdb
+      character*(*) title
+      double precision omega
+      double precision alpha(3,3)
+      logical alphadebug
+      integer i,j
+      double precision row(3)
+c
+      if (.not.rtdb_get(rtdb,'tce:alphadebug',mt_log,1,alphadebug))
+     1  alphadebug = .false.
+      if (.not.alphadebug) return
+      if (ga_nodeid().ne.0) return
+      write(LuOut,9000) title,omega
+c     only the lower triangle of alpha is set by the callers (the
+c     regular tables mirror it), so mirror it here as well
+      do i = 1, 3
+        do j = 1, 3
+          row(j) = alpha(max(i,j),min(i,j))
+        enddo
+        write(LuOut,9010) i,row(1),row(2),row(3)
+      enddo
+      call util_flush(LuOut)
+ 9000 format(1x,'ALPHA_DEBUG ',a,' omega= ',1p,e25.16e3)
+ 9010 format(1x,'ALPHA_DEBUG row',i2,1p,3e26.16e3)
+      return
+      end
 #ifdef DENOM_EXPER
 c====================================================================
 c             DENOMINATOR EXPERIMENT

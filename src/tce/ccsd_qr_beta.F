@@ -184,7 +184,7 @@ c
         if (nodezero) write(6,*) 'calling ccsd_qr_alpha_eval'
         call util_flush(6)
 #endif
-        call ccsd_qr_alpha_eval(w2,d_a0,d_f1,d_v2,d_d1,
+        call ccsd_qr_alpha_eval(rtdb,w2,d_a0,d_f1,d_v2,d_d1,
      1       d_t1,d_t2,d_y1,d_y2,d_ta1,d_ta2,d_ya1,d_ya2,
      2       k_a0_offset,k_f1_offset,k_v2_offset,k_d1_offset,
      4       k_t1_offset,k_t2_offset,k_y1_offset,k_y2_offset,
@@ -533,7 +533,7 @@ c
       end
 
 
-      subroutine ccsd_qr_alpha_eval(omega,d_a0,d_f1,d_v2,d_d1,
+      subroutine ccsd_qr_alpha_eval(rtdb,omega,d_a0,d_f1,d_v2,d_d1,
      1           d_t1,d_t2,d_y1,d_y2,d_tr1,d_tr2,d_yr1,d_yr2,
      2           k_a0_offset,k_f1_offset,k_v2_offset,k_d1_offset,
      3           k_t1_offset,k_t2_offset,k_y1_offset,k_y2_offset,
@@ -548,6 +548,7 @@ c
 #include "tce_main.fh"
 #include "tce_prop.fh"
 c
+      integer rtdb
       integer i,j,dummy,axis,axisA,axisB
       integer irrep_g
       parameter (irrep_g=0)
@@ -719,6 +720,8 @@ c
      8    alphaevr(1),alphaevr(2),alphaevr(3),
      9    au2ang3*alphaevr(1),au2ang3*alphaevr(2),au2ang3*alphaevr(3),
      1    alphaiso,au2ang3*alphaiso,alphaani,au2ang3*alphaani
+      call tce_alpha_debug(rtdb,"CCSD Lambda Response",
+     1  omega,alpha)
       else
         if (nodezero) write(LuOut,9435) "CCSD Lambda Response",
      1    omega,
@@ -731,6 +734,8 @@ c
      8    alphaevr(1),alphaevr(2),alphaevr(3),
      9    au2ang3*alphaevr(1),au2ang3*alphaevr(2),au2ang3*alphaevr(3),
      1    alphaiso,au2ang3*alphaiso,alphaani,au2ang3*alphaani
+      call tce_alpha_debug(rtdb,"CCSD Lambda Response",
+     1  omega,alpha)
       endif
       if (nodezero) write(LuOut,9020) cpu, wall
       call util_flush(LuOut)

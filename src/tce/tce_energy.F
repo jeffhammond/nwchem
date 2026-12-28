@@ -4650,6 +4650,8 @@ c
           if (nodezero.and.cc3_on) then
             write(LuOut,9438) alpha(1,1),alpha(2,2),alpha(3,3)
           endif
+      call tce_alpha_debug(rtdb,trim(ccsdtname)//" Linear Response",
+     1  afreq(omegacount),alpha)
           if (nodezero) write(LuOut,9020) cpu, wall
           call util_flush(LuOut)
 !
@@ -5500,6 +5502,8 @@ c
      9      au2ang3*alphaevr(1),au2ang3*alphaevr(2),au2ang3*alphaevr(3),
      1      alphaiso,au2ang3*alphaiso,
      2      alphaani,au2ang3*alphaani
+      call tce_alpha_debug(rtdb,"CCSDTQ Linear Response",
+     1  afreq(omegacount),alpha)
           if (nodezero) write(LuOut,9020) cpu, wall
           call util_flush(LuOut)
 !
