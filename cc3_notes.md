@@ -97,6 +97,71 @@ d = 1e-4, LiH/4-31G, cc3 on: the difference norm is 1.5e-14 (row 1),
 toggled Jacobian is therefore the exact derivative of the toggled CC3
 equations, rows 1-3.
 
+### Quadratic response (first hyperpolarizability beta)
+
+The same generator now covers the quadratic-response terms:
+`ccsdt_lr_beta_1..4` (third derivative of the Lagrangian), `ccsdt_eta1..3`
+(eta(1), the dipole in place of the Fock matrix), `ccsdt_y_tr1..3` (Lambda(0)
+second derivative along T(1)) and the left Jacobian `eomccsdt_y1..3` used
+to solve for Lambda(1).  Tensor names `tr, tra, trb, trc` are amplitude
+factors, and in the eta routines `f` is the perturbation (`RENAME` in the
+generator).  Terms containing a rank-3 Lambda are filtered with the same
+rules as for the Lambda equations.
+
+At omega != 0 the Lambda(1) right-hand side of the CCSDT code also has the
+terms `-omega * Lambda0(3) . X(1,2)` (`ccsdt_qr_ly3x1`, `ccsdt_qr_ly3x2`) and
+the Lambda0(3).dOmega(1,2) terms of `ccsdt_qr_y_tr2x`.  They are the first-order
+forms of the terms proportional to the CCSDT residual that the CCSDT Lambda
+equations do not carry explicitly, and CC3 has no such terms: they are
+skipped when `cc3_on` (keeping them, or switching on `cc3_omega`, gives
+beta_zzz = -1567.35 instead of -1630.13 for LiH EOPE at omega = 0.05).
+The corresponding Lambda0(2).X(1) term (`ccsd_qr_ly2x1`) stays.
+
+DALTON CC3 (*CCQR, unrelaxed, all electrons) against NWChem, LiH/4-31G
+(c2v, geometry above) and HF/cc-pVDZ (R = 1.7328795 bohr), tce thresh 1e-11
+(the DALTON print has 8 significant digits, all of which agree):
+
+| case | component | NWChem | DALTON |
+|---|---|---|---|
+| LiH static | zzz | -1040.380495117 | -1040.3805 |
+| LiH static | xxz | -639.974914008 | -639.97491 |
+| LiH SHG 0.02 | zzz / xxz / zxx | -1268.831016925 / -718.066733486 / -740.939273531 | -1268.8310 / -718.06673 / -740.93927 |
+| LiH EOPE 0.05 | zzz / xxz / xzx | -1630.131302682 / -807.189956757 / -864.193037077 | -1630.1313 / -807.18996 / -864.19304 |
+| LiH OR 0.05 | zzz / xxz / zxx | -1630.131302682 / -864.193037077 / -807.189956757 | -1630.1313 / -864.19304 / -807.18996 |
+| HF static | zzz / xxz | 13.038572161 / 2.165991809 | 13.038572 / 2.1659918 |
+| HF SHG 0.05 | zzz / xxz / zxx | 13.579719191 / 2.370179457 / 2.207365581 | 13.579719 / 2.3701795 / 2.2073656 |
+
+Frequency-dependent CC3 alpha (symmetric, `lineresp`) against the DALTON
+Cauchy series for LiH/4-31G: alpha_zz(0.02) = 13.338031367 (series
+13.3380313698).
+
+HF, d-aug-cc-pVDZ (r = 1.7328 bohr, spherical, frozen core, the doubly
+augmenting exponents zeta1**2/zeta0 unrounded: see
+https://github.com/MolSSI-BSE/basis_set_exchange/issues/390), SHG, against
+Table II of O'Neill, Kallay, Gauss, J. Chem. Phys. 127, 134109 (2007):
+| omega | component | NWChem CC3 | DALTON CC3 | paper CC3 |
+|---|---|---|---|---|
+| 0 | zzz | -8.228326310 | -8.2283264 | -8.2283 |
+| 0 | xxz = zxx | -0.494236696 | -0.49423679 | -0.4942 |
+| 0.05 | zzz | -8.670599894 | -8.6706000 | -8.6706 |
+| 0.05 | xxz | -0.649812380 | -0.64981247 | -0.6498 |
+| 0.05 | zxx | -0.523522380 | -0.52352245 | -0.5235 |
+| 0.075 | zzz | -9.275552702 | -9.2755528 | -9.2169 |
+| 0.075 | xxz | -0.902618010 | -0.90261812 | -0.8742 |
+| 0.075 | zxx | -0.561137671 | -0.56113776 | -0.5283 |
+| 0.1 | zzz | -10.235537885 | -10.235538 | -10.2355 |
+| 0.1 | xxz | -1.416931539 | -1.4169317 | -1.4169 |
+| 0.1 | zxx | -0.614662424 | -0.61466251 | -0.6147 |
+
+(NWChem run with tce thresh 1e-8; DALTON `.FREEZE 1 0`, `.THRLEQ 1e-9`.)
+NWChem and DALTON agree at every point.  The paper agrees with both except
+for its omega = 0.075 CC3 row, which is also off the smooth omega**2/omega**4
+trend of its own CCSD and CCSDT columns (the NWChem and DALTON values fit
+that trend), so that row of the table looks erroneous.  CCSDT (same code,
+tce:cc3 off) against the paper: omega = 0: zzz -8.327357924 (paper -8.3274),
+xxz -0.543003571 (-0.5430); omega = 0.05: zzz -8.774008474 (-8.7740), xxz
+-0.701963832 (-0.7020), zxx -0.573841320 (-0.5738).
+
 ### CCSDT unchanged with the toggle off
 
 * `tce_ccsdt_imag_alpha_h3` (1 process): energies and alpha(i*omega) agree
