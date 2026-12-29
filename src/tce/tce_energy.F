@@ -126,6 +126,10 @@
       integer k_e2_offset      ! Offset for e2 file
       integer size_e2          ! File size in doubles
       double precision ref     ! Ground state energy
+      double precision ffield(3)   ! finite electric field (a.u.), fixed orbitals
+      double precision dnuc_ff(3)  ! nuclear dipole (not used in the energy)
+      logical ffon                 ! finite field on
+      integer ffaxis
       double precision corr    ! Correlation energy
       double precision mbpt2   ! Correlation energy
       double precision mbpt3   ! Correlation energy
@@ -647,6 +651,21 @@ cducc
       call tce_init(rtdb)
       ccsdtname='CCSDT'
       if (cc3_on) ccsdtname='CC3'
+!     Fixed-orbital finite electric field (validation of response code):
+!     H = H0 - F.mu with the zero-field SCF orbitals; the field enters the
+!     MO Fock matrix and the reference energy, the SCF is not redone.
+      ffield(1)=0.0d0
+      ffield(2)=0.0d0
+      ffield(3)=0.0d0
+      ffon=.false.
+      if (rtdb_get(rtdb,'tce:ffield',mt_dbl,3,ffield)) then
+        ffon=(ffield(1).ne.0.0d0.or.ffield(2).ne.0.0d0.or.
+     1        ffield(3).ne.0.0d0)
+      endif
+      if (ffon) then
+        if (ioalg.ne.2) call errquit(
+     1    'tce_energy: tce:ffield requires io ga',0,INPUT_ERR)
+      endif
       if (.not.rtdb_get(rtdb,'tce:densmat',mt_log,1,idens))
      1   call errquit('tce_energy:rtdb_get densmat failed',0, RTDB_ERR)
       if (nodezero) call util_flush(LuOut)
@@ -971,7 +990,7 @@ c
 !     Parallel integral transformation
 !     ================================
 !
-      if (left) then
+      if (left.or.ffon) then
         cpu = - util_cpusec()
         wall = - util_wallsec()
         call tce_nud1(dipole_scf)
@@ -1257,6 +1276,23 @@ c
           write(LuOut,*) 'Reading in 1-electron integrals now...'
         endif
         call f1_restart_read(d_f1,k_f1_offset,size_1e,handle_f1)
+      endif
+      if (ffon) then
+        call tce_nud1(dnuc_ff)
+        do ffaxis = 1, 3
+          if (ffield(ffaxis).ne.0.0d0) then
+            if (size_d1(ffaxis).ne.size_1e) call errquit(
+     1        'tce_energy: ffield needs dipole/Fock of equal layout'
+     2        //' (use C1 symmetry or a totally symmetric axis)',
+     3        ffaxis,INPUT_ERR)
+            call ga_add(1.0d0,d_f1,-ffield(ffaxis),d_d1(ffaxis),d_f1)
+!           <0|V|0> with V = -F.mu_el (nuclear part is a constant)
+            ref = ref - ffield(ffaxis)*(dipole_scf(ffaxis)
+     1                                 - dnuc_ff(ffaxis))
+          endif
+        enddo
+        if (nodezero) write(LuOut,9459) ffield(1),ffield(2),ffield(3),
+     1    ref
       endif
       call gatoeaf(d_f1)
       cpu = cpu + util_cpusec()
@@ -10891,6 +10927,8 @@ c
      3            'the average and anisotropic polarizabilities ',
      4            'are surely wrong.',/)
  9440 format(1x,A3,' axis ( ',A4,'symmetry)')
+ 9459 format(/,1x,'Fixed-orbital finite field F = ',3f12.8,/,1x,
+     1  'reference energy <0|H0-F.mu|0> = ',f22.12)
  9450 format(1x,'(T) & [T] code has been provided by ',
      1  'A.A.Auer (Waterloo)')
  9460 format(/,1x,'Excited state root',i3,/
