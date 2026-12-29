@@ -108,6 +108,77 @@ def richardson(hs, vals):
     return M[0][n] / M[0][0]
 
 
+def solve(A, b):
+    n = len(b)
+    M = [row[:] + [v] for row, v in zip(A, b)]
+    for c in range(n):
+        p = max(range(c, n), key=lambda r: abs(M[r][c]))
+        M[c], M[p] = M[p], M[c]
+        for r in range(n):
+            if r != c:
+                f = M[r][c] / M[c][c]
+                M[r] = [a - f * b2 for a, b2 in zip(M[r], M[c])]
+    return [M[i][n] / M[i][i] for i in range(n)]
+
+
+def poly_fit_props(E, axis, h, K):
+    """High-order fit of the energy along one axis from E(+-k h), k=0..K.
+    Odd part  (E(F)-E(-F))/2 = sum_{j odd}  e_j F^j  (e_1=-mu, e_3=-beta/6)
+    Even part (E(F)+E(-F))/2-E0 = sum_{j even} e_j F^j (e_2=-alpha/2)
+    K points give K coefficients each (exact interpolation, no extrapolation
+    in h); returns (mu, alpha, beta)."""
+    ks = list(range(1, K + 1))
+    Fs = [k * h for k in ks]
+    odd = [(E[(axis, k)] - E[(axis, -k)]) / 2 for k in ks]
+    ev = [(E[(axis, k)] + E[(axis, -k)]) / 2 - E[(axis, 0)] for k in ks]
+    co = solve([[F ** (2 * j + 1) for j in range(K)] for F in Fs], odd)
+    ce = solve([[F ** (2 * j + 2) for j in range(K)] for F in Fs], ev)
+    return -co[0], -2 * ce[0], -6 * co[1]
+
+
+def main_fit(a, template):
+    K = a.npoints
+    h = a.steps[0]
+    axes = sorted({AX[p.split('_')[1][0]] for p in a.props})
+    jobs = {}
+    def name(i, k):
+        v = [0.0, 0.0, 0.0]
+        v[i] = k * h
+        return "F_%s_%s_%s" % tuple("%+.6f" % x for x in v), tuple(v)
+    for i in axes:
+        for k in range(-K, K + 1):
+            n, v = name(i, k)
+            jobs[n] = v
+    wd = os.path.abspath(a.workdir)
+    if a.dry_run:
+        for n, v in jobs.items():
+            os.makedirs(os.path.join(wd, n), exist_ok=True)
+            open(os.path.join(wd, n, "in.nw"), "w").write(make_input(template, v))
+        print("wrote %d inputs under %s" % (len(jobs), wd))
+        return
+    def go(n):
+        return n, run_point(os.path.join(wd, n), make_input(template, jobs[n]),
+                            a.run, a.reuse, a.energy_regex)
+    with ThreadPoolExecutor(a.jobs) as ex:
+        En = dict(ex.map(go, sorted(jobs)))
+    results = {}
+    for i in axes:
+        E = {(i, k): En[name(i, k)[0]] for k in range(-K, K + 1)}
+        mu, al, be = poly_fit_props(E, i, h, K)
+        c = "xyz"[i]
+        res = {"mu_" + c: mu, "alpha_" + c + c: al, "beta_" + c * 3: be}
+        # the same fit with one point fewer shows truncation/noise level
+        prev = poly_fit_props(E, i, h, K - 1) if K > 1 else (float('nan'),) * 3
+        prevd = {"mu_" + c: prev[0], "alpha_" + c + c: prev[1], "beta_" + c * 3: prev[2]}
+        for p in a.props:
+            if p in res:
+                print("%-10s fit(K=%d, h=%g) = %.9f   [K=%d: %.9f]" % (
+                    p, K, h, res[p], K - 1, prevd[p]))
+        results.update(res)
+    if a.json:
+        json.dump({"energies": En, "results": results}, open(a.json, "w"), indent=1)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -122,10 +193,24 @@ def main():
     ap.add_argument("-j", "--jobs", type=int, default=1, help="concurrent jobs")
     ap.add_argument("--reuse", action="store_true", help="reuse finished out.log files")
     ap.add_argument("--energy-regex", default=ENERGY_RE)
+    ap.add_argument("--correlation", action="store_true",
+                    help="use the correlation energy (<MODEL> correlation energy / hartree) "
+                         "instead of the total energy: the reference energy is exactly "
+                         "linear in the field, so alpha and beta are unchanged, but the "
+                         "rounding noise of the energy is ~1e3 times smaller (mu is then "
+                         "incomplete)")
+    ap.add_argument("--fit", action="store_true",
+                    help="high-order polynomial fit from E(+-k h), k=1..npoints, h=steps[0] "
+                         "(diagonal mu_i, alpha_ii, beta_iii; avoids the 1/h^3 noise of small steps)")
+    ap.add_argument("--npoints", type=int, default=4)
     ap.add_argument("--dry-run", action="store_true", help="write inputs only")
     ap.add_argument("--json", help="write results to this file")
     a = ap.parse_args()
     template = open(a.template).read()
+    if a.correlation:
+        a.energy_regex = r"correlation energy / hartree\s*=\s*(-?\d+\.\d+)"
+    if a.fit:
+        return main_fit(a, template)
 
     # collect unique field points
     jobs = {}
