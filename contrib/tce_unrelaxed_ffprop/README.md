@@ -19,6 +19,12 @@ is not redone.  `ffprop.py` runs one task per field, reads
 (`mu = -dE/dF`, `alpha_ij = -d2E/dFi dFj`, `beta_iii = -d3E/dFi^3`) at several
 steps, then a Richardson fit in h^2 (one term per step).
 
+For higher accuracy (`beta` to ~1e-8) use `--fit --npoints K --steps h
+--correlation`: an exact odd/even polynomial fit through E(+-k h), k=1..K,
+on the correlation energy (the reference energy is exactly linear in F, and
+the rounding noise is ~1e3 smaller).  K=5-7 with h=0.003-0.006 and TCE
+`thresh` 1e-13/1e-14 works well; see `BETA_VALIDATION.md`.
+
 ## Restrictions
 
 * `io ga` only; `recompf` on (default).

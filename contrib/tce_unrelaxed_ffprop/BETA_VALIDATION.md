@@ -16,7 +16,7 @@ beta = -d3E/dF3 = d2mu/dF2, alpha = -d2E/dF2.
   exactly linear in F with fixed orbitals, so alpha and beta are unchanged,
   while the rounding noise (about 1e-12 on E ~ -100 Eh, divided by 2h^3)
   is roughly 1e3 smaller.
-* SCF and TCE thresholds 1e-13, spherical 6-31+G, C1, all electrons,
+* SCF threshold 1e-13, TCE threshold 1e-13 (1e-14 for CN), spherical 6-31+G, C1, all electrons,
   `io ga`.
 * LR: `tce:lineresp/leftresp/respaxis F F T`, `afreq 0`, `shgfreq 0`.
 
@@ -38,19 +38,36 @@ HF r=1.7328; H2O O(0,0,0), H(0,+-1.4306,-1.1076); CN r=2.2145, UHF doublet.
 | H2O | CC3 | 11.475144236 | 11.475144204 | 3e-8 |
 | H2O | CCSDT | 11.482541711 | 11.482541618 | 9e-8 |
 
-CN (UHF, very polarizable, beta ~ 245) is not converged by this fit: the
-correlation energy varies by 0.02 Eh over |F|<=0.03 so h=0.006 is too large
-(K=4 and K=5 differ by 4e-3; CCSD gives 244.6763 vs QR 244.6786).  Use the
-earlier 3-step Richardson on total energies (h=0.002/0.004/0.008):
+### CN (UHF doublet, beta ~ 245)
 
-| system | model | FF Richardson | QR | diff |
+CN needs tighter convergence of the TCE iterations.  With TCE `thresh 1e-14`
+(SCF stays at 1e-13; 1e-15 does not converge in the SCF), h=0.003, K=7:
+
+| model | alpha_zz FF | beta_zzz FF (K=7) | QR | diff |
 |---|---|---|---|---|
-| CN | CCSD | 244.678648 | 244.678612 | 3.7e-5 |
-| CN | CC3 | 238.143426 | 238.143413 | 1.3e-5 |
-| CN | CCSDT | 246.896434 | 246.896446 | -1.1e-5 |
+| CCSD | 25.422466519 | 244.678611936 | 244.678611890 | 5e-8 |
+| CC3 | 25.793754719 | 238.143413694 | 238.143413745 | 5e-8 |
+| CCSDT | 26.149236519 | 246.896445888 | 246.896445973 | 9e-8 |
 
-(relative 1e-7 or better).  A smaller h with the fit was not tried.  alpha_zz
-agrees to 1e-7 or better throughout.
+(the K=6 fits agree within 1.5e-7.)  Quadratic response was unchanged by
+tightening thresholds to 1e-13 (244.678611890).
+
+Why the step scan mattered, CN CCSD at TCE `thresh 1e-13`:
+
+| h | K | beta_zzz |
+|---|---|---|
+| 0.006 | 5 | 244.676297 (truncation) |
+| 0.0045 | 7 / 6 | 244.678617157 / 244.678602037 (truncation) |
+| 0.003 | 5 | 244.678601197 |
+| 0.003 | 7 | 244.678610684 |
+| 0.0025 | 7 | 244.678609260 |
+| 0.002 | 6 | 244.678609800 |
+
+Once truncation is gone the values scatter by ~1e-6 between grids: that is
+noise from the TCE convergence (correlation energies differ by ~1e-14 between
+thresh 1e-13 and 1e-14, amplified by the fit), not a response-code error.
+HF and H2O (beta ~ 10) were run with TCE 1e-13, where the same noise is
+below 1e-7.
 
 ## Notes
 
