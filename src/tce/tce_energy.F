@@ -1286,6 +1286,13 @@ c
         call f1_restart_read(d_f1,k_f1_offset,size_1e,handle_f1)
       endif
       if (ffon) then
+!       The TCE "dipole" integrals d_d1 are the electron position
+!       operator r (no charge): <i|r|j>.  H = H0 - F.mu with
+!       mu = sum_nuclei Z R - sum_electrons r, i.e. the electron term is
+!       +F.r and the nuclear dipole is a constant.
+        dnuc_ff(1)=0.0d0
+        dnuc_ff(2)=0.0d0
+        dnuc_ff(3)=0.0d0
         call tce_nud1(dnuc_ff)
         do ffaxis = 1, 3
           if (ffield(ffaxis).ne.0.0d0) then
@@ -1293,10 +1300,11 @@ c
      1        'tce_energy: ffield needs dipole/Fock of equal layout'
      2        //' (use C1 symmetry or a totally symmetric axis)',
      3        ffaxis,INPUT_ERR)
-            call ga_add(1.0d0,d_f1,-ffield(ffaxis),d_d1(ffaxis),d_f1)
-!           <0|V|0> with V = -F.mu_el (nuclear part is a constant)
-            ref = ref - ffield(ffaxis)*(dipole_scf(ffaxis)
+            call ga_add(1.0d0,d_f1,ffield(ffaxis),d_d1(ffaxis),d_f1)
+!           <0|V|0> = F <r_el> - F mu_nuc ; dipole_scf = mu_nuc + <r_el>
+            ref = ref + ffield(ffaxis)*(dipole_scf(ffaxis)
      1                                 - dnuc_ff(ffaxis))
+     2                - ffield(ffaxis)*dnuc_ff(ffaxis)
           endif
         enddo
         if (nodezero) write(LuOut,9459) ffield(1),ffield(2),ffield(3),
