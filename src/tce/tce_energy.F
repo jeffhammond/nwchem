@@ -10530,6 +10530,8 @@ c
             call deletefile(d_q1(axis))
           enddo
         endif
+      endif
+      if (left.or.ffon) then
         do axis=3,1,-1
           call deletefile(d_d1(axis))
         enddo
@@ -10731,6 +10733,8 @@ c
      1        call errquit("tce_energy: MA problem",3020+axis,MA_ERR)
           enddo
         endif
+      endif
+      if (left.or.ffon) then
         do axis=3,1,-1
           if (.not.ma_pop_stack(l_d1_offset(axis)))
      1      call errquit("tce_energy: MA problem",3010+axis,MA_ERR)
