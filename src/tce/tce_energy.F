@@ -662,6 +662,14 @@ cducc
         ffon=(ffield(1).ne.0.0d0.or.ffield(2).ne.0.0d0.or.
      1        ffield(3).ne.0.0d0)
       endif
+      if (ffon.and.cc3_on) then
+!       CC3 in a one-electron perturbation: the perturbation is dressed
+!       like the perturbation X of CC3 response theory, i.e. the terms
+!       f(ov)*T1*T3 and f(ov)*T2*T2 of the triples row are kept (f(ov)=0
+!       for the unperturbed HF orbitals, so only the field contributes)
+        cc3_fdress=.true.
+        cc3_ft2t2=.true.
+      endif
       if (ffon) then
         if (ioalg.ne.2) call errquit(
      1    'tce_energy: tce:ffield requires io ga',0,INPUT_ERR)

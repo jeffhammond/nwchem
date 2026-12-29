@@ -553,6 +553,9 @@ c
       if (.not.rtdb_get(rtdb,'tce:cc3omega',mt_log,1,cc3_omega)) then
         cc3_omega=.false.
       endif
+      if (.not.rtdb_get(rtdb,'tce:cc3ft2t2',mt_log,1,cc3_ft2t2)) then
+        cc3_ft2t2=.false.
+      endif
       if (cc3_on.and.(model.ne.'ccsdt')) then
         call errquit('tce_init: tce:cc3 requires the ccsdt model',0,
      1               INPUT_ERR)

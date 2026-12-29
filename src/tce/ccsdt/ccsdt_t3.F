@@ -146,13 +146,13 @@ C         i1 ( h9 h10 p4 h1 h2 h3 )_vt + = 1 * Sum ( p7 p8 ) * t ( p4 p7 p8 h1 h
       CALL OFFSET_ccsdt_t3_1_4_1(l_i2_offset,k_i2_offset,size_i2)
       CALL TCE_FILENAME('ccsdt_t3_1_4_1_i2',filename)
       CALL CREATEFILE(filename,d_i2,size_i2)
-      IF (.not.cc3_on) CALL ccsdt_t3_1_4_1(d_f1,k_f1_offset,d_i2,k_i2_of
-     &fset)
+      IF ((.not.cc3_on).or.cc3_ft2t2) CALL ccsdt_t3_1_4_1(d_f1,k_f1_offs
+     &et,d_i2,k_i2_offset)
       IF (.not.cc3_on) CALL ccsdt_t3_1_4_2(d_t1,k_t1_offset,d_v2,k_v2_of
      &fset,d_i2,k_i2_offset)
       CALL RECONCILEFILE(d_i2,size_i2)
-      IF (.not.cc3_on) CALL ccsdt_t3_1_4(d_t2,k_t2_offset,d_i2,k_i2_offs
-     &et,d_i1,k_i1_offset)
+      IF ((.not.cc3_on).or.cc3_ft2t2) CALL ccsdt_t3_1_4(d_t2,k_t2_offset
+     &,d_i2,k_i2_offset,d_i1,k_i1_offset)
       CALL DELETEFILE(d_i2)
       IF (.not.MA_POP_STACK(l_i2_offset)) CALL ERRQUIT('ccsdt_t3',-1,MA_
      &ERR)
