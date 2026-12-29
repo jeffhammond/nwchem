@@ -8,9 +8,12 @@ fixed, which is what CC response (without orbital relaxation) computes.
 
 ## How it works
 
-`set tce:ffield Fx Fy Fz` (a.u.) makes `tce_energy` add `-F.mu` (MO dipole
-integrals) to the MO Fock matrix and `-F.mu_el` to the reference energy
-(`mu_el` is the electronic dipole; the nuclear term is a constant).  The SCF
+`set tce:ffield Fx Fy Fz` (a.u.) makes `tce_energy` add `-F.mu` to the MO
+Fock matrix and to the reference energy, with the physical dipole
+`mu = sum Z R - sum r` (the TCE dipole integrals are the electron position
+operator r, so the electron term is `+F.r`; the nuclear dipole is a
+constant).  `mu_i` from the finite field is then the total dipole and
+`beta_iii` has the sign of the response-code beta.  The SCF
 is not redone.  `ffprop.py` runs one task per field, reads
 `<MODEL> total energy / hartree`, and forms central differences
 (`mu = -dE/dF`, `alpha_ij = -d2E/dFi dFj`, `beta_iii = -d3E/dFi^3`) at several
