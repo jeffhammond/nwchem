@@ -182,6 +182,9 @@ def driver_calls(lines, base):
 
 # per-job renaming of tensor names (ccsdt_eta* use f for the perturbation)
 RENAME = {}
+# keep the f(ov) t2 t2 triples terms behind the option cc3_ft2t2 (only used
+# for the ground-state triples residual, see contrib/tce_unrelaxed_ffprop)
+ALLOW_FT2T2 = False
 
 def classify(facs, extra):
     """return (n1,n2,n3, vertices set, ylev)"""
@@ -212,7 +215,7 @@ def feasible(cum):
     n1, n2, n3, V, ylev = cum
     if n2 >= 3 or n3 >= 2:
         return False
-    if n2 == 2 and (n3 != 0 or 'v' in V or 'f' in V):
+    if n2 == 2 and (n3 != 0 or 'v' in V or ('f' in V and not ALLOW_FT2T2)):
         return False
     if n3 == 1 and n2 >= 1:
         return False
@@ -234,6 +237,10 @@ def leaf_class(cum):
         # (1/2)[[X^,T2],T2] of the CC3 response triples equation
         if n2 == 2 and V == {'X'}:
             return ''
+        # f(ov) t2 t2: zero for HF orbitals, needed when a one-electron
+        # perturbation (finite field) is part of the Fock matrix
+        if ALLOW_FT2T2 and n2 == 2 and V == {'f'} and n1 == 0:
+            return 'ft2t2'
         return None
     # n3 == 1, n2 == 0
     if V == {'f'}:
@@ -392,6 +399,7 @@ if __name__ == '__main__':
     for job in JOBS:
         f, extra, rf = job[:3]
         RENAME.clear()
+        ALLOW_FT2T2 = (f == 'ccsdt/ccsdt_t3.F')
         if len(job) > 3:
             RENAME.update(job[3])
         orig = subprocess.run(['git', 'show', '%s:src/tce/%s' % (rev, f)], cwd=top,
