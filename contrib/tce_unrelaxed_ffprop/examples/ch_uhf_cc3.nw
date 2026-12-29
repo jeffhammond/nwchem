@@ -1,0 +1,26 @@
+echo
+start ch_uhf_cc3
+memory stack 400 mb heap 100 mb global 400 mb
+geometry units bohr noautoz nocenter noautosym
+  symmetry c1
+  C 0.0 0.0 0.0
+  H 0.0 0.0 2.12
+end
+basis spherical
+  * library 6-31g
+end
+scf
+  uhf
+  doublet
+  thresh 1e-12
+  tol2e 1e-15
+  maxiter 200
+end
+tce
+  ccsdt
+  thresh 1e-12
+  maxiter 300
+  io ga
+end
+set tce:cc3 T
+task tce energy
