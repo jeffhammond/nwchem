@@ -1,6 +1,13 @@
 echo
 start tce_hyperpolar_ccsdt_eope
 
+# HeH+ (charge +1, R = 1.4632 bohr, He at the origin, H on +z; 6-31G spherical,
+# RHF).  Two electrons: CCSDT is exact (= full CI), so the reference is DALTON
+# CASSCF quadratic response with all 4 orbitals active (also full CI), same
+# geometry and basis:
+#   electro-optic Pockels effect, beta(-w;w,0), w = 0.0656:
+#   beta(Z,Z,Z) = -3.75846830
+
 charge 1
 geometry units bohr noautoz nocenter noautosym
   symmetry c1
