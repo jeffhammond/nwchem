@@ -2,6 +2,14 @@ echo
 
 start tce_polar_ccsdt_small
 
+# CCSDT dipole polarizability of the Ne atom (RHF, aug-cc-pVDZ spherical, all
+# electrons correlated: the "freeze core" line has no effect here, 0 frozen cores).
+# Reference: MRCC CCSDT linear response (orbital-unrelaxed), same basis:
+#
+#   omega     alpha_zz
+#   0.0       1.9835198812
+#   0.1       2.0004498528
+
 geometry units au
  symmetry d2h
  Ne  0  0  0
