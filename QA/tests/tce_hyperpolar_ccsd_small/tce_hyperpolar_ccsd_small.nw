@@ -2,6 +2,14 @@ echo
 
 start tce_hyperpolar_ccsd_small
 
+# CCSD static polarizability and first hyperpolarizability of HF (RHF,
+# d-aug-cc-pVDZ with the exact basis-set exponents written out below, since the
+# rounded library values differ from DALTON's; H at the origin, F at +z).
+# Reference: DALTON CCSD linear and quadratic response (orbital-unrelaxed),
+# same geometry and basis:
+#   alpha_xx = 5.2885119   alpha_zz = 6.4565627
+#   beta_xxz = beta_zxx = 0.68718531   beta_zzz = 8.6334549
+
 #permanent_dir /home/jeff/scratch/nwchem
 #scratch_dir /home/jeff/scratch/nwchem
 
@@ -14,7 +22,17 @@ geometry units au
 end
 
 basis spherical
-  * library d-aug-cc-pvdz
+  * library aug-cc-pvdz
+  F s
+    0.024962476007185014 1.0
+  F p
+    0.020825123595505615 1.0
+  F d
+    0.13127804878048782 1.0
+  H s
+    0.007249734426229508 1.0
+  H p
+    0.027346629986244837 1.0
 end
 
 scf

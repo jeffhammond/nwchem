@@ -1,8 +1,11 @@
- argument  1 = tce_polar_ccsd_small.nw
+ argument  1 = /Users/jehammond/Work/NWCHEM/github/.claude/worktrees/agent-a64584dbb17ee1f32/QA/mynewinput.nw
+  NWChem w/ OpenMP: maximum threads =    1
 
 
 
 ============================== echo of input deck ==============================
+set int:cando_txs f
+set int:cando_nw f
 echo
 
 start tce_polar_ccsd_small
@@ -42,15 +45,15 @@ task tce energy
                                          
 
 
-              Northwest Computational Chemistry Package (NWChem) 6.0
-              ------------------------------------------------------
+             Northwest Computational Chemistry Package (NWChem) 7.3.1
+             --------------------------------------------------------
 
 
                     Environmental Molecular Sciences Laboratory
                        Pacific Northwest National Laboratory
                                 Richland, WA 99352
 
-                              Copyright (c) 1994-2010
+                              Copyright (c) 1994-2025
                        Pacific Northwest National Laboratory
                             Battelle Memorial Institute
 
@@ -75,29 +78,32 @@ task tce energy
            Job information
            ---------------
 
-    hostname      = arcen
-    program       = /home/d3y133/nwchem-releases/nwchem-merge/nwchem-dev/QA/../bin/LINUX64/nwchem
-    date          = Tue Oct 26 19:46:20 2010
+    hostname        = J2P2109R7M
+    program         = /Users/jehammond/Work/NWCHEM/github/.claude/worktrees/agent-a64584dbb17ee1f32/bin/MACX64/nwchem
+    date            = Wed Dec 30 16:13:44 2026
 
-    compiled      = Tue_Oct_26_14:47:56_2010
-    source        = /home/d3y133/nwchem-releases/nwchem-merge/nwchem-dev
-    nwchem branch = Development
-    input         = tce_polar_ccsd_small.nw
-    prefix        = tce_polar_ccsd_small.
-    data base     = /home/d3y133/nwchem-releases/nwchem-merge/nwchem-dev/QA/scratchdir/tce_polar_ccsd_small.db
-    status        = startup
-    nproc         =        4
-    time left     =     -1s
+    compiled        = Wed_Dec_30_16:13:16_2026
+    source          = /Users/jehammond/Work/NWCHEM/github
+    nwchem branch   = 7.3.1
+    nwchem revision = v7.2.0-beta1-2063-gf4cf3a2f0d
+    ga revision     = 5.9.2
+    use scalapack   = F
+    input           = /Users/jehammond/Work/NWCHEM/github/.claude/worktrees/agent-a64584dbb17ee1f32/QA/mynewinput.nw
+    prefix          = tce_polar_ccsd_small.
+    data base       = ./tce_polar_ccsd_small.db
+    status          = startup
+    nproc           =        2
+    time left       =     -1s
 
 
 
            Memory information
            ------------------
 
-    heap     =   16384001 doubles =    125.0 Mbytes
-    stack    =   16384001 doubles =    125.0 Mbytes
-    global   =   32768000 doubles =    250.0 Mbytes (distinct from heap & stack)
-    total    =   65536002 doubles =    500.0 Mbytes
+    heap     =     26214396 doubles =      200.0 Mbytes
+    stack    =     26214401 doubles =      200.0 Mbytes
+    global   =     52428800 doubles =      400.0 Mbytes (distinct from heap & stack)
+    total    =    104857597 doubles =      800.0 Mbytes
     verify   = yes
     hardfail = no 
 
@@ -105,8 +111,8 @@ task tce energy
            Directory information
            ---------------------
 
-  0 permanent = /home/d3y133/nwchem-releases/nwchem-merge/nwchem-dev/QA/scratchdir
-  0 scratch   = /home/d3y133/nwchem-releases/nwchem-merge/nwchem-dev/QA/scratchdir
+  0 permanent = .
+  0 scratch   = .
 
 
 
@@ -122,6 +128,8 @@ task tce energy
           ------
           auto-z
           ------
+  no constraints, skipping    0.0000000000000000     
+  no constraints, skipping    0.0000000000000000     
 
 
                              Geometry "geometry" -> ""
@@ -192,7 +200,7 @@ task tce energy
 
 
   library name resolved from: .nwchemrc
-  library file name is: </home/d3y133/nwchem-releases/nwchem-merge/nwchem-dev/QA/../src/basis/libraries/>
+  library file name is: </Users/jehammond/Work/NWCHEM/github/src/basis/libraries/>
   
 
 
@@ -265,7 +273,7 @@ task tce energy
   charge          =   0.00
   wavefunction    = RHF 
   input vectors   = atomic
-  output vectors  = /home/d3y133/nwchem-releases/nwchem-merge/nwchem-dev/QA/scratchdir/tce_polar_ccsd_small.movecs
+  output vectors  = ./tce_polar_ccsd_small.movecs
   use symmetry    = T
   symmetry adapt  = T
 
@@ -289,8 +297,20 @@ task tce energy
         b3g         5
         b3u         5
 
+  int_init: cando_nw set to always be  F
+  int_init: cando_txs set to always be  F
 
- Forming initial guess at       0.0s
+  Using Simint Integral package
+  num_der                    0
+  simint: mem_2e4c                    34256
+  simint: memb_2e4c                   41104
+  simint: isz_2e4c                    1304
+  simint: iszb_2e4c                   1296
+  screen_method                     2
+  screen_tol    1.0000000000000000E-022
+
+
+ Forming initial guess at       0.1s
 
 
       Superposition of Atomic Density Guess
@@ -316,7 +336,7 @@ task tce energy
 
   Symmetry fudging
 
- !! scf_movecs_sym_adapt:   24 vectors were symmetry contaminated
+ !! scf_movecs_sym_adapt:   28 vectors were symmetry contaminated
 
   Numbering of irreducible representations: 
 
@@ -326,12 +346,12 @@ task tce energy
   Orbital symmetries:
 
      1 ag          2 b1u         3 ag          4 b1u         5 b2u     
-     6 b3u         7 ag          8 b3g         9 b2g        10 b1u     
+     6 b3u         7 ag          8 b2g         9 b3g        10 b1u     
     11 ag         12 b2u        13 b3u        14 ag         15 b3g     
     16 b2g        17 b1u     
 
 
- Starting SCF solution at       0.1s
+ Starting SCF solution at       0.3s
 
 
 
@@ -343,14 +363,15 @@ task tce energy
  Final Fock-matrix accuracy:          1.000E-10
  ----------------------------------------------
 
+ Local filesystem for scratch_dir
+
+ Integral file          = ./tce_polar_ccsd_small.aoints.0
+ Record size in doubles =  65536        No. of integs per rec  =  43688
+ Max. records in memory =      4        Max. records in file   = 508359
+ No. of bits per label  =      8        No. of bits per value  =     64
+
 
  #quartets = 1.003D+04 #integrals = 9.881D+04 #direct =  0.0% #cached =100.0%
-
-
- Integral file          = /home/d3y133/nwchem-releases/nwchem-merge/nwchem-dev/QA/scratchdir/tce_polar_ccsd_small.aoints.0
- Record size in doubles =  65536        No. of integs per rec  =  43688
- Max. records in memory =      2        Max. records in file   =  20842
- No. of bits per label  =      8        No. of bits per value  =     64
 
 
 File balance: exchanges=     0  moved=     0  time=   0.0
@@ -358,22 +379,22 @@ File balance: exchanges=     0  moved=     0  time=   0.0
 
               iter       energy          gnorm     gmax       time
              ----- ------------------- --------- --------- --------
-                 1     -108.9486857421  4.13D-01  1.45D-01      0.2
-                 2     -108.9602424947  1.06D-01  4.84D-02      0.2
-                 3     -108.9610447565  1.75D-03  8.17D-04      0.2
-                 4     -108.9610449572  6.99D-07  3.07D-07      0.2
-                 5     -108.9610449572  4.75D-10  2.50D-10      0.3
+                 1     -108.9486857425  4.13D-01  1.45D-01      0.3
+                 2     -108.9602424951  1.06D-01  4.84D-02      0.6
+                 3     -108.9610447570  1.75D-03  8.17D-04      0.9
+                 4     -108.9610449577  6.99D-07  3.07D-07      1.3
+                 5     -108.9610449577  4.75D-10  2.50D-10      1.7
 
 
        Final RHF  results 
        ------------------ 
 
-         Total SCF energy =   -108.961044957237
-      One-electron energy =   -194.267846072014
-      Two-electron energy =     61.612410399110
+         Total SCF energy =   -108.961044957669
+      One-electron energy =   -194.267846076166
+      Two-electron energy =     61.612410402830
  Nuclear repulsion energy =     23.694390715667
 
-        Time for solution =      0.2s
+        Time for solution =      1.5s
 
 
 
@@ -389,8 +410,8 @@ File balance: exchanges=     0  moved=     0  time=   0.0
 
      1 ag          2 b1u         3 ag          4 b1u         5 ag      
      6 b2u         7 b3u         8 b1u         9 b3g        10 b2g     
-    11 ag         12 b2u        13 b3u        14 ag         15 b2g     
-    16 b3g        17 b1u     
+    11 ag         12 b2u        13 b3u        14 ag         15 b3g     
+    16 b2g        17 b1u     
 
              Final eigenvalues
              -----------------
@@ -418,139 +439,139 @@ File balance: exchanges=     0  moved=     0  time=   0.0
                        -------------------------------------
 
  Vector    2  Occ=2.000000D+00  E=-1.569387D+01  Symmetry=b1u
-              MO Center=  1.8D-36, -3.0D-39, -4.2D-17, r^2= 3.2D-01
+              MO Center=  5.5D-37, -1.0D-36,  7.9D-17, r^2= 3.2D-01
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
      1      0.709315  1 N  s                 24     -0.709315  2 N  s          
 
  Vector    3  Occ=2.000000D+00  E=-1.481824D+00  Symmetry=ag
-              MO Center=  6.3D-33, -5.3D-34, -1.2D-17, r^2= 4.4D-01
+              MO Center= -2.1D-34, -5.4D-34,  1.6D-17, r^2= 4.4D-01
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
      2      0.330356  1 N  s                 25      0.330356  2 N  s          
      7      0.218300  1 N  pz                30     -0.218300  2 N  pz         
-    26      0.200192  2 N  s                  3      0.200192  1 N  s          
+     3      0.200192  1 N  s                 26      0.200192  2 N  s          
 
  Vector    4  Occ=2.000000D+00  E=-7.800642D-01  Symmetry=b1u
-              MO Center= -1.4D-47, -1.0D-49, -1.6D-16, r^2= 1.3D+00
+              MO Center= -6.2D-18,  1.2D-18,  3.5D-16, r^2= 1.3D+00
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
      3      0.609381  1 N  s                 26     -0.609381  2 N  s          
-    25     -0.320583  2 N  s                  2      0.320583  1 N  s          
+     2      0.320583  1 N  s                 25     -0.320583  2 N  s          
      7     -0.215901  1 N  pz                30     -0.215901  2 N  pz         
-    27     -0.158541  2 N  s                  4      0.158541  1 N  s          
+     4      0.158541  1 N  s                 27     -0.158541  2 N  s          
 
  Vector    5  Occ=2.000000D+00  E=-6.346215D-01  Symmetry=ag
-              MO Center=  2.5D-33,  2.6D-34,  3.3D-16, r^2= 1.3D+00
+              MO Center= -2.4D-33, -5.7D-33, -4.7D-16, r^2= 1.3D+00
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
-    30      0.452658  2 N  pz                 7     -0.452658  1 N  pz         
-    26      0.281393  2 N  s                  3      0.281393  1 N  s          
-    10     -0.202493  1 N  pz                33      0.202493  2 N  pz         
+     7      0.452658  1 N  pz                30     -0.452658  2 N  pz         
+     3     -0.281393  1 N  s                 26     -0.281393  2 N  s          
+    10      0.202493  1 N  pz                33     -0.202493  2 N  pz         
 
  Vector    6  Occ=2.000000D+00  E=-6.168799D-01  Symmetry=b2u
-              MO Center= -2.2D-32,  6.6D-18,  1.9D-17, r^2= 9.1D-01
+              MO Center=  4.2D-34,  1.7D-17,  5.2D-17, r^2= 9.1D-01
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
      6      0.427869  1 N  py                29      0.427869  2 N  py         
-    32      0.242100  2 N  py                 9      0.242100  1 N  py         
+     9      0.242100  1 N  py                32      0.242100  2 N  py         
 
  Vector    7  Occ=2.000000D+00  E=-6.168799D-01  Symmetry=b3u
-              MO Center=  1.7D-17, -5.2D-34,  1.1D-16, r^2= 9.1D-01
+              MO Center=  7.7D-18,  9.4D-34,  1.7D-17, r^2= 9.1D-01
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
-    28      0.427869  2 N  px                 5      0.427869  1 N  px         
+     5      0.427869  1 N  px                28      0.427869  2 N  px         
      8      0.242100  1 N  px                31      0.242100  2 N  px         
 
  Vector    8  Occ=0.000000D+00  E= 1.037986D-01  Symmetry=b1u
-              MO Center= -5.5D-32,  1.6D-31, -1.3D-15, r^2= 1.3D+01
+              MO Center= -7.9D-18,  6.2D-18,  7.1D-15, r^2= 1.3D+01
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
-     4     14.058615  1 N  s                 27    -14.058615  2 N  s          
-    13      4.090047  1 N  pz                36      4.090047  2 N  pz         
-    26     -1.461231  2 N  s                  3      1.461231  1 N  s          
-    10      0.921300  1 N  pz                33      0.921300  2 N  pz         
-    44     -0.234248  2 N  d  0              21      0.234248  1 N  d  0       
+     4     14.058604  1 N  s                 27    -14.058604  2 N  s          
+    13      4.090044  1 N  pz                36      4.090044  2 N  pz         
+     3      1.461228  1 N  s                 26     -1.461228  2 N  s          
+    10      0.921298  1 N  pz                33      0.921298  2 N  pz         
+    21      0.234247  1 N  d  0              44     -0.234247  2 N  d  0       
 
  Vector    9  Occ=0.000000D+00  E= 1.254421D-01  Symmetry=b3g
-              MO Center= -8.2D-48, -7.3D-32,  0.0D+00, r^2= 5.0D+00
+              MO Center=  5.4D-39, -3.4D-20,  0.0D+00, r^2= 5.0D+00
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
     12      1.394782  1 N  py                35     -1.394782  2 N  py         
-    32     -0.367545  2 N  py                 9      0.367545  1 N  py         
+     9      0.367545  1 N  py                32     -0.367545  2 N  py         
      6      0.302587  1 N  py                29     -0.302587  2 N  py         
 
  Vector   10  Occ=0.000000D+00  E= 1.254421D-01  Symmetry=b2g
-              MO Center= -1.8D-18,  7.9D-32,  4.4D-16, r^2= 5.0D+00
+              MO Center= -1.7D-19, -8.3D-39,  2.2D-16, r^2= 5.0D+00
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
-    34      1.394782  2 N  px                11     -1.394782  1 N  px         
-    31      0.367545  2 N  px                 8     -0.367545  1 N  px         
-    28      0.302587  2 N  px                 5     -0.302587  1 N  px         
+    11      1.394782  1 N  px                34     -1.394782  2 N  px         
+     8      0.367545  1 N  px                31     -0.367545  2 N  px         
+     5      0.302587  1 N  px                28     -0.302587  2 N  px         
 
  Vector   11  Occ=0.000000D+00  E= 1.402293D-01  Symmetry=ag
-              MO Center= -1.9D-17, -6.8D-18,  6.2D-15, r^2= 8.2D+00
+              MO Center=  5.2D-21,  7.0D-21,  0.0D+00, r^2= 8.2D+00
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
-    36      0.856642  2 N  pz                13     -0.856642  1 N  pz         
+    13     -0.856642  1 N  pz                36      0.856642  2 N  pz         
      4      0.837014  1 N  s                 27      0.837014  2 N  s          
-    26     -0.483171  2 N  s                  3     -0.483171  1 N  s          
+     3     -0.483171  1 N  s                 26     -0.483171  2 N  s          
     10      0.220185  1 N  pz                33     -0.220185  2 N  pz         
 
  Vector   12  Occ=0.000000D+00  E= 1.502733D-01  Symmetry=b2u
-              MO Center=  5.1D-31, -1.3D-19,  0.0D+00, r^2= 7.6D+00
+              MO Center= -1.6D-33,  6.8D-18, -8.3D-17, r^2= 7.6D+00
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
     12      0.606535  1 N  py                35      0.606535  2 N  py         
-    32     -0.227010  2 N  py                 9     -0.227010  1 N  py         
+     9     -0.227010  1 N  py                32     -0.227010  2 N  py         
 
  Vector   13  Occ=0.000000D+00  E= 1.502733D-01  Symmetry=b3u
-              MO Center= -2.6D-16,  2.2D-31, -1.4D-16, r^2= 7.6D+00
+              MO Center=  1.0D-18,  1.2D-33,  1.7D-16, r^2= 7.6D+00
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
     11      0.606535  1 N  px                34      0.606535  2 N  px         
-    31     -0.227010  2 N  px                 8     -0.227010  1 N  px         
+     8     -0.227010  1 N  px                31     -0.227010  2 N  px         
 
  Vector   14  Occ=0.000000D+00  E= 1.961877D-01  Symmetry=ag
-              MO Center=  2.8D-16, -1.2D-20,  2.0D-15, r^2= 7.6D+00
+              MO Center=  2.6D-20, -1.2D-19,  2.0D-15, r^2= 7.6D+00
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
-    36      1.566936  2 N  pz                13     -1.566936  1 N  pz         
-     3      0.695645  1 N  s                 26      0.695645  2 N  s          
-    27     -0.304391  2 N  s                  4     -0.304391  1 N  s          
-    44     -0.190472  2 N  d  0              21     -0.190472  1 N  d  0       
-    33      0.151940  2 N  pz                10     -0.151940  1 N  pz         
+    13      1.566936  1 N  pz                36     -1.566936  2 N  pz         
+     3     -0.695645  1 N  s                 26     -0.695645  2 N  s          
+     4      0.304391  1 N  s                 27      0.304391  2 N  s          
+    21      0.190472  1 N  d  0              44      0.190472  2 N  d  0       
+    10      0.151940  1 N  pz                33     -0.151940  2 N  pz         
 
- Vector   15  Occ=0.000000D+00  E= 2.540548D-01  Symmetry=b2g
-              MO Center=  1.3D-17, -6.5D-32,  2.2D-16, r^2= 6.3D+00
-   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
-  ----- ------------  ---------------      ----- ------------  ---------------
-    11      1.897091  1 N  px                34     -1.897091  2 N  px         
-    31      0.440349  2 N  px                 8     -0.440349  1 N  px         
-    28      0.343532  2 N  px                 5     -0.343532  1 N  px         
-    22     -0.158411  1 N  d  1              45     -0.158411  2 N  d  1       
-
- Vector   16  Occ=0.000000D+00  E= 2.540548D-01  Symmetry=b3g
-              MO Center= -1.2D-32, -6.9D-19,  2.2D-16, r^2= 6.3D+00
+ Vector   15  Occ=0.000000D+00  E= 2.540548D-01  Symmetry=b3g
+              MO Center=  8.9D-37, -2.4D-18,  2.2D-16, r^2= 6.3D+00
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
     12      1.897091  1 N  py                35     -1.897091  2 N  py         
-    32      0.440349  2 N  py                 9     -0.440349  1 N  py         
+     9     -0.440349  1 N  py                32      0.440349  2 N  py         
      6     -0.343532  1 N  py                29      0.343532  2 N  py         
     20      0.158411  1 N  d -1              43      0.158411  2 N  d -1       
 
- Vector   17  Occ=0.000000D+00  E= 3.253842D-01  Symmetry=b1u
-              MO Center= -9.4D-18,  3.2D-19, -1.4D-13, r^2= 9.7D+00
+ Vector   16  Occ=0.000000D+00  E= 2.540548D-01  Symmetry=b2g
+              MO Center=  2.6D-18, -6.8D-38, -2.2D-16, r^2= 6.3D+00
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
-    27    -27.676230  2 N  s                  4     27.676230  1 N  s          
-    36      6.506164  2 N  pz                13      6.506164  1 N  pz         
-     3      4.321371  1 N  s                 26     -4.321371  2 N  s          
-    33      3.364630  2 N  pz                10      3.364630  1 N  pz         
-    44     -0.712452  2 N  d  0              21      0.712452  1 N  d  0       
+    11      1.897091  1 N  px                34     -1.897091  2 N  px         
+     8     -0.440349  1 N  px                31      0.440349  2 N  px         
+     5     -0.343532  1 N  px                28      0.343532  2 N  px         
+    22     -0.158411  1 N  d  1              45     -0.158411  2 N  d  1       
+
+ Vector   17  Occ=0.000000D+00  E= 3.253843D-01  Symmetry=b1u
+              MO Center= -6.4D-31,  4.5D-31, -1.3D-14, r^2= 9.7D+00
+   Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
+  ----- ------------  ---------------      ----- ------------  ---------------
+     4     27.676230  1 N  s                 27    -27.676230  2 N  s          
+    13      6.506164  1 N  pz                36      6.506164  2 N  pz         
+     3      4.321368  1 N  s                 26     -4.321368  2 N  s          
+    10      3.364628  1 N  pz                33      3.364628  2 N  pz         
+    21      0.712452  1 N  d  0              44     -0.712452  2 N  d  0       
 
  Vector   18  Occ=0.000000D+00  E= 5.862061D-01  Symmetry=b1g
-              MO Center= -1.0D-30, -1.3D-31,  0.0D+00, r^2= 2.3D+00
+              MO Center=  4.3D-33, -1.2D-33, -5.6D-17, r^2= 2.3D+00
    Bfn.  Coefficient  Atom+Function         Bfn.  Coefficient  Atom+Function  
   ----- ------------  ---------------      ----- ------------  ---------------
     19      0.558912  1 N  d -2              42      0.558912  2 N  d -2       
@@ -571,22 +592,22 @@ File balance: exchanges=     0  moved=     0  time=   0.0
 
     Atom       Charge   Shell Charges
  -----------   ------   -------------------------------------------------------
-    1 N    7     7.00   2.00  0.85  1.01  0.08  2.13  0.86  0.00  0.06  0.01
-    2 N    7     7.00   2.00  0.85  1.01  0.08  2.13  0.86  0.00  0.06  0.01
+    1 N    7     7.00   2.00  0.85  1.01  0.08  2.13  0.86 -0.00  0.06  0.01
+    2 N    7     7.00   2.00  0.85  1.01  0.08  2.13  0.86 -0.00  0.06  0.01
 
        Multipole analysis of the density wrt the origin
        ------------------------------------------------
 
      L   x y z        total         open         nuclear
      -   - - -        -----         ----         -------
-     0   0 0 0      0.000000      0.000000     14.000000
+     0   0 0 0     -0.000000      0.000000     14.000000
 
-     1   1 0 0      0.000000      0.000000      0.000000
-     1   0 1 0      0.000000      0.000000      0.000000
+     1   1 0 0     -0.000000      0.000000      0.000000
+     1   0 1 0     -0.000000      0.000000      0.000000
      1   0 0 1      0.000000      0.000000      0.000000
 
      2   2 0 0     -7.760736      0.000000      0.000000
-     2   1 1 0      0.000000      0.000000      0.000000
+     2   1 1 0     -0.000000      0.000000      0.000000
      2   1 0 1      0.000000      0.000000      0.000000
      2   0 2 0     -7.760736      0.000000      0.000000
      2   0 1 1      0.000000      0.000000      0.000000
@@ -594,6 +615,18 @@ File balance: exchanges=     0  moved=     0  time=   0.0
 
 
  Parallel integral file used       4 records with       0 large values
+
+  int_init: cando_nw set to always be  F
+  int_init: cando_txs set to always be  F
+
+  Using Simint Integral package
+  num_der                    0
+  simint: mem_2e4c                    34256
+  simint: memb_2e4c                   41104
+  simint: isz_2e4c                    1304
+  simint: iszb_2e4c                   1296
+  screen_method                     2
+  screen_tol    1.0000000000000000E-022
 
                    NWChem Extensible Many-Electron Theory Module
                    ---------------------------------------------
@@ -610,7 +643,7 @@ File balance: exchanges=     0  moved=     0  time=   0.0
 
             General Information
             -------------------
-      Number of processors :     4
+      Number of processors :     2
          Wavefunction type : Restricted Hartree-Fock
           No. of electrons :    14
            Alpha electrons :     7
@@ -644,13 +677,34 @@ File balance: exchanges=     0  moved=     0  time=   0.0
    CC-T/L Amplitude update :  5-th order DIIS
     CC-LR Amplitude update :  5-th order DIIS
                 I/O scheme : Global Array Library
+        L-threshold :  0.10D-06
+        EOM-threshold :  0.10D-06
+ no EOMCCSD initial starts read in
+ TCE RESTART OPTIONS
+ READ_INT:   F
+ WRITE_INT:  F
+ READ_TA:    F
+ WRITE_TA:   F
+ READ_XA:    F
+ WRITE_XA:   F
+ READ_IN3:   F
+ WRITE_IN3:  F
+ SLICE:      F
+ D4D5:       F
+ quantumc:   F
+ qrotation:  F
+ pwtce:      F
+ qducc:      F
+ nacto:                         0
+ nrotv:                         0
+ nrot:                          0
 
             Memory Information
             ------------------
-          Available GA space size is     131069884 doubles
-          Available MA space size is      32766059 doubles
+          Available GA space size is     104855484 doubles
+          Available MA space size is      52428092 doubles
 
- Maximum block size        48 doubles
+ Maximum block size        32 doubles
 
  tile_dim =      9
 
@@ -689,34 +743,32 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ------------------------------------
    X         0.0000000      0.0000000
    Y         0.0000000      0.0000000
-   Z         0.0000000      0.0000000
+   Z        -0.0000000     -0.0000000
  Total       0.0000000      0.0000000
  ------------------------------------
 
  Cpu & wall time / sec            0.0            0.0
 
  X   axis ( b3u symmetry)
-
  dipole file size   =              260
- dipole file name   = /home/d3y133/nwchem-
+ dipole file name   = ./tce_polar_ccsd_small.d1x
 
  Y   axis ( b2u symmetry)
-
  dipole file size   =              260
- dipole file name   = /home/d3y133/nwchem-
+ dipole file name   = ./tce_polar_ccsd_small.d1y
 
  Z   axis ( b1u symmetry)
-
  dipole file size   =              350
- dipole file name   = /home/d3y133/nwchem-
+ dipole file name   = ./tce_polar_ccsd_small.d1z
+ Local filesystem for scratch_dir
+
+ Integral file          = ./tce_polar_ccsd_small.aoints.0
+ Record size in doubles =  65536        No. of integs per rec  =  43688
+ Max. records in memory =      4        Max. records in file   = 508359
+ No. of bits per label  =      8        No. of bits per value  =     64
+
 
  #quartets = 1.471D+04 #integrals = 1.425D+05 #direct =  0.0% #cached =100.0%
-
-
- Integral file          = /home/d3y133/nwchem-releases/nwchem-merge/nwchem-dev/QA/scratchdir/tce_polar_ccsd_small.aoints.0
- Record size in doubles =  65536        No. of integs per rec  =  43688
- Max. records in memory =      2        Max. records in file   =  20842
- No. of bits per label  =      8        No. of bits per value  =     64
 
 
 File balance: exchanges=     0  moved=     0  time=   0.0
@@ -724,7 +776,7 @@ File balance: exchanges=     0  moved=     0  time=   0.0
 
  Fock matrix recomputed
  1-e file size   =              350
- 1-e file name   = /home/d3y133/nwchem-
+ 1-e file name   = ./tce_polar_ccsd_small.f1
  Cpu & wall time / sec            0.1            0.1
  4-electron integrals stored in orbital form
 
@@ -733,50 +785,47 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  imaxsize =       30
  imaxsize ichop =        0
  v2int file size   =          1231259
- Cpu & wall time / sec           14.3           14.3
- do_pt =  F
- do_lam_pt =  F
- do_cr_pt =  F
- do_lcr_pt =  F
- do_2t_pt =  F
+ Cpu & wall time / sec            0.4            0.4
  T1-number-of-tasks                    4
 
  t1 file size   =               50
- t1 file name   = /home/d3y133/nwchem-
+ t1 file name   = ./tce_polar_ccsd_small.t1
  t1 file handle =       -997
  T2-number-of-boxes                  184
 
  t2 file size   =            15635
- t2 file name   = /home/d3y133/nwchem-
- t2 file handle =       -988
-
- CCSD iterations
- -----------------------------------------------------------------
- Iter          Residuum       Correlation     Cpu    Wall    V2*C2
- -----------------------------------------------------------------
-    1   0.1584388737224  -0.3208497990205     0.2     0.3     0.0
-    2   0.0441622073367  -0.3122811736187     0.2     0.3     0.0
-    3   0.0162223516519  -0.3218062590095     0.2     0.3     0.0
-    4   0.0080143589183  -0.3219694756041     0.2     0.3     0.0
-    5   0.0039879912736  -0.3228509380022     0.2     0.3     0.0
+ t2 file name   = ./tce_polar_ccsd_small.t2
+ t2 file handle =       -972
+CCSD iterations
+ ---------------------------------------------------------
+ Iter          Residuum       Correlation     Cpu    Wall 
+ ---------------------------------------------------------
+NEW TASK SCHEDULING
+CCSD_T1_NTS --- OK
+CCSD_T2_NTS --- OK
+    1   0.1584388823399  -0.3208497991044     0.4     0.4
+    2   0.0441622078851  -0.3122811726464     0.4     0.4
+    3   0.0162223518414  -0.3218062584224     0.4     0.4
+    4   0.0080143589265  -0.3219694749770     0.4     0.4
+    5   0.0039879912781  -0.3228509374004     0.4     0.4
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6   0.0008021941633  -0.3232462561226     0.2     0.3     0.0
-    7   0.0002953980461  -0.3232933551165     0.2     0.3     0.0
-    8   0.0001369930936  -0.3232964125157     0.2     0.3     0.0
-    9   0.0000718961752  -0.3232976139499     0.2     0.3     0.0
-   10   0.0000383195018  -0.3232995629839     0.2     0.3     0.0
+    6   0.0008021942159  -0.3232462555246     0.4     0.4
+    7   0.0002953980736  -0.3232933545105     0.4     0.4
+    8   0.0001369931059  -0.3232964119124     0.4     0.4
+    9   0.0000718961811  -0.3232976133464     0.4     0.4
+   10   0.0000383195048  -0.3232995623807     0.4     0.4
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11   0.0000066218300  -0.3233017858254     0.2     0.3     0.0
-   12   0.0000023210758  -0.3233018854828     0.2     0.3     0.0
-   13   0.0000010081008  -0.3233021499047     0.2     0.3     0.0
-   14   0.0000004893076  -0.3233021927964     0.2     0.3     0.0
-   15   0.0000002466400  -0.3233022265473     0.2     0.3     0.0
+   11   0.0000066218356  -0.3233017852195     0.4     0.4
+   12   0.0000023210774  -0.3233018848800     0.4     0.4
+   13   0.0000010081016  -0.3233021493015     0.4     0.4
+   14   0.0000004893079  -0.3233021921934     0.4     0.4
+   15   0.0000002466401  -0.3233022259443     0.4     0.4
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16   0.0000000578598  -0.3233022480223     0.2     0.3     0.0
+   16   0.0000000578597  -0.3233022474193     0.4     0.4
  -----------------------------------------------------------------
  Iterations converged
- CCSD correlation energy / hartree =        -0.323302248022276
- CCSD total energy / hartree       =      -109.284347205258968
+ CCSD correlation energy / hartree =        -0.323302247419313
+ CCSD total energy / hartree       =      -109.284347205087812
 
  Singles contributions
 
@@ -786,18 +835,52 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          1.0711494114495     0.5     0.7
-    2          0.0260879962323     0.5     0.7
-    3          0.0026926386824     0.5     0.7
-    4          0.0002814386929     0.5     0.7
-    5          0.0000740117236     0.5     0.7
+    1          1.0349634837413     1.8     1.8
+    2          0.1615177983155     1.9     1.9
+    3          0.0518906421499     1.9     1.9
+    4          0.0167761348137     2.0     2.0
+    5          0.0086030066684     1.9     1.9
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0000093205676     0.5     0.7
-    7          0.0000012769031     0.5     0.7
-    8          0.0000003367900     0.5     0.7
-    9          0.0000000947038     0.5     0.7
+    6          0.0030529603325     1.9     1.9
+    7          0.0011300013554     1.9     1.9
+    8          0.0005803361233     1.9     1.9
+    9          0.0003077397491     1.9     1.9
+   10          0.0001699362585     1.9     1.9
+ MICROCYCLE DIIS UPDATE:                   10                    5
+   11          0.0000176926743     1.9     1.9
+   12          0.0000051027365     1.8     1.8
+   13          0.0000018848629     1.9     1.9
+   14          0.0000008071315     1.9     1.9
+   15          0.0000003578331     1.9     1.9
+ MICROCYCLE DIIS UPDATE:                   15                    5
+   16          0.0000001201706     1.8     1.8
+   17          0.0000000521224     1.9     1.9
  ---------------------------------------------
  Iterations converged
+1-PDM CCSD : h-h block
+
+ 1PDM h-h block largest contributions
+
+
+1-PDM CCSD : p-p block
+
+ 1PDM p-p block largest contributions
+
+
+1-PDM CCSD : h-p block
+
+ 1PDM h-p block largest contributions
+
+
+1-PDM CCSD : p-h block
+
+ 1PDM p-h block largest contributions
+
+
+1-PDM CCSD : all done
+
+
+Lambda-CCSD leading excitations:
 
  Singles contributions
 
@@ -807,7 +890,7 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ------------------------------------
    X         0.0000000      0.0000000
    Y         0.0000000      0.0000000
-   Z         0.0000000      0.0000000
+   Z        -0.0000000     -0.0000000
  Total       0.0000000      0.0000000
  ------------------------------------
 
@@ -819,31 +902,31 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.7299083443307     0.4     0.6
-    2          0.7414388573390     0.4     0.6
-    3          0.2572053710365     0.4     0.6
-    4          0.1485997166994     0.4     0.6
-    5          0.0769177988743     0.4     0.6
+    1          0.7299083436294     1.6     1.6
+    2          0.7414388569449     1.6     1.6
+    3          0.2572053710960     1.7     1.7
+    4          0.1485997167104     1.6     1.6
+    5          0.0769177988906     1.7     1.7
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0178329745057     0.4     0.6
-    7          0.0095773389646     0.4     0.6
-    8          0.0046432092818     0.4     0.6
-    9          0.0028293741549     0.4     0.6
-   10          0.0016128973865     0.4     0.6
+    6          0.0178329746675     1.5     1.5
+    7          0.0095773389699     1.6     1.6
+    8          0.0046432092998     1.6     1.6
+    9          0.0028293741648     1.6     1.6
+   10          0.0016128973936     1.7     1.7
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0001164709456     0.4     0.6
-   12          0.0000574190371     0.4     0.6
-   13          0.0000237591703     0.4     0.6
-   14          0.0000128131403     0.4     0.6
-   15          0.0000065851326     0.4     0.6
+   11          0.0001164709458     1.6     1.6
+   12          0.0000574190378     1.6     1.6
+   13          0.0000237591705     1.6     1.6
+   14          0.0000128131406     1.6     1.6
+   15          0.0000065851327     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16          0.0000015894758     0.4     0.6
-   17          0.0000008211997     0.4     0.6
-   18          0.0000004261935     0.4     0.6
-   19          0.0000002526792     0.4     0.6
-   20          0.0000001455844     0.4     0.6
+   16          0.0000015894758     1.6     1.6
+   17          0.0000008211997     1.6     1.6
+   18          0.0000004261935     1.6     1.6
+   19          0.0000002526792     1.6     1.6
+   20          0.0000001455844     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   20                    5
-   21          0.0000000128211     0.4     0.6
+   21          0.0000000128211     1.6     1.6
  ---------------------------------------------
  Iterations converged
 
@@ -855,27 +938,27 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.8138400965185     0.4     0.6
-    2          1.0640759409319     0.4     0.6
-    3          0.2990616349522     0.4     0.6
-    4          0.1874915691780     0.4     0.6
-    5          0.0755025706169     0.4     0.6
+    1          0.8138400966016     1.7     1.7
+    2          1.0640759423712     1.6     1.6
+    3          0.2990616388880     1.7     1.7
+    4          0.1874915703735     1.7     1.7
+    5          0.0755025715084     1.6     1.6
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0146442735467     0.4     0.6
-    7          0.0052684816223     0.4     0.6
-    8          0.0022870506359     0.4     0.6
-    9          0.0010947884730     0.4     0.6
-   10          0.0005317817646     0.4     0.6
+    6          0.0146442742439     1.6     1.6
+    7          0.0052684818182     1.6     1.6
+    8          0.0022870507461     1.6     1.6
+    9          0.0010947885267     1.6     1.6
+   10          0.0005317817928     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000564258216     0.4     0.6
-   12          0.0000345260054     0.4     0.6
-   13          0.0000109356899     0.4     0.6
-   14          0.0000061441845     0.4     0.6
-   15          0.0000025746104     0.4     0.6
+   11          0.0000564258105     1.6     1.6
+   12          0.0000345260019     1.6     1.6
+   13          0.0000109356875     1.6     1.6
+   14          0.0000061441838     1.7     1.7
+   15          0.0000025746100     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16          0.0000005919962     0.4     0.6
-   17          0.0000002261092     0.4     0.6
-   18          0.0000000984154     0.4     0.6
+   16          0.0000005919960     1.6     1.6
+   17          0.0000002261092     1.6     1.6
+   18          0.0000000984154     1.6     1.6
  ---------------------------------------------
  Iterations converged
 
@@ -883,7 +966,7 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  --------------------------------
  X       0.0000000      0.0000000
  Y       0.0000000      0.0000000
- Z       0.0000000      0.0000000
+ Z      -0.0000000     -0.0000000
  --------------------------------
 
  Warning: you have not solved the response equations for all axes.  Please analyze the results carefully as the average and anisotropic polarizabilities are surely wrong.
@@ -891,20 +974,20 @@ File balance: exchanges=     0  moved=     0  time=   0.0
 
  CCSD Linear Response polarizability / au 
  Frequency  =       0.0000000 / au
- Wavelength =       +Infinity / nm
+ Wavelength =        Infinity / nm
  -------------------------------------------------------|-----------------------------------------------
                      atomic units (bohr^3)              |                   angstroms^3           
                   X              Y              Z       |             X              Y              Z
  -------------------------------------------------------|-----------------------------------------------
- X           10.0028407      0.0000000      0.0000000   |      1.4822684      0.0000000      0.0000000
+ X           10.0030504      0.0000000     -0.0000000   |      1.4822995      0.0000000     -0.0000000
  Y            0.0000000      0.0000000      0.0000000   |      0.0000000      0.0000000      0.0000000
- Z            0.0000000      0.0000000     14.6103272   |      0.0000000      0.0000000      2.1650276
+ Z           -0.0000000      0.0000000     14.6103446   |     -0.0000000      0.0000000      2.1650302
  -------------------------------------------------------|-----------------------------------------------
- Eigs =      10.0028407      0.0000000     14.6103272   |      1.4822684      0.0000000      2.1650276
- Isotropic   =               8.2043893                  |                     1.2157653
- Anisotropic =              12.9372991                  |                     1.9171103
+ Eigs =      10.0030504      0.0000000     14.6103446   |      1.4822995      0.0000000      2.1650302
+ Isotropic   =               8.2044650                  |                     1.2157765
+ Anisotropic =              12.9373557                  |                     1.9171187
  -------------------------------------------------------|-----------------------------------------------
- Cpu & wall time / sec            3.8            5.4
+ Cpu & wall time / sec           15.7           15.7
 
  X   axis ( b3u symmetry)
 
@@ -914,31 +997,31 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0817891819857     0.4     0.6
-    2          0.1023642265528     0.4     0.6
-    3          0.0597835362945     0.4     0.6
-    4          0.0390397048260     0.4     0.6
-    5          0.0254433949409     0.4     0.6
+    1          0.0817891819882     1.6     1.6
+    2          0.1023642265528     1.6     1.6
+    3          0.0597835363226     1.6     1.6
+    4          0.0390397048443     1.6     1.6
+    5          0.0254433949553     1.5     1.5
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0036728842555     0.4     0.6
-    7          0.0020921382808     0.4     0.6
-    8          0.0012398309452     0.4     0.6
-    9          0.0008052682296     0.4     0.6
-   10          0.0005244416070     0.4     0.6
+    6          0.0036728842871     1.5     1.5
+    7          0.0020921382858     1.5     1.5
+    8          0.0012398309501     1.5     1.5
+    9          0.0008052682331     1.5     1.5
+   10          0.0005244416095     1.5     1.5
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000398897778     0.4     0.6
-   12          0.0000263255176     0.4     0.6
-   13          0.0000151411932     0.4     0.6
-   14          0.0000097980145     0.4     0.6
-   15          0.0000063287796     0.4     0.6
+   11          0.0000398897776     1.5     1.5
+   12          0.0000263255177     1.5     1.5
+   13          0.0000151411933     1.5     1.5
+   14          0.0000097980145     1.7     1.7
+   15          0.0000063287796     1.7     1.7
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16          0.0000010728100     0.4     0.6
-   17          0.0000006330121     0.4     0.6
-   18          0.0000003800160     0.4     0.6
-   19          0.0000002473771     0.4     0.6
-   20          0.0000001614637     0.4     0.6
+   16          0.0000010728100     1.6     1.6
+   17          0.0000006330121     1.7     1.7
+   18          0.0000003800160     1.6     1.6
+   19          0.0000002473771     1.5     1.5
+   20          0.0000001614637     1.5     1.5
  MICROCYCLE DIIS UPDATE:                   20                    5
-   21          0.0000000139055     0.4     0.6
+   21          0.0000000139055     1.5     1.5
  ---------------------------------------------
  Iterations converged
 
@@ -948,28 +1031,26 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.7299083443307     0.4     0.6
-    2          0.7922204282012     0.4     0.6
-    3          0.1403322520071     0.4     0.6
-    4          0.1097001815102     0.4     0.6
-    5          0.0307898889134     0.4     0.6
+    1          0.0817891761572     1.6     1.6
+    2          0.1158027826712     1.6     1.6
+    3          0.0248572435537     1.4     1.4
+    4          0.0192331305143     1.4     1.4
+    5          0.0062394625671     1.4     1.4
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0138471526254     0.4     0.6
-    7          0.0064846125705     0.4     0.6
-    8          0.0025142520429     0.4     0.6
-    9          0.0014320250865     0.4     0.6
-   10          0.0006219857571     0.4     0.6
+    6          0.0020859684405     1.6     1.6
+    7          0.0008310851831     1.6     1.6
+    8          0.0003397185887     1.6     1.6
+    9          0.0001736329469     1.8     1.8
+   10          0.0000786560146     1.5     1.5
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000678910287     0.4     0.6
-   12          0.0000268885797     0.4     0.6
-   13          0.0000084529070     0.4     0.6
-   14          0.0000038840673     0.4     0.6
-   15          0.0000014496126     0.4     0.6
+   11          0.0000104591452     1.5     1.5
+   12          0.0000053916433     1.6     1.6
+   13          0.0000015949794     1.5     1.5
+   14          0.0000009025554     1.5     1.5
+   15          0.0000003262945     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16          0.0000005524325     0.4     0.6
-   17          0.0000002552474     0.4     0.6
-   18          0.0000001089802     0.4     0.6
-   19          0.0000000583757     0.4     0.6
+   16          0.0000001169285     1.5     1.5
+   17          0.0000000502821     1.5     1.5
  ---------------------------------------------
  Iterations converged
 
@@ -981,27 +1062,27 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.1042627327599     0.4     0.6
-    2          0.1411558796280     0.4     0.6
-    3          0.0714874530228     0.4     0.6
-    4          0.0443566382729     0.4     0.6
-    5          0.0262511031066     0.4     0.6
+    1          0.1042627330219     1.5     1.5
+    2          0.1411558799939     1.6     1.6
+    3          0.0714874535177     1.6     1.6
+    4          0.0443566385741     1.7     1.7
+    5          0.0262511033069     1.6     1.6
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0032340294179     0.4     0.6
-    7          0.0013946577107     0.4     0.6
-    8          0.0007484927806     0.4     0.6
-    9          0.0004214702187     0.4     0.6
-   10          0.0002419530530     0.4     0.6
+    6          0.0032340294080     1.6     1.6
+    7          0.0013946577104     1.6     1.6
+    8          0.0007484927750     1.7     1.7
+    9          0.0004214702145     1.5     1.5
+   10          0.0002419530498     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000164149619     0.4     0.6
-   12          0.0000120772834     0.4     0.6
-   13          0.0000057784438     0.4     0.6
-   14          0.0000035091129     0.4     0.6
-   15          0.0000020417903     0.4     0.6
+   11          0.0000164149621     1.5     1.5
+   12          0.0000120772831     1.6     1.6
+   13          0.0000057784439     1.6     1.6
+   14          0.0000035091130     1.6     1.6
+   15          0.0000020417904     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16          0.0000003325867     0.4     0.6
-   17          0.0000001549107     0.4     0.6
-   18          0.0000000833550     0.4     0.6
+   16          0.0000003325866     1.5     1.5
+   17          0.0000001549106     1.6     1.6
+   18          0.0000000833550     1.6     1.6
  ---------------------------------------------
  Iterations converged
 
@@ -1011,26 +1092,25 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.8138400965185     0.4     0.6
-    2          1.1624867199684     0.4     0.6
-    3          0.2859170223959     0.4     0.6
-    4          0.2215942934948     0.4     0.6
-    5          0.0850274319084     0.4     0.6
+    1          0.1042627271915     1.6     1.6
+    2          0.1674157680763     1.7     1.7
+    3          0.0376934588647     1.6     1.6
+    4          0.0308095395325     1.6     1.6
+    5          0.0107271146500     1.6     1.6
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0120236029028     0.4     0.6
-    7          0.0034658044895     0.4     0.6
-    8          0.0013215188793     0.4     0.6
-    9          0.0004935539006     0.4     0.6
-   10          0.0002047174501     0.4     0.6
+    6          0.0018246644047     1.6     1.6
+    7          0.0005770000381     1.7     1.7
+    8          0.0002107956972     1.7     1.7
+    9          0.0000852829041     1.7     1.7
+   10          0.0000342814647     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000366363780     0.4     0.6
-   12          0.0000197352988     0.4     0.6
-   13          0.0000058516144     0.4     0.6
-   14          0.0000036444652     0.4     0.6
-   15          0.0000014120584     0.4     0.6
+   11          0.0000059190245     1.6     1.6
+   12          0.0000031920841     1.6     1.6
+   13          0.0000008800178     1.6     1.6
+   14          0.0000005458435     1.7     1.7
+   15          0.0000001995195     1.5     1.5
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16          0.0000003107575     0.4     0.6
-   17          0.0000000976103     0.4     0.6
+   16          0.0000000522055     1.6     1.6
  ---------------------------------------------
  Iterations converged
 
@@ -1038,28 +1118,28 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  --------------------------------
  X       0.0000000      0.0000000
  Y       0.0000000      0.0000000
- Z       0.0000000      0.0000000
+ Z      -0.0000000     -0.0000000
  --------------------------------
 
  Warning: you have not solved the response equations for all axes.  Please analyze the results carefully as the average and anisotropic polarizabilities are surely wrong.
 
 
  CCSD Linear Response polarizability / au 
- Frequency  =      -0.0885585 / au
- Wavelength =    -514.4999955 / nm
+ Frequency  =       0.0885585 / au
+ Wavelength =     514.4999955 / nm
  -------------------------------------------------------|-----------------------------------------------
                      atomic units (bohr^3)              |                   angstroms^3           
                   X              Y              Z       |             X              Y              Z
  -------------------------------------------------------|-----------------------------------------------
- X           10.1844057      0.0000000      0.0000000   |      1.5091736      0.0000000      0.0000000
+ X           10.1846287      0.0000000     -0.0000000   |      1.5092066      0.0000000     -0.0000000
  Y            0.0000000      0.0000000      0.0000000   |      0.0000000      0.0000000      0.0000000
- Z            0.0000000      0.0000000     14.9171214   |      0.0000000      0.0000000      2.2104898
+ Z           -0.0000000      0.0000000     14.9171462   |     -0.0000000      0.0000000      2.2104935
  -------------------------------------------------------|-----------------------------------------------
- Eigs =      10.1844057      0.0000000     14.9171214   |      1.5091736      0.0000000      2.2104898
- Isotropic   =               8.3671757                  |                     1.2398878
- Anisotropic =              13.2030532                  |                     1.9564911
+ Eigs =      10.1846287      0.0000000     14.9171462   |      1.5092066      0.0000000      2.2104935
+ Isotropic   =               8.3672583                  |                     1.2399000
+ Anisotropic =              13.2031177                  |                     1.9565006
  -------------------------------------------------------|-----------------------------------------------
- Cpu & wall time / sec            3.8            5.4
+ Cpu & wall time / sec           14.9           14.9
 
  X   axis ( b3u symmetry)
 
@@ -1069,28 +1149,28 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0172492453729     0.4     0.6
-    2          0.0219265953636     0.4     0.6
-    3          0.0135782960571     0.4     0.6
-    4          0.0091036473784     0.4     0.6
-    5          0.0061023661605     0.4     0.6
+    1          0.0172492453769     1.6     1.6
+    2          0.0219265953666     1.6     1.6
+    3          0.0135782960651     1.6     1.6
+    4          0.0091036473841     1.6     1.6
+    5          0.0061023661650     1.7     1.7
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0008467708870     0.4     0.6
-    7          0.0004910828417     0.4     0.6
-    8          0.0002999073770     0.4     0.6
-    9          0.0001982164307     0.4     0.6
-   10          0.0001317822889     0.4     0.6
+    6          0.0008467708947     1.6     1.6
+    7          0.0004910828430     1.6     1.6
+    8          0.0002999073782     1.6     1.6
+    9          0.0001982164316     1.5     1.5
+   10          0.0001317822896     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000100567348     0.4     0.6
-   12          0.0000068222606     0.4     0.6
-   13          0.0000041168103     0.4     0.6
-   14          0.0000027330193     0.4     0.6
-   15          0.0000018164679     0.4     0.6
+   11          0.0000100567348     1.7     1.7
+   12          0.0000068222607     1.6     1.6
+   13          0.0000041168103     1.6     1.6
+   14          0.0000027330194     1.6     1.6
+   15          0.0000018164679     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16          0.0000003040522     0.4     0.6
-   17          0.0000001827846     0.4     0.6
-   18          0.0000001127052     0.4     0.6
-   19          0.0000000746290     0.4     0.6
+   16          0.0000003040522     1.6     1.6
+   17          0.0000001827846     1.7     1.7
+   18          0.0000001127052     1.6     1.6
+   19          0.0000000746290     1.7     1.7
  ---------------------------------------------
  Iterations converged
 
@@ -1100,23 +1180,23 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0129774548204     0.4     0.6
-    2          0.0182737426080     0.4     0.6
-    3          0.0034815192486     0.4     0.6
-    4          0.0029407061158     0.4     0.6
-    5          0.0008018674926     0.4     0.6
+    1          0.0129774588787     1.6     1.6
+    2          0.0182737631180     1.6     1.6
+    3          0.0034815344875     1.7     1.7
+    4          0.0029407138376     1.6     1.6
+    5          0.0008018720963     1.6     1.6
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0003180487779     0.4     0.6
-    7          0.0001234779826     0.4     0.6
-    8          0.0000500803125     0.4     0.6
-    9          0.0000251324313     0.4     0.6
-   10          0.0000109176512     0.4     0.6
+    6          0.0003180492148     1.6     1.6
+    7          0.0001234779118     1.6     1.6
+    8          0.0000500802643     1.7     1.7
+    9          0.0000251323761     1.7     1.7
+   10          0.0000109176294     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000015273582     0.4     0.6
-   12          0.0000007630447     0.4     0.6
-   13          0.0000002169204     0.4     0.6
-   14          0.0000001238774     0.4     0.6
-   15          0.0000000419458     0.4     0.6
+   11          0.0000015273627     1.6     1.6
+   12          0.0000007630478     1.6     1.6
+   13          0.0000002169215     1.6     1.6
+   14          0.0000001238782     1.7     1.7
+   15          0.0000000419461     1.6     1.6
  ---------------------------------------------
  Iterations converged
 
@@ -1128,25 +1208,25 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0221973497318     0.4     0.6
-    2          0.0298668520747     0.4     0.6
-    3          0.0162693350225     0.4     0.6
-    4          0.0103200955977     0.4     0.6
-    5          0.0063412163859     0.4     0.6
+    1          0.0221973497913     1.6     1.6
+    2          0.0298668521546     1.6     1.6
+    3          0.0162693351267     1.6     1.6
+    4          0.0103200956643     1.7     1.7
+    5          0.0063412164306     1.6     1.6
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0007548175870     0.4     0.6
-    7          0.0003355352179     0.4     0.6
-    8          0.0001857798572     0.4     0.6
-    9          0.0001074583687     0.4     0.6
-   10          0.0000633485680     0.4     0.6
+    6          0.0007548175815     1.5     1.5
+    7          0.0003355352164     1.6     1.6
+    8          0.0001857798548     1.7     1.7
+    9          0.0001074583669     1.6     1.6
+   10          0.0000633485667     1.7     1.7
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000041942576     0.4     0.6
-   12          0.0000031344888     0.4     0.6
-   13          0.0000016153353     0.4     0.6
-   14          0.0000010049013     0.4     0.6
-   15          0.0000006083728     0.4     0.6
+   11          0.0000041942579     1.6     1.6
+   12          0.0000031344887     1.6     1.6
+   13          0.0000016153354     1.7     1.7
+   14          0.0000010049013     1.6     1.6
+   15          0.0000006083728     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16          0.0000000950300     0.4     0.6
+   16          0.0000000950300     1.6     1.6
  ---------------------------------------------
  Iterations converged
 
@@ -1156,22 +1236,22 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0164020430092     0.4     0.6
-    2          0.0266802094643     0.4     0.6
-    3          0.0066798387567     0.4     0.6
-    4          0.0055077603232     0.4     0.6
-    5          0.0023480917996     0.4     0.6
+    1          0.0164020406200     1.5     1.5
+    2          0.0266802110483     1.7     1.7
+    3          0.0066798379020     1.6     1.6
+    4          0.0055077598761     1.7     1.7
+    5          0.0023480904556     1.7     1.7
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0002837511479     0.4     0.6
-    7          0.0000882742759     0.4     0.6
-    8          0.0000326336750     0.4     0.6
-    9          0.0000131918196     0.4     0.6
-   10          0.0000054640792     0.4     0.6
+    6          0.0002837514308     1.6     1.6
+    7          0.0000882744586     1.6     1.6
+    8          0.0000326336871     1.6     1.6
+    9          0.0000131918190     1.6     1.6
+   10          0.0000054640739     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000009407599     0.4     0.6
-   12          0.0000004859255     0.4     0.6
-   13          0.0000001443479     0.4     0.6
-   14          0.0000000898907     0.4     0.6
+   11          0.0000009407601     1.6     1.6
+   12          0.0000004859246     1.7     1.7
+   13          0.0000001443478     1.6     1.6
+   14          0.0000000898904     1.6     1.6
  ---------------------------------------------
  Iterations converged
 
@@ -1179,28 +1259,28 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  --------------------------------
  X       0.0000000      0.0000000
  Y       0.0000000      0.0000000
- Z       0.0000000      0.0000000
+ Z      -0.0000000     -0.0000000
  --------------------------------
 
  Warning: you have not solved the response equations for all axes.  Please analyze the results carefully as the average and anisotropic polarizabilities are surely wrong.
 
 
  CCSD Linear Response polarizability / au 
- Frequency  =      -0.1045511 / au
- Wavelength =    -435.7999976 / nm
+ Frequency  =       0.1045511 / au
+ Wavelength =     435.7999976 / nm
  -------------------------------------------------------|-----------------------------------------------
                      atomic units (bohr^3)              |                   angstroms^3           
                   X              Y              Z       |             X              Y              Z
  -------------------------------------------------------|-----------------------------------------------
- X           10.2585552      0.0000000      0.0000000   |      1.5201614      0.0000000      0.0000000
+ X           10.2587835      0.0000000     -0.0000000   |      1.5201952      0.0000000     -0.0000000
  Y            0.0000000      0.0000000      0.0000000   |      0.0000000      0.0000000      0.0000000
- Z            0.0000000      0.0000000     15.0424822   |      0.0000000      0.0000000      2.2290664
+ Z           -0.0000000      0.0000000     15.0425102   |     -0.0000000      0.0000000      2.2290705
  -------------------------------------------------------|-----------------------------------------------
- Eigs =      10.2585552      0.0000000     15.0424822   |      1.5201614      0.0000000      2.2290664
- Isotropic   =               8.4336791                  |                     1.2497426
- Anisotropic =              13.3116524                  |                     1.9725838
+ Eigs =      10.2587835      0.0000000     15.0425102   |      1.5201952      0.0000000      2.2290705
+ Isotropic   =               8.4337646                  |                     1.2497552
+ Anisotropic =              13.3117202                  |                     1.9725938
  -------------------------------------------------------|-----------------------------------------------
- Cpu & wall time / sec            3.8            5.4
+ Cpu & wall time / sec           15.9           15.9
 
  X   axis ( b3u symmetry)
 
@@ -1210,31 +1290,31 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0280801166514     0.4     0.6
-    2          0.0354153602060     0.4     0.6
-    3          0.0235377716304     0.4     0.6
-    4          0.0163527718965     0.4     0.6
-    5          0.0113859098483     0.4     0.6
+    1          0.0280801166591     1.6     1.6
+    2          0.0354153602121     1.6     1.6
+    3          0.0235377716443     1.4     1.4
+    4          0.0163527719077     1.3     1.3
+    5          0.0113859098575     1.7     1.7
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0015595823488     0.4     0.6
-    7          0.0009306825827     0.4     0.6
-    8          0.0005945662184     0.4     0.6
-    9          0.0004051414483     0.4     0.6
-   10          0.0002784701457     0.4     0.6
+    6          0.0015595823644     1.6     1.6
+    7          0.0009306825852     1.6     1.6
+    8          0.0005945662209     1.5     1.5
+    9          0.0004051414502     1.6     1.6
+   10          0.0002784701471     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000220223277     0.4     0.6
-   12          0.0000150864242     0.4     0.6
-   13          0.0000097180858     0.4     0.6
-   14          0.0000066818339     0.4     0.6
-   15          0.0000046172107     0.4     0.6
+   11          0.0000220223274     1.7     1.7
+   12          0.0000150864243     1.6     1.6
+   13          0.0000097180858     1.6     1.6
+   14          0.0000066818339     1.5     1.5
+   15          0.0000046172108     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16          0.0000007801446     0.4     0.6
-   17          0.0000004797518     0.4     0.6
-   18          0.0000003082847     0.4     0.6
-   19          0.0000002100379     0.4     0.6
-   20          0.0000001443270     0.4     0.6
+   16          0.0000007801446     1.6     1.6
+   17          0.0000004797518     1.4     1.4
+   18          0.0000003082847     1.8     1.8
+   19          0.0000002100379     1.5     1.5
+   20          0.0000001443270     1.5     1.5
  MICROCYCLE DIIS UPDATE:                   20                    5
-   21          0.0000000128835     0.4     0.6
+   21          0.0000000128835     1.5     1.5
  ---------------------------------------------
  Iterations converged
 
@@ -1244,23 +1324,23 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0200360546271     0.4     0.6
-    2          0.0287914821605     0.4     0.6
-    3          0.0053402219813     0.4     0.6
-    4          0.0048176843093     0.4     0.6
-    5          0.0012385109226     0.4     0.6
+    1          0.0200360546245     1.5     1.5
+    2          0.0287914821578     1.5     1.5
+    3          0.0053402219768     1.5     1.5
+    4          0.0048176843035     1.5     1.5
+    5          0.0012385109195     1.6     1.6
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0004791880828     0.4     0.6
-    7          0.0001777567099     0.4     0.6
-    8          0.0000750100819     0.4     0.6
-    9          0.0000369013865     0.4     0.6
-   10          0.0000163626583     0.4     0.6
+    6          0.0004791880815     1.5     1.5
+    7          0.0001777567100     1.5     1.5
+    8          0.0000750100816     1.6     1.6
+    9          0.0000369013864     1.5     1.5
+   10          0.0000163626582     1.5     1.5
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000021264587     0.4     0.6
-   12          0.0000010935944     0.4     0.6
-   13          0.0000002971387     0.4     0.6
-   14          0.0000001839941     0.4     0.6
-   15          0.0000000607795     0.4     0.6
+   11          0.0000021264587     1.4     1.4
+   12          0.0000010935944     1.4     1.4
+   13          0.0000002971387     1.3     1.3
+   14          0.0000001839941     1.4     1.4
+   15          0.0000000607795     1.5     1.5
  ---------------------------------------------
  Iterations converged
 
@@ -1272,27 +1352,27 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0361992933834     0.4     0.6
-    2          0.0478585909476     0.4     0.6
-    3          0.0284802823481     0.4     0.6
-    4          0.0187194622850     0.4     0.6
-    5          0.0120874214450     0.4     0.6
+    1          0.0361992934812     1.4     1.4
+    2          0.0478585910775     1.5     1.5
+    3          0.0284802825130     1.6     1.6
+    4          0.0187194623989     1.7     1.7
+    5          0.0120874215233     1.6     1.6
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0014308602579     0.4     0.6
-    7          0.0006652127450     0.4     0.6
-    8          0.0003861736556     0.4     0.6
-    9          0.0002335704180     0.4     0.6
-   10          0.0001439603431     0.4     0.6
+    6          0.0014308602418     1.6     1.6
+    7          0.0006652127379     1.6     1.6
+    8          0.0003861736474     1.6     1.6
+    9          0.0002335704118     1.6     1.6
+   10          0.0001439603384     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000097378488     0.4     0.6
-   12          0.0000072772449     0.4     0.6
-   13          0.0000041308142     0.4     0.6
-   14          0.0000026645506     0.4     0.6
-   15          0.0000016986451     0.4     0.6
+   11          0.0000097378503     1.6     1.6
+   12          0.0000072772449     1.6     1.6
+   13          0.0000041308144     1.7     1.7
+   14          0.0000026645507     1.6     1.6
+   15          0.0000016986452     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16          0.0000002556683     0.4     0.6
-   17          0.0000001305788     0.4     0.6
-   18          0.0000000768484     0.4     0.6
+   16          0.0000002556682     1.6     1.6
+   17          0.0000001305788     1.6     1.6
+   18          0.0000000768484     1.6     1.6
  ---------------------------------------------
  Iterations converged
 
@@ -1302,23 +1382,23 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0252865945194     0.4     0.6
-    2          0.0423961187295     0.4     0.6
-    3          0.0133059703567     0.4     0.6
-    4          0.0110128779745     0.4     0.6
-    5          0.0060868203060     0.4     0.6
+    1          0.0252865945783     1.6     1.6
+    2          0.0423961188171     1.7     1.7
+    3          0.0133059703403     1.6     1.6
+    4          0.0110128779166     1.7     1.7
+    5          0.0060868202429     1.7     1.7
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0004435810543     0.4     0.6
-    7          0.0001389609839     0.4     0.6
-    8          0.0000548631958     0.4     0.6
-    9          0.0000244186943     0.4     0.6
-   10          0.0000118530369     0.4     0.6
+    6          0.0004435810741     1.6     1.6
+    7          0.0001389609978     1.6     1.6
+    8          0.0000548632041     1.7     1.7
+    9          0.0000244186993     1.5     1.5
+   10          0.0000118530397     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000015778023     0.4     0.6
-   12          0.0000007699225     0.4     0.6
-   13          0.0000002606507     0.4     0.6
-   14          0.0000001642725     0.4     0.6
-   15          0.0000000849327     0.4     0.6
+   11          0.0000015778022     1.6     1.6
+   12          0.0000007699227     1.6     1.6
+   13          0.0000002606508     1.6     1.6
+   14          0.0000001642725     1.6     1.6
+   15          0.0000000849328     1.7     1.7
  ---------------------------------------------
  Iterations converged
 
@@ -1326,28 +1406,28 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  --------------------------------
  X       0.0000000      0.0000000
  Y       0.0000000      0.0000000
- Z       0.0000000      0.0000000
+ Z      -0.0000000     -0.0000000
  --------------------------------
 
  Warning: you have not solved the response equations for all axes.  Please analyze the results carefully as the average and anisotropic polarizabilities are surely wrong.
 
 
  CCSD Linear Response polarizability / au 
- Frequency  =      -0.1297732 / au
- Wavelength =    -351.1000003 / nm
+ Frequency  =       0.1297732 / au
+ Wavelength =     351.1000003 / nm
  -------------------------------------------------------|-----------------------------------------------
                      atomic units (bohr^3)              |                   angstroms^3           
                   X              Y              Z       |             X              Y              Z
  -------------------------------------------------------|-----------------------------------------------
- X           10.4049140      0.0000000      0.0000000   |      1.5418495      0.0000000      0.0000000
+ X           10.4051533      0.0000000     -0.0000000   |      1.5418850      0.0000000     -0.0000000
  Y            0.0000000      0.0000000      0.0000000   |      0.0000000      0.0000000      0.0000000
- Z            0.0000000      0.0000000     15.2900244   |      0.0000000      0.0000000      2.2657483
+ Z           -0.0000000      0.0000000     15.2900588   |     -0.0000000      0.0000000      2.2657534
  -------------------------------------------------------|-----------------------------------------------
- Eigs =      10.4049140      0.0000000     15.2900244   |      1.5418495      0.0000000      2.2657483
- Isotropic   =               8.5649794                  |                     1.2691993
- Anisotropic =              13.5261115                  |                     2.0043634
+ Eigs =      10.4051533      0.0000000     15.2900588   |      1.5418850      0.0000000      2.2657534
+ Isotropic   =               8.5650707                  |                     1.2692128
+ Anisotropic =              13.5261860                  |                     2.0043744
  -------------------------------------------------------|-----------------------------------------------
- Cpu & wall time / sec            3.8            5.4
+ Cpu & wall time / sec           15.5           15.5
 
  X   axis ( b3u symmetry)
 
@@ -1357,31 +1437,31 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0259448304000     0.4     0.6
-    2          0.0326477399653     0.4     0.6
-    3          0.0229584175901     0.4     0.6
-    4          0.0164714487941     0.4     0.6
-    5          0.0118398703006     0.4     0.6
+    1          0.0259448304091     1.6     1.6
+    2          0.0326477399728     1.6     1.6
+    3          0.0229584176045     1.7     1.7
+    4          0.0164714488066     1.5     1.5
+    5          0.0118398703111     1.6     1.6
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0016192928960     0.4     0.6
-    7          0.0009871069193     0.4     0.6
-    8          0.0006539068888     0.4     0.6
-    9          0.0004573479859     0.4     0.6
-   10          0.0003231251498     0.4     0.6
+    6          0.0016192929133     1.6     1.6
+    7          0.0009871069220     1.6     1.6
+    8          0.0006539068916     1.7     1.7
+    9          0.0004573479881     1.6     1.6
+   10          0.0003231251515     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000266373129     0.4     0.6
-   12          0.0000184317415     0.4     0.6
-   13          0.0000124991673     0.4     0.6
-   14          0.0000088647764     0.4     0.6
-   15          0.0000063257662     0.4     0.6
+   11          0.0000266373125     1.6     1.6
+   12          0.0000184317416     1.6     1.6
+   13          0.0000124991673     1.5     1.5
+   14          0.0000088647764     1.6     1.6
+   15          0.0000063257662     1.5     1.5
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16          0.0000011037815     0.4     0.6
-   17          0.0000006849049     0.4     0.6
-   18          0.0000004556179     0.4     0.6
-   19          0.0000003177412     0.4     0.6
-   20          0.0000002239652     0.4     0.6
+   16          0.0000011037815     1.6     1.6
+   17          0.0000006849049     1.7     1.7
+   18          0.0000004556179     1.6     1.6
+   19          0.0000003177412     1.6     1.6
+   20          0.0000002239652     1.7     1.7
  MICROCYCLE DIIS UPDATE:                   20                    5
-   21          0.0000000212254     0.4     0.6
+   21          0.0000000212254     1.6     1.6
  ---------------------------------------------
  Iterations converged
 
@@ -1391,23 +1471,23 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0169989070017     0.4     0.6
-    2          0.0248459534820     0.4     0.6
-    3          0.0053567909289     0.4     0.6
-    4          0.0046499769483     0.4     0.6
-    5          0.0015461857766     0.4     0.6
+    1          0.0169989069990     1.6     1.6
+    2          0.0248459534792     1.6     1.6
+    3          0.0053567909235     1.7     1.7
+    4          0.0046499769422     1.7     1.7
+    5          0.0015461857716     1.7     1.7
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0004027011073     0.4     0.6
-    7          0.0001459649287     0.4     0.6
-    8          0.0000674364420     0.4     0.6
-    9          0.0000345955380     0.4     0.6
-   10          0.0000175860930     0.4     0.6
+    6          0.0004027011061     1.6     1.6
+    7          0.0001459649288     1.6     1.6
+    8          0.0000674364417     1.6     1.6
+    9          0.0000345955379     1.6     1.6
+   10          0.0000175860929     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000016607593     0.4     0.6
-   12          0.0000009233008     0.4     0.6
-   13          0.0000002558908     0.4     0.6
-   14          0.0000001746088     0.4     0.6
-   15          0.0000000646472     0.4     0.6
+   11          0.0000016607593     1.6     1.6
+   12          0.0000009233008     1.6     1.6
+   13          0.0000002558908     1.6     1.6
+   14          0.0000001746088     1.7     1.7
+   15          0.0000000646472     1.6     1.6
  ---------------------------------------------
  Iterations converged
 
@@ -1419,28 +1499,28 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0335410541568     0.4     0.6
-    2          0.0437405364716     0.4     0.6
-    3          0.0279194273316     0.4     0.6
-    4          0.0189728121765     0.4     0.6
-    5          0.0127501002201     0.4     0.6
+    1          0.0335410542485     1.5     1.5
+    2          0.0437405365912     1.6     1.6
+    3          0.0279194274803     1.6     1.6
+    4          0.0189728122843     1.7     1.7
+    5          0.0127501002957     1.6     1.6
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0015214779446     0.4     0.6
-    7          0.0007354302186     0.4     0.6
-    8          0.0004440668934     0.4     0.6
-    9          0.0002789772800     0.4     0.6
-   10          0.0001785659047     0.4     0.6
+    6          0.0015214779221     1.6     1.6
+    7          0.0007354302062     1.6     1.6
+    8          0.0004440668804     1.6     1.6
+    9          0.0002789772697     1.5     1.5
+   10          0.0001785658967     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000128862230     0.4     0.6
-   12          0.0000094687825     0.4     0.6
-   13          0.0000057968646     0.4     0.6
-   14          0.0000038645847     0.4     0.6
-   15          0.0000025658268     0.4     0.6
+   11          0.0000128862253     1.6     1.6
+   12          0.0000094687826     1.6     1.6
+   13          0.0000057968649     1.6     1.6
+   14          0.0000038645849     1.6     1.6
+   15          0.0000025658269     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   15                    5
-   16          0.0000003812687     0.4     0.6
-   17          0.0000002045009     0.4     0.6
-   18          0.0000001261149     0.4     0.6
-   19          0.0000000800783     0.4     0.6
+   16          0.0000003812686     1.6     1.6
+   17          0.0000002045009     1.5     1.5
+   18          0.0000001261148     1.7     1.7
+   19          0.0000000800782     1.7     1.7
  ---------------------------------------------
  Iterations converged
 
@@ -1450,23 +1530,23 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          0.0214058531604     0.4     0.6
-    2          0.0368848404936     0.4     0.6
-    3          0.0143777682923     0.4     0.6
-    4          0.0121162145117     0.4     0.6
-    5          0.0079684481022     0.4     0.6
+    1          0.0214058532091     1.9     1.9
+    2          0.0368848405663     1.6     1.6
+    3          0.0143777682452     1.5     1.5
+    4          0.0121162144342     1.6     1.6
+    5          0.0079684480141     1.5     1.5
  MICROCYCLE DIIS UPDATE:                    5                    5
-    6          0.0003843872414     0.4     0.6
-    7          0.0001232914576     0.4     0.6
-    8          0.0000542694583     0.4     0.6
-    9          0.0000280334600     0.4     0.6
-   10          0.0000161845398     0.4     0.6
+    6          0.0003843872594     1.6     1.6
+    7          0.0001232914734     1.6     1.6
+    8          0.0000542694693     1.5     1.5
+    9          0.0000280334678     1.6     1.6
+   10          0.0000161845447     1.6     1.6
  MICROCYCLE DIIS UPDATE:                   10                    5
-   11          0.0000014653471     0.4     0.6
-   12          0.0000006949769     0.4     0.6
-   13          0.0000002630572     0.4     0.6
-   14          0.0000001702580     0.4     0.6
-   15          0.0000000998271     0.4     0.6
+   11          0.0000014653472     1.5     1.5
+   12          0.0000006949771     1.6     1.6
+   13          0.0000002630573     1.7     1.7
+   14          0.0000001702580     1.7     1.7
+   15          0.0000000998272     1.5     1.5
  ---------------------------------------------
  Iterations converged
 
@@ -1474,48 +1554,44 @@ File balance: exchanges=     0  moved=     0  time=   0.0
  --------------------------------
  X       0.0000000      0.0000000
  Y       0.0000000      0.0000000
- Z       0.0000000      0.0000000
+ Z      -0.0000000     -0.0000000
  --------------------------------
 
  Warning: you have not solved the response equations for all axes.  Please analyze the results carefully as the average and anisotropic polarizabilities are surely wrong.
 
 
  CCSD Linear Response polarizability / au 
- Frequency  =      -0.1518778 / au
- Wavelength =    -300.0000066 / nm
+ Frequency  =       0.1518778 / au
+ Wavelength =     300.0000066 / nm
  -------------------------------------------------------|-----------------------------------------------
                      atomic units (bohr^3)              |                   angstroms^3           
                   X              Y              Z       |             X              Y              Z
  -------------------------------------------------------|-----------------------------------------------
- X           10.5658205      0.0000000      0.0000000   |      1.5656934      0.0000000      0.0000000
+ X           10.5660721      0.0000000     -0.0000000   |      1.5657307      0.0000000     -0.0000000
  Y            0.0000000      0.0000000      0.0000000   |      0.0000000      0.0000000      0.0000000
- Z            0.0000000      0.0000000     15.5623025   |      0.0000000      0.0000000      2.3060958
+ Z           -0.0000000      0.0000000     15.5623443   |     -0.0000000      0.0000000      2.3061020
  -------------------------------------------------------|-----------------------------------------------
- Eigs =      10.5658205      0.0000000     15.5623025   |      1.5656934      0.0000000      2.3060958
- Isotropic   =               8.7093743                  |                     1.2905964
- Anisotropic =              13.7620248                  |                     2.0393221
+ Eigs =      10.5660721      0.0000000     15.5623443   |      1.5657307      0.0000000      2.3061020
+ Isotropic   =               8.7094721                  |                     1.2906109
+ Anisotropic =              13.7621069                  |                     2.0393343
  -------------------------------------------------------|-----------------------------------------------
- Cpu & wall time / sec            3.7            5.4
+ Cpu & wall time / sec           15.0           15.0
 
  Parallel integral file used       4 records with       0 large values
 
 
- Task  times  cpu:      172.2s     wall:      242.5s
+ Task  times  cpu:      644.8s     wall:      644.8s
+
+
+                                NWChem Input Module
+                                -------------------
+
+
  Summary of allocated global arrays
 -----------------------------------
   No active global arrays
 
 
-
-                         GA Statistics for process    0
-                         ------------------------------
-
-       create   destroy   get      put      acc     scatter   gather  read&inc
-calls: 6.08e+04 6.08e+04 7.66e+06 5.02e+04 1.74e+06    0        0     3.52e+07 
-number of processes/call 1.09e+00 1.12e+00 1.03e+00 0.00e+00 0.00e+00
-bytes total:             6.36e+09 1.07e+08 8.25e+08 0.00e+00 0.00e+00 2.82e+08
-bytes remote:            3.77e+09 7.91e+07 6.10e+08 0.00e+00 0.00e+00 0.00e+00
-Max memory consumed for GA by this process: 2712632 bytes
 MA_summarize_allocated_blocks: starting scan ...
 MA_summarize_allocated_blocks: scan completed: 0 heap blocks, 0 stack blocks
 MA usage statistics:
@@ -1524,18 +1600,11 @@ MA usage statistics:
 					      heap	     stack
 					      ----	     -----
 	current number of blocks	         0	         0
-	maximum number of blocks	        18	        46
+	maximum number of blocks	        15	        52
 	current total bytes		         0	         0
-	maximum total bytes		   1062392	  22509976
-	maximum total K-bytes		      1063	     22510
-	maximum total M-bytes		         2	        23
-
-
-                                NWChem Input Module
-                                -------------------
-
-
-
+	maximum total bytes		   2101008	  22510120
+	maximum total K-bytes		      2102	     22511
+	maximum total M-bytes		         3	        23
 
 
                                      CITATION
@@ -1543,28 +1612,53 @@ MA usage statistics:
                 Please cite the following reference when publishing
                            results obtained with NWChem:
 
-                 M. Valiev, E.J. Bylaska, N. Govind, K. Kowalski,
-              T.P. Straatsma, H.J.J. van Dam, D. Wang, J. Nieplocha,
-                        E. Apra, T.L. Windus, W.A. de Jong
-                 "NWChem: a comprehensive and scalable open-source
-                  solution for large scale molecular simulations"
-                      Comput. Phys. Commun. 181, 1477 (2010)
-                           doi:10.1016/j.cpc.2010.04.018
+          E. Apra, E. J. Bylaska, W. A. de Jong, N. Govind, K. Kowalski,
+       T. P. Straatsma, M. Valiev, H. J. J. van Dam, Y. Alexeev, J. Anchell,
+       V. Anisimov, F. W. Aquino, R. Atta-Fynn, J. Autschbach, N. P. Bauman,
+     J. C. Becca, D. E. Bernholdt, K. Bhaskaran-Nair, S. Bogatko, P. Borowski,
+         J. Boschen, J. Brabec, A. Bruner, E. Cauet, Y. Chen, G. N. Chuev,
+      C. J. Cramer, J. Daily, M. J. O. Deegan, T. H. Dunning Jr., M. Dupuis,
+   K. G. Dyall, G. I. Fann, S. A. Fischer, A. Fonari, H. Fruchtl, L. Gagliardi,
+      J. Garza, N. Gawande, S. Ghosh, K. Glaesemann, A. W. Gotz, J. Hammond,
+       V. Helms, E. D. Hermes, K. Hirao, S. Hirata, M. Jacquelin, L. Jensen,
+   B. G. Johnson, H. Jonsson, R. A. Kendall, M. Klemm, R. Kobayashi, V. Konkov,
+      S. Krishnamoorthy, M. Krishnan, Z. Lin, R. D. Lins, R. J. Littlefield,
+      A. J. Logsdail, K. Lopata, W. Ma, A. V. Marenich, J. Martin del Campo,
+   D. Mejia-Rodriguez, J. E. Moore, J. M. Mullin, T. Nakajima, D. R. Nascimento,
+    J. A. Nichols, P. J. Nichols, J. Nieplocha, A. Otero-de-la-Roza, B. Palmer,
+    A. Panyala, T. Pirojsirikul, B. Peng, R. Peverati, J. Pittner, L. Pollack,
+   R. M. Richard, P. Sadayappan, G. C. Schatz, W. A. Shelton, D. W. Silverstein,
+   D. M. A. Smith, T. A. Soares, D. Song, M. Swart, H. L. Taylor, G. S. Thomas,
+            V. Tipparaju, D. G. Truhlar, K. Tsemekhman, T. Van Voorhis,
+      A. Vazquez-Mayagoitia, P. Verma, O. Villa, A. Vishnu, K. D. Vogiatzis,
+        D. Wang, J. H. Weare, M. J. Williamson, T. L. Windus, K. Wolinski,
+        A. T. Wong, Q. Wu, C. Yang, Q. Yu, M. Zacharias, Z. Zhang, Y. Zhao,
+                                and R. J. Harrison
+                        "NWChem: Past, present, and future
+                         J. Chem. Phys. 152, 184102 (2020)
+                               doi:10.1063/5.0004997
 
-                              AUTHORS & CONTRIBUTORS
-                              ----------------------
-      E. J. Bylaska, W. A. de Jong, N. Govind, K. Kowalski, T. P. Straatsma,
-     M. Valiev, H. J. J. van Dam, D. Wang, E. Apra, T. L. Windus, J. Hammond,
-     J. Autschbach, P. Nichols, S. Hirata, M. T. Hackler, Y. Zhao, P.-D. Fan,
-      R. J. Harrison, M. Dupuis, D. M. A. Smith, K. Glaesemann, J. Nieplocha,
-      V. Tipparaju, M. Krishnan, A. Vazquez-Mayagoitia, L. Jensen, M. Swart,
-      Q. Wu, T. Van Voorhis, A. A. Auer, M. Nooijen, L. D. Crosby, E. Brown,
-             G. Cisneros, G. I. Fann, H. Fruchtl, J. Garza, K. Hirao,
-        R. Kendall, J. A. Nichols, K. Tsemekhman, K. Wolinski, J. Anchell,
-       D. Bernholdt, P. Borowski, T. Clark, D. Clerc, H. Dachsel, M. Deegan,
-        K. Dyall, D. Elwood, E. Glendening, M. Gutowski, A. Hess, J. Jaffe,
-        B. Johnson, J. Ju, R. Kobayashi, R. Kutteh, Z. Lin, R. Littlefield,
-    X. Long, B. Meng, T. Nakajima, S. Niu, L. Pollack, M. Rosing, G. Sandrone,
-       M. Stave, H. Taylor, G. Thomas, J. H. van Lenthe, A. Wong, Z. Zhang.
+                                      AUTHORS
+                                      -------
+        E. Apra, E. J. Bylaska, N. Govind, K. Kowalski, D. Mejia-Rodriguez,
+        N. P. Bauman, A. Panyala, R. J. Harrison, M. Valiev, W. A. de Jong,
+       T. P. Straatsma, H. J. J. van Dam, D. Wang, T. L. Windus, J. Hammond,
+     J. Autschbach, R. de P. Soares, A. Kunitsa, K. Bhaskaran-Nair, J. Brabec,
+      K. Lopata, S. A. Fischer, S. Krishnamoorthy, M. Jacquelin, R. Goswami,
+       A. Woods, W. Ma, M. Klemm, O. Villa, Y. Chen, V. Anisimov, F. Aquino,
+     S. Hirata, M. T. Hackler, E. Hermes, L. Jensen, J. E. Moore, J. C. Becca,
+      V. Konjkov, T. Risthaus, M. Malagoli, A. Marenich, A. Otero-de-la-Roza,
+        J. Mullin, P. Nichols, R. Peverati, J. Pittner, Y. Zhao, P.-D. Fan,
+        A. Fonari, M. J. Williamson, J. R. Rehr, M. Dupuis, D. Silverstein,
+    D. M. A. Smith, J. Nieplocha, V. Tipparaju, M. Krishnan, B. E. Van Kuiken,
+        A. Vazquez-Mayagoitia, M. Swart, Q. Wu, T. Van Voorhis, A. A. Auer,
+     M. Nooijen, L. D. Crosby, E. Brown, G. Cisneros, G. I. Fann, H. Fruchtl,
+   J. Garza, K. Hirao, R. A. Kendall, J. A. Nichols, K. Tsemekhman, K. Wolinski,
+     J. Anchell, D. E. Bernholdt, P. Borowski, T. Clark, D. Clerc, H. Dachsel,
+   M. J. O. Deegan, K. Dyall, D. Elwood, E. Glendening, M. Gutowski, A. C. Hess,
+         J. Jaffe, B. G. Johnson, J. Ju, R. Kobayashi, R. Kutteh, Z. Lin,
+   R. Littlefield, X. Long, B. Meng, T. Nakajima, S. Niu, L. Pollack, M. Rosing,
+   K. Glaesemann, G. Sandrone, M. Stave, H. Taylor, G. Thomas, J. H. van Lenthe,
+                               A. T. Wong, Z. Zhang.
 
- Total times  cpu:      172.3s     wall:      242.5s
+ Total times  cpu:      644.9s     wall:      644.9s
