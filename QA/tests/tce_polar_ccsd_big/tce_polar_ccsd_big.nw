@@ -4,8 +4,11 @@ start tce_polar_ccsd_big
 
 # CCSD static dipole polarizability of benzene (RHF, 6-31G*, all electrons
 # correlated).  Reference: DALTON CCSD linear response (orbital-unrelaxed),
-# same geometry and basis (agreement 1e-5 or better):
+# same geometry and basis:
 #   alpha_xx = 68.430532   alpha_yy = 68.436382   alpha_zz = 20.198031
+# The reference output here differs from these by 1e-5 only because NWChem
+# converts angstrom to bohr with 1.889725989 and DALTON with 1.8897261246;
+# with DALTON's bohr coordinates NWChem gives 68.4305320 68.4363819 20.1980311.
 
 #
 # Experimental geometry.  See J. Chem. Phys. 127, 144105 (2007) for details.
