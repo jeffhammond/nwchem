@@ -251,13 +251,6 @@ c
      1  call errquit('tce_init: model2e not  specified',0,RTDB_ERR)
       if (.not.rtdb_cget(rtdb,'tce:model',1,model))
      1  call errquit('tce_init: no theory specified',0,RTDB_ERR)
-!     CC3 is selected like CCSD and CCSDT in the tce block ("cc3"); it
-!     runs the CCSDT code with the CC3 triples equation (see below)
-      cc3_kw = .false.
-      if (model.eq.'cc3') then
-        model = 'ccsdt'
-        cc3_kw = .true.
-      endif
       if (.not.rtdb_cget(rtdb,'tce:perturbative',1,perturbative)) then
         perturbative = 'none'
         if (.not.rtdb_cput(rtdb,'tce:perturbative',1,perturbative))
@@ -535,14 +528,13 @@ c
         if (.not.rtdb_put(rtdb,'tce:bnumfreq',mt_int,1,bnumfreq))
      1    call errquit('tce_init: failed to write bnumfreq',0,RTDB_ERR)
       endif
-c
-c     Polarizability at imaginary frequencies, alpha(i*omega).  The
-c     imaginary frequencies are given by tce:ifreq (real numbers, i*w).
-c     The response amplitudes reuse the storage of the real-frequency
-c     linear response: the "+omega" slot holds Re T(1) and the "-omega"
-c     slot holds Im T(1) (see ccsd_ir_alpha).  The real-frequency list
-c     is therefore replaced by the imaginary one.
-c
+!     CC3 is selected like CCSD and CCSDT in the tce block ("cc3"); it
+!     runs the CCSDT code with the CC3 triples equation (see below)
+      cc3_kw = .false.
+      if (model.eq.'cc3') then
+        model = 'ccsdt'
+        cc3_kw = .true.
+      endif
 c
 c     CC3 (model cc3 in the tce block): the CCSDT code
 c     with the triples-row terms that are not in the CC3 equations switched off
@@ -562,6 +554,14 @@ c
       if (.not.rtdb_get(rtdb,'tce:cc3ft2t2',mt_log,1,cc3_ft2t2)) then
         cc3_ft2t2=.false.
       endif
+c
+c     Polarizability at imaginary frequencies, alpha(i*omega).  The
+c     imaginary frequencies are given by tce:ifreq (real numbers, i*w).
+c     The response amplitudes reuse the storage of the real-frequency
+c     linear response: the "+omega" slot holds Re T(1) and the "-omega"
+c     slot holds Im T(1) (see ccsd_ir_alpha).  The real-frequency list
+c     is therefore replaced by the imaginary one.
+c
       if (.not.rtdb_get(rtdb,'tce:imagresp',mt_log,1,imagresp)) then
         imagresp=.false.
       endif
