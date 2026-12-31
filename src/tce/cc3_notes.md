@@ -4,7 +4,7 @@ Branch `tce-cc3` (based on `tce-imaginary-response`).  Nothing was pushed.
 
 ## What was done
 
-`set tce:cc3 T` (model `ccsdt`) switches the CCSDT code into CC3 while T3 stays
+The model `cc3` in the `tce` block (like `ccsd`, `ccsdt`) switches the CCSDT code into CC3 while T3 stays
 stored.  The T1-transformed perturbation acting on T3 and the
 (1/2)[[X^,T2],T2] term are kept in the triples row of the response equations
 (both needed to match Dalton; `set tce:cc3xdress F` removes the first one,

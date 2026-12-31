@@ -1,6 +1,6 @@
 # CC3 quadratic response: static first hyperpolarizability of LiH, 4-31G,
 # C2v, geometry in bohr, closed-shell RHF.  CC3 is the CCSDT code with the
-# non-CC3 triples terms switched off (set tce:cc3 T), also for the
+# non-CC3 triples terms switched off (model cc3), also for the
 # quadratic-response (hyperpolarizability) terms.
 # DALTON CC3 reference (*CCQR, same geometry and basis, all electrons):
 #   beta_zzz(0;0,0) = -1040.3805 ; NWChem gives -1040.380495
@@ -28,12 +28,11 @@ scf
   maxiter 200
 end
 tce
-  ccsdt
+  cc3
   thresh 1e-11
   maxiter 200
   io ga
 end
-set tce:cc3 T
 set tce:lineresp T
 set tce:leftresp T
 set tce:respaxis F F T

@@ -48,6 +48,7 @@ c
       logical nodezero
       logical dummy
       logical rohf
+      logical cc3_kw             ! 'cc3' given as the model in the tce block
       logical int_normalize
       external int_normalize
       logical movecs_read,movecs_read_header
@@ -250,6 +251,13 @@ c
      1  call errquit('tce_init: model2e not  specified',0,RTDB_ERR)
       if (.not.rtdb_cget(rtdb,'tce:model',1,model))
      1  call errquit('tce_init: no theory specified',0,RTDB_ERR)
+!     CC3 is selected like CCSD and CCSDT in the tce block ("cc3"); it
+!     runs the CCSDT code with the CC3 triples equation (see below)
+      cc3_kw = .false.
+      if (model.eq.'cc3') then
+        model = 'ccsdt'
+        cc3_kw = .true.
+      endif
       if (.not.rtdb_cget(rtdb,'tce:perturbative',1,perturbative)) then
         perturbative = 'none'
         if (.not.rtdb_cput(rtdb,'tce:perturbative',1,perturbative))
@@ -536,14 +544,12 @@ c     slot holds Im T(1) (see ccsd_ir_alpha).  The real-frequency list
 c     is therefore replaced by the imaginary one.
 c
 c
-c     CC3 (set tce:cc3 T, with model ccsdt): the CCSDT code with the
-c     triples-row terms that are not in the CC3 equations switched off
+c     CC3 (model cc3 in the tce block): the CCSDT code
+c     with the triples-row terms that are not in the CC3 equations switched off
 c     (ground state, Lambda, Jacobian, response).  set tce:cc3xdress T
 c     additionally keeps [X^,T3] with the T1-transformed perturbation.
 c
-      if (.not.rtdb_get(rtdb,'tce:cc3',mt_log,1,cc3_on)) then
-        cc3_on=.false.
-      endif
+      cc3_on = cc3_kw
       if (.not.rtdb_get(rtdb,'tce:cc3xdress',mt_log,1,cc3_xdress)) then
         cc3_xdress=.true.
       endif
@@ -555,10 +561,6 @@ c
       endif
       if (.not.rtdb_get(rtdb,'tce:cc3ft2t2',mt_log,1,cc3_ft2t2)) then
         cc3_ft2t2=.false.
-      endif
-      if (cc3_on.and.(model.ne.'ccsdt')) then
-        call errquit('tce_init: tce:cc3 requires the ccsdt model',0,
-     1               INPUT_ERR)
       endif
       if (.not.rtdb_get(rtdb,'tce:imagresp',mt_log,1,imagresp)) then
         imagresp=.false.

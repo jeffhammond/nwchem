@@ -34,7 +34,7 @@ the rounding noise is ~1e3 smaller).  K=5-7 with h=0.003-0.006 and TCE
   difference divides by h^2.  Steps 0.001/0.002/0.004 with a 3-term fit gave
   ~1e-6 agreement for CCSD (see below).  Too large a step (>= 0.004 alone)
   leaves h^4 error; too small a step amplifies the convergence noise.
-* CC3: with `tce:ffield` and `tce:cc3`, the options `cc3_fdress` and
+* CC3: with `tce:ffield` and the `cc3` model, the options `cc3_fdress` and
   `cc3_ft2t2` are switched on automatically, so that the finite field
   reproduces the standard (DALTON-type) CC3 response, in which the field is
   T1-dressed in the triples equation; see `CC3_FINITE_FIELD.md`.  Canonical

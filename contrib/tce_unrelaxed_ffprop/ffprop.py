@@ -22,7 +22,7 @@ Usage
         --steps 0.001 0.002 0.004 --run "mpirun -np 4 nwchem in.nw > out.log"
 
 The template is an ordinary NWChem input ending in `task tce energy`
-(models: ccsd, ccsdt, ccsdtq, `set tce:cc3 T`, ...; RHF or UHF).  Any
+(models: ccsd, ccsdt, ccsdtq, `cc3`, ...; RHF or UHF).  Any
 existing `set tce:ffield` line is removed and the field line is inserted
 before the last `task` line.  Use a tight `thresh` (1e-12) in the tce block.
 """

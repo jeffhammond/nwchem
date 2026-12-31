@@ -77,7 +77,7 @@ term.
 
 For the unperturbed canonical HF orbitals f_ov = 0 (to the SCF convergence),
 so the dressed terms vanish in a field-free CC3 and the standard CC3 drops
-them; that is why the toggle code (`tce:cc3`) wrapped them in
+them; that is why the toggle code (the `cc3` model) wrapped them in
 `IF (.not.cc3_on)` or, for the T1 dressing, behind the experimental option
 `cc3_fdress`.  With a field, f_ov = -F mu_ov is nonzero and these terms are
 exactly the dressed-V terms of the response model above.  Since f0_ov = 0, no
@@ -96,7 +96,7 @@ separation of f0 and V is needed: switching the two terms on gives
   untoggled CCSDT originals).
 * `src/tce/include/tce_cc3.fh`: `cc3_ft2t2` added to the common block;
   `tce_init.F` reads rtdb `tce:cc3ft2t2` (default false).
-* `src/tce/tce_energy.F`: when `tce:ffield` is set and `tce:cc3` is on,
+* `src/tce/tce_energy.F`: when `tce:ffield` is set and the model is `cc3`,
   `cc3_fdress` and `cc3_ft2t2` are switched on.  (`cc3_fdress` already existed:
   it keeps `f * T1^m * T3`, which here is the T1-dressed V acting on T3.)
   Nothing else is changed for CCSD, CCSDT, or CC3 without a field.

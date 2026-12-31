@@ -1,4 +1,4 @@
-# CC3 (CCSDT code with the non-CC3 triples terms switched off, set tce:cc3 T)
+# CC3 (CCSDT code with the non-CC3 triples terms switched off)
 # for LiH, 4-31G, C1, geometry in bohr, closed-shell RHF.  The static dipole
 # polarizability is the z component (respaxis F F T).
 # DALTON CC3 reference (same geometry and basis, all electrons correlated):
@@ -33,12 +33,11 @@ scf
   maxiter 200
 end
 tce
-  ccsdt
+  cc3
   thresh 1e-12
   maxiter 200
   io ga
 end
-set tce:cc3 T
 set tce:lineresp T
 set tce:respaxis F F T
 set tce:afreq 0.0
