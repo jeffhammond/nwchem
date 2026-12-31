@@ -31,6 +31,13 @@ c
       endif
       if (offset .eq. -1)
      1  call errquit('put_block: illegal offset',0,UNKNOWN_ERR)
+c
+c     nothing to write: this happens for a symmetry-blocked file with
+c     no nonzero blocks (e.g. a dipole component whose irrep has no
+c     orbital pairs, as for an s-only basis set in D2h).  A GA put
+c     with hi<lo is an error in ARMCI.
+c
+      if (size.le.0) go to 9999
       if (ioalg.eq.0) then
         used = .false.
         do i = 1,nfiles
@@ -121,6 +128,7 @@ c
       endif
  9000 format(1x,'node',i3,' put_block request to file:',i10,
      1  ' size:',i10,' offset:',i10)
+ 9999 continue
       cpusecs(3) = cpusecs(3) + util_cpusec()
       cpusecs(53) = cpusecs(53) + util_wallsec()
       return

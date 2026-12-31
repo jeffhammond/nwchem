@@ -82,6 +82,10 @@ c
           endif
           call tce_mod1_offset(l_d1_offset(axis),k_d1_offset(axis),
      1      size_d1(axis))
+          if (nodezero.and.size_d1(axis).le.0) then
+            write(LuOut,*)
+            write(LuOut,9455) axisname(axis),irrepname
+          endif
           call tce_filename(dfilename(axis),filename)
           call createfile(filename,d_d1(axis),size_d1(axis))
           if (nodezero.and.util_print('mod1',print_default)) then
@@ -120,4 +124,10 @@ c
      4  1x,'Z ',2f15.7,/
      5  1x,'--------------------------------')
  9440 format(1x,A3,' axis ( ',A4,'symmetry)')
+ 9455 format(1x,'WARNING: the dipole matrix for the ',A3,' axis (',A4,
+     1  ') is empty (no nonzero symmetry blocks).',/,
+     2  1x,'Dipole properties along this axis are identically zero, ',
+     3  'so linear response',/,1x,'along it is meaningless. The basis ',
+     4  'set probably lacks functions of the',/,1x,'required angular ',
+     5  'momentum (e.g. an s-only basis on hydrogen).')
       end
