@@ -52,12 +52,12 @@ basis "datz" spherical noprint
   * library d-aug-cc-pvtz
 end
 
-set "ao basis" "dadz"
+set "ao basis" "adz"
 
 scf
   singlet
   rhf
-  thresh 1e-8
+  thresh 1e-10
   maxiter 1000
   print low
   semidirect memsize 100000000 filesize 0
@@ -69,7 +69,7 @@ tce
   scf
   ccsd
   maxiter 200
-  thresh 1.0e-7
+  thresh 1.0e-9
   io ga
   2eorb
   2emet 15
@@ -84,6 +84,7 @@ set tce:respaxis T T T # turn off some axes if you don't need them due to symmet
 set tce:afreq 0.0      # non-zero afreq will lead to incorrect results (for hyperpolarizabilities)!
 set tce:bfreq 0.0      # non-zero bfreq will lead to incorrect results!
 
+set lindep:tol 1.0d-7
 task tce energy
 ================================================================================
 
@@ -92,15 +93,15 @@ task tce energy
                                          
  
  
-              Northwest Computational Chemistry Package (NWChem) 6.5
-              ------------------------------------------------------
+             Northwest Computational Chemistry Package (NWChem) 7.3.1
+             --------------------------------------------------------
  
  
                     Environmental Molecular Sciences Laboratory
                        Pacific Northwest National Laboratory
                                 Richland, WA 99352
  
-                              Copyright (c) 1994-2014
+                              Copyright (c) 1994-2025
                        Pacific Northwest National Laboratory
                             Battelle Memorial Institute
  
@@ -125,20 +126,21 @@ task tce energy
            Job information
            ---------------
 
-    hostname        = g607
-    program         = /dtemp/scicons/bin/nwchem.sep04
-    date            = Thu Sep  4 18:28:44 2014
+    hostname        = fi-kermit
+    program         = /raid/jehammond/cc3_tree/bin/LINUX64/nwchem
+    date            = Fri Jan  1 12:49:38 2027
 
-    compiled        = Thu_Sep_04_13:57:21_2014
-    source          = /home/scicons/cascade/apps/nwchem-6.5
-    nwchem branch   = 6.5
-    nwchem revision = 26025
-    ga revision     = 10502
+    compiled        = Mon_Dec_28_23:32:33_2026
+    source          = /home/jehammond/NWCHEM/github
+    nwchem branch   = 7.3.1
+    nwchem revision = v7.2.0-beta1-2025-g961083ce51
+    ga revision     = 5.9.2
+    use scalapack   = F
     input           = tce_hyperpolar_ccsd_big.nw
     prefix          = tce_hyperpolar_ccsd_big.
-    data base       = /scratch/tce_hyperpolar_ccsd_big.db
+    data base       = /raid/jehammond/qa_ref/big_nw_adz3/perm/tce_hyperpolar_ccsd_big.db
     status          = startup
-    nproc           =      480
+    nproc           =       32
     time left       =     -1s
 
 
@@ -146,10 +148,10 @@ task tce energy
            Memory information
            ------------------
 
-    heap     =   13107200 doubles =    100.0 Mbytes
-    stack    =  144179197 doubles =   1100.0 Mbytes
-    global   =  196608000 doubles =   1500.0 Mbytes (distinct from heap & stack)
-    total    =  353894397 doubles =   2700.0 Mbytes
+    heap     =     13107196 doubles =      100.0 Mbytes
+    stack    =    144179201 doubles =     1100.0 Mbytes
+    global   =    196608000 doubles =     1500.0 Mbytes (distinct from heap & stack)
+    total    =    353894397 doubles =     2700.0 Mbytes
     verify   = yes
     hardfail = no 
 
@@ -157,370 +159,23 @@ task tce energy
            Directory information
            ---------------------
  
-  0 permanent = /scratch
-  0 scratch   = /scratch
+  0 permanent = /raid/jehammond/qa_ref/big_nw_adz3/perm
+  0 scratch   = /raid/jehammond/qa_ref/big_nw_adz3/scratch
  
  
-                     0  ppn                      4
-                     0  offload_master 
-                     1  offload_master 
-                     3  offload_master 
-                     2  offload_master 
-462: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-457: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-473: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-451: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-452: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-446: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-479: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-463: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-471: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-467: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-456: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-475: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-448: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-454: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-444: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-476: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-470: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-460: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-466: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-458: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-472: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-450: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-455: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-447: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-478: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-461: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-468: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-464: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-459: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-474: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-449: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-453: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-445: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-477: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-469: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-465: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-388: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-389: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-252: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-320: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-83: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-141: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-255: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-43: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-321: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-30: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-390: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-04: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-304: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-82: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-293: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-383: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-40: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-140: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-29: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-137: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-305: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-253: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-368: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-391: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-22: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-323: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-07: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-272: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-173: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-79: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-80: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-119: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-327: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-292: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-50: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-196: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-380: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-420: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-41: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-28: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-186: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-142: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-442: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-136: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-369: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-231: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-348: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-306: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-254: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-355: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-322: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-20: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-274: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-05: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-78: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-85: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-326: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-172: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-363: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-117: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-65: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-296: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-232: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-197: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-81: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-51: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-54: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-104: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-401: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-294: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-260: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-276: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-246: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-314: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-382: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-164: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-56: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-423: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-228: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-349: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-42: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-259: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-108: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-187: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-441: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-225: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-98: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-372: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-31: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-386: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-75: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-143: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-354: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-138: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-330: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-240: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-38: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-370: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-307: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-84: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-68: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-11: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-162: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-336: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-21: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-361: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-06: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-221: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-00: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-275: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-76: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
  
  
                                 NWChem Input Module
                                 -------------------
  
  
-91: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-66: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-287: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-120: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-213: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-15: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-234: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-297: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-144: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-359: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-324: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-135: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-175: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-55: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-417: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-158: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-116: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-346: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-168: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-151: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-404: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-378: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-312: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-433: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-203: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-189: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-247: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-112: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-291: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-268: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-198: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-25: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-58: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-403: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-263: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-48: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-106: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-236: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-295: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-282: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-279: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-35: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-332: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-45: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-17: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-431: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-265: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-381: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-409: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-102: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-399: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-427: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-166: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-436: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-303: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-63: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-181: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-207: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-413: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-319: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-224: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-395: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-124: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-422: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-73: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-211: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-230: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-243: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-194: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-256: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-93: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-218: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-329: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-111: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-39: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-373: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-130: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-154: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-340: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-99: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-440: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-350: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-70: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-184: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-364: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-385: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-177: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-139: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-309: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-353: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-337: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-248: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-371: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-222: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-23: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-10: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-163: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-86: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-356: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-03: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-360: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-273: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-347: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-121: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-215: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-64: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-77: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-90: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-286: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-159: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-235: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-169: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-145: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-12: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-132: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-416: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-174: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-379: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-325: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-298: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-27: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-118: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-188: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-52: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-237: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-149: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-407: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-432: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-47: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-271: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-333: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-32: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-201: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-113: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-313: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-244: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-288: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-199: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-301: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-49: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-283: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-59: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-400: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-261: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-62: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-105: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-19: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-408: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-278: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-316: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-396: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-430: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-264: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-103: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-167: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-425: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-439: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-412: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-180: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-125: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-204: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-195: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-341: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-226: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-394: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-92: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-210: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-72: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-219: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-421: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-328: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-241: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-110: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-250: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-152: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-229: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-308: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
  C2V symmetry detected
-257: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-351: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-37: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-128: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-185: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-366: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-387: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-375: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-443: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-69: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-179: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-96: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-352: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
 
           ------
           auto-z
           ------
-339: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-220: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-87: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-160: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-08: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-362: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-357: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
+  no constraints, skipping     0.000000000000000     
+  no constraints, skipping     0.000000000000000     
  
  
                              Geometry "geometry" -> ""
@@ -637,7 +292,7 @@ task tce energy
    50 Torsion                  2     3     4     7         180.00000
    51 Torsion                  3     2     1     6           0.00000
    52 Torsion                  3     2     1     8         180.00000
-   53 Torsion                  3     4     5     6           0.00000
+   53 Torsion                  3     4     5     6          -0.00000
    54 Torsion                  3     4     5    13         180.00000
    55 Torsion                  3     4     7     9           0.00000
    56 Torsion                  3     4     7    10         180.00000
@@ -645,7 +300,7 @@ task tce energy
    58 Torsion                  4     5     6    14         180.00000
    59 Torsion                  5     4     3    12         180.00000
    60 Torsion                  5     4     7     9         180.00000
-   61 Torsion                  5     4     7    10           0.00000
+   61 Torsion                  5     4     7    10          -0.00000
    62 Torsion                  5     6     1     8         180.00000
    63 Torsion                  6     1     2    11         180.00000
    64 Torsion                  6     1     8    15           0.00000
@@ -742,182 +397,530 @@ task tce energy
 
 
 
-67: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-345: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-212: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-89: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-122: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-233: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-284: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-147: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-133: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-170: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-156: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-418: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-13: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-24: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-299: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-53: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-148: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-376: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-202: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-405: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-269: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-44: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-34: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-114: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-245: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-289: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-315: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-434: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-191: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-335: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-402: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-300: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-262: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-107: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-16: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-277: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-57: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-238: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-398: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-280: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-101: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-317: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-60: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-424: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-410: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-438: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-266: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-429: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-165: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-205: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-126: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-182: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-415: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-343: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-227: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-393: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-192: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-242: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-74: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-153: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-216: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-94: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-331: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-249: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-209: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-109: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-129: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-36: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-258: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-365: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-374: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-311: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-384: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-176: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-97: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-71: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-02: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-338: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-161: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-223: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-09: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-358: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-214: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-344: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-88: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-123: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-285: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-134: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-419: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-14: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-146: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-26: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-157: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-406: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-150: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-171: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-33: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-46: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-200: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-377: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-270: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-290: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-115: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-435: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-190: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-302: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-334: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-18: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-281: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-61: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-239: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-397: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-100: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-267: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-437: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-318: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-428: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-411: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-426: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-206: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-183: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-414: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-127: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-392: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-193: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-342: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-251: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-95: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-217: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-155: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-310: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-208: micdev=0 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-131: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-367: micdev=1 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
-178: micdev=1 nprocs=59 rank_on_dev=0 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,0o' pos=27
-01: micdev=0 nprocs=59 rank_on_dev=1 ranks_per_device=2 affinity='KMP_PLACE_THREADS=29c,4t,29o' pos=28
+  library name resolved from: .nwchemrc
+  library file name is: </home/jehammond/NWCHEM/github/src/basis/libraries/>
+  
+  library name resolved from: .nwchemrc
+  library file name is: </home/jehammond/NWCHEM/github/src/basis/libraries/>
+  
+  library name resolved from: .nwchemrc
+  library file name is: </home/jehammond/NWCHEM/github/src/basis/libraries/>
+  
+  library name resolved from: .nwchemrc
+  library file name is: </home/jehammond/NWCHEM/github/src/basis/libraries/>
+  
+  library name resolved from: .nwchemrc
+  library file name is: </home/jehammond/NWCHEM/github/src/basis/libraries/>
+  
                                  NWChem SCF Module
                                  -----------------
  
  
 
-  ao basis        = "dadz"
-  functions       =   398
+  ao basis        = "adz"
+  functions       =   284
   atoms           =    16
   closed shells   =    36
   open shells     =     0
   charge          =   0.00
   wavefunction    = RHF 
   input vectors   = atomic
-  output vectors  = /scratch/tce_hyperpolar_ccsd_big.movecs
+  output vectors  = /raid/jehammond/qa_ref/big_nw_adz3/perm/tce_hyperpolar_ccsd_big.movecs
   use symmetry    = T
   symmetry adapt  = T
  
 
- Forming initial guess at      42.0s
+ Forming initial guess at       0.3s
 
 
- Starting SCF solution at      43.3s
+ Starting SCF solution at      14.4s
 
- Warning: symmetry breaking in RHF:   3.859043457704603E-008
- Warning: symmetry breaking in RHF:   2.322745869948184E-008
- Warning: symmetry breaking in RHF:   3.435531249415535E-008
- Warning: symmetry breaking in RHF:   2.464140393815262E-008
- Warning: symmetry breaking in RHF:   2.472311794177173E-008
- Warning: symmetry breaking in RHF:   2.472230881123139E-008
+ Warning: symmetry breaking in RHF:    1.5567255203204841E-010
+ Warning: symmetry breaking in RHF:    9.7397716980698702E-008
+ Warning: symmetry breaking in RHF:    5.4345637617536043E-008
+ Warning: symmetry breaking in RHF:    4.0045659057997299E-008
+ Warning: symmetry breaking in RHF:    3.4240852644447569E-008
+ Warning: symmetry breaking in RHF:    3.7357317397755555E-008
+ Warning: symmetry breaking in RHF:    3.7364345880301308E-008
+ Warning: symmetry breaking in RHF:    3.7332069070244057E-008
+ Warning: symmetry breaking in RHF:    3.7335296752521082E-008
+ Warning: symmetry breaking in RHF:    3.7338201666328858E-008
+ Warning: symmetry breaking in RHF:    3.7340816088560204E-008
+ Warning: symmetry breaking in RHF:    3.7343169068409931E-008
+ Warning: symmetry breaking in RHF:    3.7345286750146321E-008
+ Warning: symmetry breaking in RHF:    3.7347192663605096E-008
+ Warning: symmetry breaking in RHF:    3.7348907985633775E-008
+ Warning: symmetry breaking in RHF:    3.7350451775391359E-008
+ Warning: symmetry breaking in RHF:    3.7351841186117929E-008
+ Warning: symmetry breaking in RHF:    3.7353091655727072E-008
+ Warning: symmetry breaking in RHF:    3.7354217078339064E-008
+ Warning: symmetry breaking in RHF:    3.7355229958660484E-008
+ Warning: symmetry breaking in RHF:    3.7356141550925968E-008
+ Warning: symmetry breaking in RHF:    3.7356961983945645E-008
+ Warning: symmetry breaking in RHF:    3.7357700373647739E-008
+ Warning: symmetry breaking in RHF:    3.7358364924366989E-008
+ Warning: symmetry breaking in RHF:    3.7358963020004081E-008
+ Warning: symmetry breaking in RHF:    3.7359501306069170E-008
+ Warning: symmetry breaking in RHF:    3.7332254584917200E-008
+ Warning: symmetry breaking in RHF:    3.7305007872543218E-008
+ Warning: symmetry breaking in RHF:    3.7331649541057658E-008
+ Warning: symmetry breaking in RHF:    3.7318369148478224E-008
+ Warning: symmetry breaking in RHF:    3.7331592766108527E-008
+ Warning: symmetry breaking in RHF:    3.7318465091034393E-008
+ Warning: symmetry breaking in RHF:    3.7331756856648831E-008
+ Warning: symmetry breaking in RHF:    3.7330427681243775E-008
+ Warning: symmetry breaking in RHF:    3.7329231423159509E-008
+ Warning: symmetry breaking in RHF:    3.7318519592459538E-008
+ Warning: symmetry breaking in RHF:    3.7318514142317029E-008
+ Warning: symmetry breaking in RHF:    3.7318509237188797E-008
+ Warning: symmetry breaking in RHF:    3.7318495293276919E-008
+ Warning: symmetry breaking in RHF:    3.7318492273052679E-008
+ Warning: symmetry breaking in RHF:    3.7318489554850842E-008
+ Warning: symmetry breaking in RHF:    3.7311830370639491E-008
+ Warning: symmetry breaking in RHF:    3.7312493842967102E-008
+ Warning: symmetry breaking in RHF:    3.7318523393491156E-008
+ Warning: symmetry breaking in RHF:    3.7318467474079315E-008
+ Warning: symmetry breaking in RHF:    3.7318467235774814E-008
+ Warning: symmetry breaking in RHF:    3.7332312234188602E-008
+ Warning: symmetry breaking in RHF:    3.7330927735603472E-008
+ Warning: symmetry breaking in RHF:    3.7329681686638184E-008
+ Warning: symmetry breaking in RHF:    3.7318561405017467E-008
+ Warning: symmetry breaking in RHF:    3.7318551988093265E-008
+ Warning: symmetry breaking in RHF:    3.7318543512861464E-008
+ Warning: symmetry breaking in RHF:    3.7318498668999867E-008
+ Warning: symmetry breaking in RHF:    3.7318495525677375E-008
+ Warning: symmetry breaking in RHF:    3.7318467742769521E-008
+ Warning: symmetry breaking in RHF:    3.7318467692070033E-008
+ Warning: symmetry breaking in RHF:    3.7311531337368521E-008
+ Warning: symmetry breaking in RHF:    3.7312224927524426E-008
+ Warning: symmetry breaking in RHF:    3.7312849158604841E-008
+ Warning: symmetry breaking in RHF:    3.7318636757592721E-008
+ Warning: symmetry breaking in RHF:    3.7318619805411117E-008
+ Warning: symmetry breaking in RHF:    3.7318527355552201E-008
+ Warning: symmetry breaking in RHF:    3.7318521343574484E-008
+ Warning: symmetry breaking in RHF:    3.7318515932794536E-008
+ Warning: symmetry breaking in RHF:    3.7318484931455807E-008
+ Warning: symmetry breaking in RHF:    3.7332177838239713E-008
+ Warning: symmetry breaking in RHF:    3.7330808548807261E-008
+ Warning: symmetry breaking in RHF:    3.7329576188081325E-008
+ Warning: symmetry breaking in RHF:    3.7318528661323032E-008
+ Warning: symmetry breaking in RHF:    3.7318524288336327E-008
+ Warning: symmetry breaking in RHF:    3.7318513554206324E-008
+ Warning: symmetry breaking in RHF:    3.7311653397526104E-008
+ Warning: symmetry breaking in RHF:    3.7312336551229188E-008
+ Warning: symmetry breaking in RHF:    3.7312951389503057E-008
+ Warning: symmetry breaking in RHF:    3.7318687794037167E-008
+ Warning: symmetry breaking in RHF:    3.7318667507779312E-008
+ Warning: symmetry breaking in RHF:    3.7318649250147168E-008
+ Warning: symmetry breaking in RHF:    3.7318536273069899E-008
+ Warning: symmetry breaking in RHF:    3.7318531138908504E-008
+ Warning: symmetry breaking in RHF:    3.7318526518163246E-008
+ Warning: symmetry breaking in RHF:    3.7318501881390848E-008
+ Warning: symmetry breaking in RHF:    3.7318500186397347E-008
+ Warning: symmetry breaking in RHF:    3.7311640029703581E-008
+ Warning: symmetry breaking in RHF:    3.7312324520190132E-008
+ Warning: symmetry breaking in RHF:    3.7332269585438928E-008
+ Warning: symmetry breaking in RHF:    3.7316971684699060E-008
+ Warning: symmetry breaking in RHF:    3.7332174326947044E-008
+ Warning: symmetry breaking in RHF:    3.7317015246838885E-008
+ Warning: symmetry breaking in RHF:    3.7331568375560063E-008
+ Warning: symmetry breaking in RHF:    3.7330113064312290E-008
+ Warning: symmetry breaking in RHF:    3.7328803283880680E-008
+ Warning: symmetry breaking in RHF:    3.7327624481242227E-008
+ Warning: symmetry breaking in RHF:    3.7317213401608940E-008
+ Warning: symmetry breaking in RHF:    3.7317193586132242E-008
+ Warning: symmetry breaking in RHF:    3.7317068400125299E-008
+ Warning: symmetry breaking in RHF:    3.7317063084796673E-008
+ Warning: symmetry breaking in RHF:    3.7317031716464277E-008
+ Warning: symmetry breaking in RHF:    3.7317030069501732E-008
+ Warning: symmetry breaking in RHF:    3.7317023278018190E-008
+ Warning: symmetry breaking in RHF:    3.7317022474900268E-008
+ Warning: symmetry breaking in RHF:    3.7317021752094126E-008
+ Warning: symmetry breaking in RHF:    3.7317018615675164E-008
+ Warning: symmetry breaking in RHF:    3.7309727484617715E-008
+ Warning: symmetry breaking in RHF:    3.7310456261247150E-008
+ Warning: symmetry breaking in RHF:    3.7311112160136269E-008
+ Warning: symmetry breaking in RHF:    3.7311702469073785E-008
+ Warning: symmetry breaking in RHF:    3.7312233747066769E-008
+ Warning: symmetry breaking in RHF:    3.7332286601252188E-008
+ Warning: symmetry breaking in RHF:    3.7316103279381189E-008
+ Warning: symmetry breaking in RHF:    3.7331809693235139E-008
+ Warning: symmetry breaking in RHF:    3.7316140373833339E-008
+ Warning: symmetry breaking in RHF:    3.7332555675899888E-008
+ Warning: symmetry breaking in RHF:    3.7316160211172142E-008
+ Warning: symmetry breaking in RHF:    3.7316158227438265E-008
+ Warning: symmetry breaking in RHF:    3.7316151176201580E-008
+ Warning: symmetry breaking in RHF:    3.7316144482554519E-008
+ Warning: symmetry breaking in RHF:    3.7331708151792367E-008
+ Warning: symmetry breaking in RHF:    3.7316174182238997E-008
+ Warning: symmetry breaking in RHF:    3.7331522279060364E-008
+ Warning: symmetry breaking in RHF:    3.7329987471093470E-008
+ Warning: symmetry breaking in RHF:    3.7316175725982371E-008
+ Warning: symmetry breaking in RHF:    3.7316175571608036E-008
+ Warning: symmetry breaking in RHF:    3.7308486160770369E-008
+ Warning: symmetry breaking in RHF:    3.7309254963347606E-008
+ Warning: symmetry breaking in RHF:    3.7309946885585351E-008
+ Warning: symmetry breaking in RHF:    3.7316200274298033E-008
+ Warning: symmetry breaking in RHF:    3.7316197665092138E-008
+ Warning: symmetry breaking in RHF:    3.7316189277341072E-008
+ Warning: symmetry breaking in RHF:    3.7308499866520458E-008
+ Warning: symmetry breaking in RHF:    3.7309267298521154E-008
+ Warning: symmetry breaking in RHF:    3.7316218296503392E-008
+ Warning: symmetry breaking in RHF:    3.7316213885076969E-008
+ Warning: symmetry breaking in RHF:    3.7308524474286974E-008
+ Warning: symmetry breaking in RHF:    3.7309289445508264E-008
+ Warning: symmetry breaking in RHF:    3.7316346128360437E-008
+ Warning: symmetry breaking in RHF:    3.7316328933748508E-008
+ Warning: symmetry breaking in RHF:    3.7316313458597738E-008
+ Warning: symmetry breaking in RHF:    3.7331424523988301E-008
+ Warning: symmetry breaking in RHF:    3.7329913419065269E-008
+ Warning: symmetry breaking in RHF:    3.7328553424327491E-008
+ Warning: symmetry breaking in RHF:    3.7327329428814787E-008
+ Warning: symmetry breaking in RHF:    3.7326227832651912E-008
+ Warning: symmetry breaking in RHF:    3.7325236395942118E-008
+ Warning: symmetry breaking in RHF:    3.7324344102771164E-008
+ Warning: symmetry breaking in RHF:    3.7323541038810229E-008
+ Warning: symmetry breaking in RHF:    3.7322818281158661E-008
+ Warning: symmetry breaking in RHF:    3.7322167799202028E-008
+ Warning: symmetry breaking in RHF:    3.7321582365384166E-008
+ Warning: symmetry breaking in RHF:    3.7321055474901980E-008
+ Warning: symmetry breaking in RHF:    3.7320581273430695E-008
+ Warning: symmetry breaking in RHF:    3.7316349079737435E-008
+ Warning: symmetry breaking in RHF:    3.7316345517623471E-008
+ Warning: symmetry breaking in RHF:    3.7316342311720901E-008
+ Warning: symmetry breaking in RHF:    3.7308771654491827E-008
+ Warning: symmetry breaking in RHF:    3.7309525835304948E-008
+ Warning: symmetry breaking in RHF:    3.7310204597960282E-008
+ Warning: symmetry breaking in RHF:    3.7331460697732987E-008
+ Warning: symmetry breaking in RHF:    3.7314717879589955E-008
+ Warning: symmetry breaking in RHF:    3.7331712685475270E-008
+ Warning: symmetry breaking in RHF:    3.7314758728950667E-008
+ Warning: symmetry breaking in RHF:    3.7332420073122827E-008
+ Warning: symmetry breaking in RHF:    3.7330653896486321E-008
+ Warning: symmetry breaking in RHF:    3.7329064337082032E-008
+ Warning: symmetry breaking in RHF:    3.7314952546513458E-008
+ Warning: symmetry breaking in RHF:    3.7314933120267530E-008
+ Warning: symmetry breaking in RHF:    3.7314836196751110E-008
+ Warning: symmetry breaking in RHF:    3.7314828405481195E-008
+ Warning: symmetry breaking in RHF:    3.7314810749449325E-008
+ Warning: symmetry breaking in RHF:    3.7305962174227396E-008
+ Warning: symmetry breaking in RHF:    3.7306841785773000E-008
+ Warning: symmetry breaking in RHF:    3.7307633436057039E-008
+ Warning: symmetry breaking in RHF:    3.7308345921225999E-008
+ Warning: symmetry breaking in RHF:    3.7308987157807856E-008
+ Warning: symmetry breaking in RHF:    3.7309564270674660E-008
+ Warning: symmetry breaking in RHF:    3.7314822495910616E-008
+ Warning: symmetry breaking in RHF:    3.7314816074724732E-008
+ Warning: symmetry breaking in RHF:    3.7314793544915509E-008
+ Warning: symmetry breaking in RHF:    3.7314769451332727E-008
+ Warning: symmetry breaking in RHF:    3.7305920876051672E-008
+ Warning: symmetry breaking in RHF:    3.7331233622827525E-008
+ Warning: symmetry breaking in RHF:    3.7312469314064184E-008
+ Warning: symmetry breaking in RHF:    3.7331964326212301E-008
+ Warning: symmetry breaking in RHF:    3.7312525688798215E-008
+ Warning: symmetry breaking in RHF:    3.7332131415119067E-008
+ Warning: symmetry breaking in RHF:    3.7330170845217483E-008
+ Warning: symmetry breaking in RHF:    3.7328406331787264E-008
+ Warning: symmetry breaking in RHF:    3.7312612569874264E-008
+ Warning: symmetry breaking in RHF:    3.7312603881766712E-008
+ Warning: symmetry breaking in RHF:    3.7312596062469912E-008
+ Warning: symmetry breaking in RHF:    3.7312546996572120E-008
+ Warning: symmetry breaking in RHF:    3.7312544865794739E-008
+ Warning: symmetry breaking in RHF:    3.7302722374122737E-008
+ Warning: symmetry breaking in RHF:    3.7303702706272984E-008
+ Warning: symmetry breaking in RHF:    3.7312623960620860E-008
+ Warning: symmetry breaking in RHF:    3.7312614133438673E-008
+ Warning: symmetry breaking in RHF:    3.7312605288974675E-008
+ Warning: symmetry breaking in RHF:    3.7312534382446190E-008
+ Warning: symmetry breaking in RHF:    3.7312533513081391E-008
+ Warning: symmetry breaking in RHF:    3.7312532607003260E-008
+ Warning: symmetry breaking in RHF:    3.7302710115312260E-008
+ Warning: symmetry breaking in RHF:    3.7303691673345247E-008
+ Warning: symmetry breaking in RHF:    3.7304575075444916E-008
+ Warning: symmetry breaking in RHF:    3.7332609351162567E-008
+ Warning: symmetry breaking in RHF:    3.7310737343204563E-008
+ Warning: symmetry breaking in RHF:    3.7331797629185858E-008
+ Warning: symmetry breaking in RHF:    3.7310774422961187E-008
+ Warning: symmetry breaking in RHF:    3.7332769163334445E-008
+ Warning: symmetry breaking in RHF:    3.7330569692842091E-008
+ Warning: symmetry breaking in RHF:    3.7328590168725434E-008
+ Warning: symmetry breaking in RHF:    3.7311024837799100E-008
+ Warning: symmetry breaking in RHF:    3.7310999796315770E-008
+ Warning: symmetry breaking in RHF:    3.7310977258980693E-008
+ Warning: symmetry breaking in RHF:    3.7310956975379034E-008
+ Warning: symmetry breaking in RHF:    3.7310938720137495E-008
+ Warning: symmetry breaking in RHF:    3.7310812179565388E-008
+ Warning: symmetry breaking in RHF:    3.7310808403904988E-008
+ Warning: symmetry breaking in RHF:    3.7299789009418641E-008
+ Warning: symmetry breaking in RHF:    3.7300887551657204E-008
+ Warning: symmetry breaking in RHF:    3.7301876239503905E-008
+ Warning: symmetry breaking in RHF:    3.7311055255364138E-008
+ Warning: symmetry breaking in RHF:    3.7311027172124415E-008
+ Warning: symmetry breaking in RHF:    3.7310774968782019E-008
+ Warning: symmetry breaking in RHF:    3.7310774914199930E-008
+ Warning: symmetry breaking in RHF:    3.7310774707002794E-008
+ Warning: symmetry breaking in RHF:    3.7299755312455976E-008
+  ga_iter_lsolve: convergence stagnant ... aborting solve
+ Warning: symmetry breaking in RHF:    3.7332352536978396E-008
+ Warning: symmetry breaking in RHF:    3.7307785580164907E-008
+ Warning: symmetry breaking in RHF:    3.7331966800762253E-008
+ Warning: symmetry breaking in RHF:    3.7307864442060568E-008
+ Warning: symmetry breaking in RHF:    3.7331500186076707E-008
+ Warning: symmetry breaking in RHF:    3.7329136615924971E-008
+ Warning: symmetry breaking in RHF:    3.7307968181918817E-008
+ Warning: symmetry breaking in RHF:    3.7307957807933074E-008
+ Warning: symmetry breaking in RHF:    3.7307931225220383E-008
+ Warning: symmetry breaking in RHF:    3.7307924546904446E-008
+ Warning: symmetry breaking in RHF:    3.7307893992476294E-008
+ Warning: symmetry breaking in RHF:    3.7307869964896596E-008
+ Warning: symmetry breaking in RHF:    3.7307869412612989E-008
+ Warning: symmetry breaking in RHF:    3.7296027869360707E-008
+ Warning: symmetry breaking in RHF:    3.7297211527696521E-008
+ Warning: symmetry breaking in RHF:    3.7298276819996241E-008
+ Warning: symmetry breaking in RHF:    3.7307962457140022E-008
+ Warning: symmetry breaking in RHF:    3.7307867933167999E-008
+ Warning: symmetry breaking in RHF:    3.7307867584057261E-008
+ Warning: symmetry breaking in RHF:    3.7296026040801299E-008
+ Warning: symmetry breaking in RHF:    3.7297209881993389E-008
+ Warning: symmetry breaking in RHF:    3.7298275338863689E-008
+ Warning: symmetry breaking in RHF:    3.7307986921388723E-008
+ Warning: symmetry breaking in RHF:    3.7331939986010199E-008
+ Warning: symmetry breaking in RHF:    3.7329544686341702E-008
+ Warning: symmetry breaking in RHF:    3.7308087021705097E-008
+ Warning: symmetry breaking in RHF:    3.7308077014357268E-008
+ Warning: symmetry breaking in RHF:    3.7308068007744191E-008
+ Warning: symmetry breaking in RHF:    3.7308059901792444E-008
+ Warning: symmetry breaking in RHF:    3.7308052606435842E-008
+ Warning: symmetry breaking in RHF:    3.7308046040614893E-008
+ Warning: symmetry breaking in RHF:    3.7308040131376053E-008
+ Warning: symmetry breaking in RHF:    3.7296039625207209E-008
+ Warning: symmetry breaking in RHF:    3.7297234358531571E-008
+ Warning: symmetry breaking in RHF:    3.7298309618329224E-008
+ Warning: symmetry breaking in RHF:    3.7307998694873509E-008
+ Warning: symmetry breaking in RHF:    3.7307997520208767E-008
+ Warning: symmetry breaking in RHF:    3.7307996463010514E-008
+ Warning: symmetry breaking in RHF:    3.7307995511532065E-008
+ Warning: symmetry breaking in RHF:    3.7295995005277995E-008
+ Warning: symmetry breaking in RHF:    3.7297194200602921E-008
+ Warning: symmetry breaking in RHF:    3.7308073012227052E-008
+ Warning: symmetry breaking in RHF:    3.7330826023068349E-008
+ Warning: symmetry breaking in RHF:    3.7328550726144748E-008
+ Warning: symmetry breaking in RHF:    3.7326502958122987E-008
+ Warning: symmetry breaking in RHF:    3.7324659966263117E-008
+ Warning: symmetry breaking in RHF:    3.7308157345417891E-008
+ Warning: symmetry breaking in RHF:    3.7308148912098868E-008
+ Warning: symmetry breaking in RHF:    3.7308141322111735E-008
+ Warning: symmetry breaking in RHF:    3.7296742029055867E-008
+ Warning: symmetry breaking in RHF:    3.7297875128404799E-008
+ Warning: symmetry breaking in RHF:    3.7298894917622788E-008
+ Warning: symmetry breaking in RHF:    3.7299812727760203E-008
+ Warning: symmetry breaking in RHF:    3.7300638756755231E-008
+ Warning: symmetry breaking in RHF:    3.7301382182746584E-008
+ Warning: symmetry breaking in RHF:    3.7302051266054391E-008
+ Warning: symmetry breaking in RHF:    3.7308161023881612E-008
+ Warning: symmetry breaking in RHF:    3.7308152222716217E-008
+ Warning: symmetry breaking in RHF:    3.7308144301667355E-008
+ Warning: symmetry breaking in RHF:    3.7308137172723352E-008
+ Warning: symmetry breaking in RHF:    3.7308130756673776E-008
+ Warning: symmetry breaking in RHF:    3.7331417452465951E-008
+ Warning: symmetry breaking in RHF:    3.7329088787075943E-008
+ Warning: symmetry breaking in RHF:    3.7326992987428981E-008
+ Warning: symmetry breaking in RHF:    3.7325106767102001E-008
+ Warning: symmetry breaking in RHF:    3.7323409168285486E-008
+ Warning: symmetry breaking in RHF:    3.7321881328927616E-008
+ Warning: symmetry breaking in RHF:    3.7320506273162952E-008
+ Warning: symmetry breaking in RHF:    3.7319268722697184E-008
+ Warning: symmetry breaking in RHF:    3.7318154927053202E-008
+ Warning: symmetry breaking in RHF:    3.7317152510791524E-008
+ Warning: symmetry breaking in RHF:    3.7316250336008522E-008
+ Warning: symmetry breaking in RHF:    3.7315438378584368E-008
+ Warning: symmetry breaking in RHF:    3.7314707616805841E-008
+ Warning: symmetry breaking in RHF:    3.7314049931126800E-008
+ Warning: symmetry breaking in RHF:    3.7313458013952153E-008
+ Warning: symmetry breaking in RHF:    3.7312925288443548E-008
+ Warning: symmetry breaking in RHF:    3.7312445835444170E-008
+ Warning: symmetry breaking in RHF:    3.7312014327710967E-008
+ Warning: symmetry breaking in RHF:    3.7311625970723779E-008
+ Warning: symmetry breaking in RHF:    3.7331732027901808E-008
+ Warning: symmetry breaking in RHF:    3.7329721424600813E-008
+ Warning: symmetry breaking in RHF:    3.7327911881170714E-008
+ Warning: symmetry breaking in RHF:    3.7326283291711702E-008
+ Warning: symmetry breaking in RHF:    3.7324817560897293E-008
+ Warning: symmetry breaking in RHF:    3.7323498402920314E-008
+ Warning: symmetry breaking in RHF:    3.7322311160543354E-008
+ Warning: symmetry breaking in RHF:    3.7321242642243963E-008
+ Warning: symmetry breaking in RHF:    3.7320280975644831E-008
+ Warning: symmetry breaking in RHF:    3.7319415475600577E-008
+ Warning: symmetry breaking in RHF:    3.7318636525475644E-008
+ Warning: symmetry breaking in RHF:    3.7317935470294291E-008
+ Warning: symmetry breaking in RHF:    3.7317304520575233E-008
+ Warning: symmetry breaking in RHF:    3.7316736665782870E-008
+ Warning: symmetry breaking in RHF:    3.7316225596433118E-008
+ Warning: symmetry breaking in RHF:    3.7315765633988666E-008
+ Warning: symmetry breaking in RHF:    3.7315351667764628E-008
+ Warning: symmetry breaking in RHF:    3.7314979098143541E-008
+ Warning: symmetry breaking in RHF:    3.7314643785468769E-008
+ Warning: symmetry breaking in RHF:    3.7332077220244529E-008
+ Warning: symmetry breaking in RHF:    3.7330333878237364E-008
+ Warning: symmetry breaking in RHF:    3.7328764870151554E-008
+ Warning: symmetry breaking in RHF:    3.7327352762648025E-008
+ Warning: symmetry breaking in RHF:    3.7326081865711548E-008
+ Warning: symmetry breaking in RHF:    3.7324938058320242E-008
+ Warning: symmetry breaking in RHF:    3.7323908631547793E-008
+ Warning: symmetry breaking in RHF:    3.7322982147355189E-008
+ Warning: symmetry breaking in RHF:    3.7322148311502933E-008
+ Warning: symmetry breaking in RHF:    3.7321397859171993E-008
+ Warning: symmetry breaking in RHF:    3.7320722452022373E-008
+ Warning: symmetry breaking in RHF:    3.7320114585545779E-008
+ Warning: symmetry breaking in RHF:    3.7319567505682869E-008
+ Warning: symmetry breaking in RHF:    3.7319075133778748E-008
+ Warning: symmetry breaking in RHF:    3.7318631999042773E-008
+ Warning: symmetry breaking in RHF:    3.7318233177762313E-008
+ Warning: symmetry breaking in RHF:    3.7317874238595294E-008
+ Warning: symmetry breaking in RHF:    3.7317551193333129E-008
+ Warning: symmetry breaking in RHF:    3.7317260452587597E-008
+ Warning: symmetry breaking in RHF:    3.7331308446663850E-008
+ Warning: symmetry breaking in RHF:    3.7329903758030917E-008
+ Warning: symmetry breaking in RHF:    3.7328639538111677E-008
+ Warning: symmetry breaking in RHF:    3.7327501740063186E-008
+ Warning: symmetry breaking in RHF:    3.7326477721721374E-008
+ Warning: symmetry breaking in RHF:    3.7325556105134249E-008
+ Warning: symmetry breaking in RHF:    3.7324726650141439E-008
+ Warning: symmetry breaking in RHF:    3.7323980140595734E-008
+ Warning: symmetry breaking in RHF:    3.7323308281962354E-008
+ Warning: symmetry breaking in RHF:    3.7322703609158081E-008
+ Warning: symmetry breaking in RHF:    3.7322159403606517E-008
+ Warning: symmetry breaking in RHF:    3.7321669618587664E-008
+ Warning: symmetry breaking in RHF:    3.7321228812052505E-008
+ Warning: symmetry breaking in RHF:    3.7320832086156115E-008
+ Warning: symmetry breaking in RHF:    3.7320475032837438E-008
+ Warning: symmetry breaking in RHF:    3.7320153684840966E-008
+ Warning: symmetry breaking in RHF:    3.7319864471636299E-008
+ Warning: symmetry breaking in RHF:    3.7319604179745783E-008
+ Warning: symmetry breaking in RHF:    3.7319369917039155E-008
+ Warning: symmetry breaking in RHF:    3.7331874566436554E-008
+ Warning: symmetry breaking in RHF:    3.7330624101781694E-008
+ Warning: symmetry breaking in RHF:    3.7329498683538181E-008
+ Warning: symmetry breaking in RHF:    3.7328485807075201E-008
+ Warning: symmetry breaking in RHF:    3.7327574218222976E-008
+ Warning: symmetry breaking in RHF:    3.7326753788227226E-008
+ Warning: symmetry breaking in RHF:    3.7326015401207751E-008
+ Warning: symmetry breaking in RHF:    3.7325350852871338E-008
+ Warning: symmetry breaking in RHF:    3.7324752759353297E-008
+ Warning: symmetry breaking in RHF:    3.7324214475174670E-008
+ Warning: symmetry breaking in RHF:    3.7323730019403881E-008
+ Warning: symmetry breaking in RHF:    3.7323294009202044E-008
+ Warning: symmetry breaking in RHF:    3.7322901600013808E-008
+ Warning: symmetry breaking in RHF:    3.7322548431739057E-008
+ Warning: symmetry breaking in RHF:    3.7322230580287484E-008
+ Warning: symmetry breaking in RHF:    3.7321944513977558E-008
+ Warning: symmetry breaking in RHF:    3.7321687054295796E-008
+ Warning: symmetry breaking in RHF:    3.7321455340579914E-008
+ Warning: symmetry breaking in RHF:    3.7321246798233764E-008
+ Warning: symmetry breaking in RHF:    3.7332166726104568E-008
+ Warning: symmetry breaking in RHF:    3.7331074733416377E-008
+ Warning: symmetry breaking in RHF:    3.7330091939978220E-008
+ Warning: symmetry breaking in RHF:    3.7329207425868644E-008
+ Warning: symmetry breaking in RHF:    3.7328411363157724E-008
+ Warning: symmetry breaking in RHF:    3.7327694906707904E-008
+ Warning: symmetry breaking in RHF:    3.7327050095894966E-008
+ Warning: symmetry breaking in RHF:    3.7326469766156786E-008
+ Warning: symmetry breaking in RHF:    3.7325947469387099E-008
+ Warning: symmetry breaking in RHF:    3.7325477402290094E-008
+ Warning: symmetry breaking in RHF:    3.7325054341899306E-008
+ Warning: symmetry breaking in RHF:    3.7324673587544765E-008
+ Warning: symmetry breaking in RHF:    3.7324330908623409E-008
+ Warning: symmetry breaking in RHF:    3.7324022497592322E-008
+ Warning: symmetry breaking in RHF:    3.7323744927662856E-008
+ Warning: symmetry breaking in RHF:    3.7323495114725132E-008
+ Warning: symmetry breaking in RHF:    3.7323270283080181E-008
+ Warning: symmetry breaking in RHF:    3.7323067934598936E-008
+ Warning: symmetry breaking in RHF:    3.7322885820965173E-008
+  ga_iter_lsolve: convergence stagnant ... aborting solve
+ Warning: symmetry breaking in RHF:    3.7332694809712030E-008
+ Warning: symmetry breaking in RHF:    3.7332857485151956E-008
+ Warning: symmetry breaking in RHF:    3.7331789902191258E-008
+ Warning: symmetry breaking in RHF:    3.7332681413246181E-008
+ Warning: symmetry breaking in RHF:    3.7332191614915808E-008
+ Warning: symmetry breaking in RHF:    3.7332575471708163E-008
+ Warning: symmetry breaking in RHF:    3.7332122823919349E-008
+ Warning: symmetry breaking in RHF:    3.7332364697950917E-008
+  ga_iter_lsolve: convergence stagnant ... aborting solve
+ Warning: symmetry breaking in RHF:    3.7332853221090485E-008
+ Warning: symmetry breaking in RHF:    3.7332661313774708E-008
+  ga_iter_lsolve: convergence stagnant ... aborting solve
+ Warning: symmetry breaking in RHF:    3.7332645059371276E-008
+ Warning: symmetry breaking in RHF:    3.7332646684812123E-008
+ Warning: symmetry breaking in RHF:    3.7332648147708776E-008
+ Warning: symmetry breaking in RHF:    3.7332649464315693E-008
+ Warning: symmetry breaking in RHF:    3.7332650649261867E-008
+ Warning: symmetry breaking in RHF:    3.7332651715713358E-008
+ Warning: symmetry breaking in RHF:    3.7332652675519670E-008
+ Warning: symmetry breaking in RHF:    3.7332653539345317E-008
+ Warning: symmetry breaking in RHF:    3.7332654316788367E-008
+ Warning: symmetry breaking in RHF:    3.7332655016487099E-008
+ Warning: symmetry breaking in RHF:    3.7332655646215941E-008
+ Warning: symmetry breaking in RHF:    3.7332656212971867E-008
+ Warning: symmetry breaking in RHF:    3.7332656723052209E-008
+ Warning: symmetry breaking in RHF:    3.7332657182124499E-008
+ Warning: symmetry breaking in RHF:    3.7332657595289548E-008
+ Warning: symmetry breaking in RHF:    3.7332657967138084E-008
+ Warning: symmetry breaking in RHF:    3.7332658301801774E-008
+ Warning: symmetry breaking in RHF:    3.7332658602999087E-008
+ Warning: symmetry breaking in RHF:    3.7332658874076669E-008
+ Warning: symmetry breaking in RHF:    3.7332399832433704E-008
+ Warning: symmetry breaking in RHF:    3.7332411674350592E-008
+ Warning: symmetry breaking in RHF:    3.7332403391662680E-008
+ Warning: symmetry breaking in RHF:    3.7332374602946090E-008
+ Warning: symmetry breaking in RHF:    3.7332398453620422E-008
+  ga_iter_lsolve: convergence stagnant ... aborting solve
+ Warning: symmetry breaking in RHF:    3.7331654789706732E-008
+ Warning: symmetry breaking in RHF:    3.7331729156095569E-008
+ Warning: symmetry breaking in RHF:    3.7331796085846003E-008
+ Warning: symmetry breaking in RHF:    3.7331856322621774E-008
+ Warning: symmetry breaking in RHF:    3.7332320233034033E-008
+ Warning: symmetry breaking in RHF:    3.7332328055092629E-008
+ Warning: symmetry breaking in RHF:    3.7332361216249635E-008
+ Warning: symmetry breaking in RHF:    3.7332364939986703E-008
+ Warning: symmetry breaking in RHF:    3.7332397358659979E-008
+  ga_iter_lsolve: convergence stagnant ... aborting solve
+ Warning: symmetry breaking in RHF:    3.7331850719368735E-008
+ Warning: symmetry breaking in RHF:    3.7332175099482775E-008
+ Warning: symmetry breaking in RHF:    3.7332667253418253E-008
+ Warning: symmetry breaking in RHF:    3.7332386283686578E-008
+ Warning: symmetry breaking in RHF:    3.7332290428553778E-008
+ Warning: symmetry breaking in RHF:    3.7332350472086175E-008
+ Warning: symmetry breaking in RHF:    3.7332879518335531E-008
+ Warning: symmetry breaking in RHF:    3.7332497246777798E-008
+ Warning: symmetry breaking in RHF:    3.7331926866047900E-008
+ Warning: symmetry breaking in RHF:    3.7332260635115260E-008
+ Warning: symmetry breaking in RHF:    3.7332284296281528E-008
+ Warning: symmetry breaking in RHF:    3.7332570057027118E-008
+ Warning: symmetry breaking in RHF:    3.7332413469900933E-008
+ Warning: symmetry breaking in RHF:    3.7332459554805631E-008
+ Warning: symmetry breaking in RHF:    3.7331778696731055E-008
+ Warning: symmetry breaking in RHF:    3.7332082552631671E-008
+ Warning: symmetry breaking in RHF:    3.7332212543939380E-008
+ Warning: symmetry breaking in RHF:    3.7332391261905044E-008
+ Warning: symmetry breaking in RHF:    3.7332278677485667E-008
+ Warning: symmetry breaking in RHF:    3.7332234287521530E-008
+ Warning: symmetry breaking in RHF:    3.7332232256811761E-008
+ Warning: symmetry breaking in RHF:    3.7331976962578762E-008
+ Warning: symmetry breaking in RHF:    3.7332144511001550E-008
+ Warning: symmetry breaking in RHF:    3.7332191438153300E-008
+ Warning: symmetry breaking in RHF:    3.7332176034494440E-008
+ Warning: symmetry breaking in RHF:    3.7332184120297861E-008
 
 
        Final RHF  results 
        ------------------ 
 
-         Total SCF energy =   -489.281078215735
-      One-electron energy =  -1650.959956613720
-      Two-electron energy =    665.129601634845
+         Total SCF energy =   -489.279718727206
+      One-electron energy =  -1650.944356210470
+      Two-electron energy =    665.115360720123
  Nuclear repulsion energy =    496.549276763140
 
-        Time for solution =      3.9s
+        Time for solution =    428.6s
 
 
                    NWChem Extensible Many-Electron Theory Module
@@ -935,33 +938,31 @@ task tce energy
  
             General Information
             -------------------
-      Number of processors :   480
+      Number of processors :    32
          Wavefunction type : Restricted Hartree-Fock
           No. of electrons :    72
            Alpha electrons :    36
             Beta electrons :    36
-           No. of orbitals :   736
-            Alpha orbitals :   368
-             Beta orbitals :   368
+           No. of orbitals :   568
+            Alpha orbitals :   284
+             Beta orbitals :   284
         Alpha frozen cores :    10
          Beta frozen cores :    10
      Alpha frozen virtuals :     0
       Beta frozen virtuals :     0
          Spin multiplicity : singlet 
-    Number of AO functions :   398
-       Number of AO shells :   162
+    Number of AO functions :   284
+       Number of AO shells :   120
         Use of symmetry is : on 
       Symmetry adaption is : on 
          Schwarz screening : 0.10D-09
-
-  !! WARNING !! The number of MO is less than the number of AO
  
           Correlation Information
           -----------------------
           Calculation type : Coupled-cluster singles & doubles                           
    Perturbative correction : none                                                        
             Max iterations :      200
-        Residual threshold : 0.10D-06
+        Residual threshold : 0.10D-08
      T(0) DIIS level shift : 0.00D+00
      L(0) DIIS level shift : 0.00D+00
      T(1) DIIS level shift : 0.00D+00
@@ -971,30 +972,37 @@ task tce energy
    CC-T/L Amplitude update :  5-th order DIIS
     CC-LR Amplitude update :  5-th order DIIS
                 I/O scheme : Global Array Library
-        L-threshold : 0.10D-06
-        EOM-threshold : 0.10D-06
+        L-threshold :  0.10D-08
+        EOM-threshold :  0.10D-08
  no EOMCCSD initial starts read in
  TCE RESTART OPTIONS
- READ_INT:   F
- WRITE_INT:  F
- READ_TA:    F
- WRITE_TA:   F
- READ_XA:    F
- WRITE_XA:   F
- READ_IN3:   F
- WRITE_IN3:  F
- SLICE:      F
- D4D5:       F
+ READ_INT:    F
+ WRITE_INT:   F
+ READ_TA:     F
+ WRITE_TA:    F
+ READ_XA:     F
+ WRITE_XA:    F
+ READ_IN3:    F
+ WRITE_IN3:   F
+ SLICE:       F
+ D4D5:        F
+ quantumc:    F
+ qrotation:   F
+ pwtce:       F
+ qducc:       F
+ nacto:                             0
+ nrotv:                             0
+ nrot:                              0
  
             Memory Information
             ------------------
-          Available GA space size is    ********** doubles
-          Available MA space size is     157275180 doubles
+          Available GA space size is    6291375344 doubles
+          Available MA space size is     157277404 doubles
  
  Maximum block size supplied by input
  Maximum block size        30 doubles
 
- tile_dim =     25
+ tile_dim =     26
 
  Block   Spin    Irrep     Size     Offset   Alpha
  -------------------------------------------------
@@ -1006,200 +1014,140 @@ task tce energy
    6    beta      a2     2 doubles      37       2
    7    beta      b1     4 doubles      39       3
    8    beta      b2     9 doubles      43       4
-   9    alpha     a1    24 doubles      52       9
-  10    alpha     a1    25 doubles      76      10
-  11    alpha     a1    25 doubles     101      11
-  12    alpha     a1    25 doubles     126      12
-  13    alpha     a1    25 doubles     151      13
-  14    alpha     a2    23 doubles     176      14
-  15    alpha     a2    24 doubles     199      15
-  16    alpha     b1    20 doubles     223      16
-  17    alpha     b1    21 doubles     243      17
-  18    alpha     b1    21 doubles     264      18
-  19    alpha     b2    24 doubles     285      19
-  20    alpha     b2    25 doubles     309      20
-  21    alpha     b2    25 doubles     334      21
-  22    alpha     b2    25 doubles     359      22
-  23    beta      a1    24 doubles     384       9
-  24    beta      a1    25 doubles     408      10
-  25    beta      a1    25 doubles     433      11
-  26    beta      a1    25 doubles     458      12
-  27    beta      a1    25 doubles     483      13
-  28    beta      a2    23 doubles     508      14
-  29    beta      a2    24 doubles     531      15
-  30    beta      b1    20 doubles     555      16
-  31    beta      b1    21 doubles     575      17
-  32    beta      b1    21 doubles     596      18
-  33    beta      b2    24 doubles     617      19
-  34    beta      b2    25 doubles     641      20
-  35    beta      b2    25 doubles     666      21
-  36    beta      b2    25 doubles     691      22
+   9    alpha     a1    23 doubles      52       9
+  10    alpha     a1    24 doubles      75      10
+  11    alpha     a1    24 doubles      99      11
+  12    alpha     a1    24 doubles     123      12
+  13    alpha     a2    16 doubles     147      13
+  14    alpha     a2    17 doubles     163      14
+  15    alpha     b1    21 doubles     180      15
+  16    alpha     b1    22 doubles     201      16
+  17    alpha     b2    25 doubles     223      17
+  18    alpha     b2    26 doubles     248      18
+  19    alpha     b2    26 doubles     274      19
+  20    beta      a1    23 doubles     300       9
+  21    beta      a1    24 doubles     323      10
+  22    beta      a1    24 doubles     347      11
+  23    beta      a1    24 doubles     371      12
+  24    beta      a2    16 doubles     395      13
+  25    beta      a2    17 doubles     411      14
+  26    beta      b1    21 doubles     428      15
+  27    beta      b1    22 doubles     449      16
+  28    beta      b2    25 doubles     471      17
+  29    beta      b2    26 doubles     496      18
+  30    beta      b2    26 doubles     522      19
 
  Global array virtual files algorithm will be used
 
  Parallel file system coherency ......... OK
- before tce_aoq1
- after tce_aoq1
 
  SCF dipole moments / hartree & Debye
  ------------------------------------
    X         0.0000000      0.0000000
-   Y         0.0000000      0.0000000
-   Z        -3.0086053     -7.6471698
- Total       3.0086053      7.6471698
+   Y        -0.0000000     -0.0000000
+   Z        -3.0141354     -7.6612259
+ Total       3.0141354      7.6612259
  ------------------------------------
  
- Cpu & wall time / sec            0.1            0.1
+ Cpu & wall time / sec            0.0            0.0
  
  X   axis ( b1  symmetry)
- 
- dipole file size   =            28404
- dipole file name   = /scratch/tce_hyperpo
+ dipole file size   =            15984
+ dipole file name   = /raid/jehammond/qa_ref/big_nw_adz3/scratch/tce_hyperpolar_ccsd_big.d1x
  
  Y   axis ( b2  symmetry)
- 
- dipole file size   =            35628
- dipole file name   = /scratch/tce_hyperpo
- 
- Z   axis ( a1  symmetry)
- 
- dipole file size   =            36646
- dipole file name   = /scratch/tce_hyperpo
- 
- X   axis ( a1  symmetry)
- before tce_mod1_offset_new
- after tce_mod1_offset_new
- 
- quadrupole file size   =            36646
- quadrupole file name   = /scratch/tce_hyperpo
- 
- Y   axis ( a1  symmetry)
- before tce_mod1_offset_new
- after tce_mod1_offset_new
- 
- quadrupole file size   =            36646
- quadrupole file name   = /scratch/tce_hyperpo
+ dipole file size   =            21522
+ dipole file name   = /raid/jehammond/qa_ref/big_nw_adz3/scratch/tce_hyperpolar_ccsd_big.d1y
  
  Z   axis ( a1  symmetry)
- before tce_mod1_offset_new
- after tce_mod1_offset_new
- 
- quadrupole file size   =            36646
- quadrupole file name   = /scratch/tce_hyperpo
- 
- XX  axis ( a2  symmetry)
- before tce_mod1_offset_new
- after tce_mod1_offset_new
- 
- quadrupole file size   =            27486
- quadrupole file name   = /scratch/tce_hyperpo
- 
- YY  axis ( b1  symmetry)
- before tce_mod1_offset_new
- after tce_mod1_offset_new
- 
- quadrupole file size   =            28404
- quadrupole file name   = /scratch/tce_hyperpo
- 
- ZZ  axis ( b2  symmetry)
- before tce_mod1_offset_new
- after tce_mod1_offset_new
- 
- quadrupole file size   =            35628
- quadrupole file name   = /scratch/tce_hyperpo
- before tce_mom1
- axis =                      1
- axis =                      2
- axis =                      3
- axis =                      4
- axis =                      5
- axis =                      6
- after tce_mom1
+ dipole file size   =            22066
+ dipole file name   = /raid/jehammond/qa_ref/big_nw_adz3/scratch/tce_hyperpolar_ccsd_big.d1z
 
- Integral file          = /scratch/tce_hyperpolar_ccsd_big.aoints.000
+ Integral file          = /raid/jehammond/qa_ref/big_nw_adz3/scratch/tce_hyperpolar_ccsd_big.aoints.00
  Record size in doubles =  65536        No. of integs per rec  =  32766
- Max. records in memory =   1524        Max. records in file   =      0
+ Max. records in memory =   1525        Max. records in file   =      0
  No. of bits per label  =     16        No. of bits per value  =     64
 
 
- #quartets = 8.305D+07 #integrals = 1.497D+09 #direct =  0.0% #cached =100.0%
-
-
-File balance: exchanges=  6471  moved=  4403  time=   0.0
+ #quartets = 2.437D+07 #integrals = 3.706D+08 #direct =  0.1% #cached = 99.9%
 
  
  Fock matrix recomputed
- 1-e file size   =            36646
- 1-e file name   = /scratch/tce_hyperpo
- Cpu & wall time / sec            1.0            1.0
+ 1-e file size   =            22066
+ 1-e file name   = /raid/jehammond/qa_ref/big_nw_adz3/scratch/tce_hyperpolar_ccsd_big.f1
+ Cpu & wall time / sec           19.6           19.6
  4-electron integrals stored in orbital form
  
- v2    file size   =        622324784
+ v2    file size   =        227400475
  4-index algorithm nr.  15 is used
  imaxsize =       40
  imaxsize ichop =        0
- starting step 0 at                59.23 secs 
- starting step 1 at                67.15 secs 
- starting step 2 at                95.19 secs 
- starting step 3 at               105.17 secs 
- starting step 4 at               153.19 secs 
- done step 4 at               156.08 secs 
- Cpu & wall time / sec           96.9           96.9
- do_pt =  F
- do_lam_pt =  F
- do_cr_pt =  F
- do_lcr_pt =  F
- do_2t_pt =  F
- T1-number-of-tasks                    14
+ starting step 1 at               463.25 secs 
+ starting step 2 at               492.17 secs 
+ starting step 3 at               499.58 secs 
+ starting step 4 at               507.68 secs 
+ done step 4 at               511.39 secs 
+ Cpu & wall time / sec           48.1           48.1
+ T1-number-of-tasks                       11
  
- t1 file size   =             2597
- t1 file name   = /scratch/tce_hyperpo
- t1 file handle =       -994
- T2-number-of-boxes                  1062
+ t1 file size   =             1976
+ t1 file name   = /raid/jehammond/qa_ref/big_nw_adz3/scratch/tce_hyperpolar_ccsd_big.t1
+ t1 file handle =       -997
+ T2-number-of-boxes                      660
  
- t2 file size   =         26700544
- t2 file name   = /scratch/tce_hyperpo
- t2 file handle =       -974
-
- CCSD iterations
- -----------------------------------------------------------------
- Iter          Residuum       Correlation     Cpu    Wall    V2*C2
- -----------------------------------------------------------------
-    1   0.3168053108736  -1.5623337912540    11.9    11.7     3.2
-    2   0.0865666324788  -1.5418160721574    11.5    11.2     3.2
-    3   0.0310998570397  -1.5817520906266    11.6    11.3     3.2
-    4   0.0154749785911  -1.5802239111968    11.9    11.6     3.2
-    5   0.0073531284971  -1.5846655186957    11.7    11.4     3.2
- MICROCYCLE DIIS UPDATE:                     5                     5
-    6   0.0040228350125  -1.5854041377352    11.9    11.6     3.3
-    7   0.0021571790372  -1.5854522030578    11.9    11.6     3.2
-    8   0.0019040649714  -1.5854682594843    12.0    11.7     3.3
-    9   0.0011661035417  -1.5855161799103    12.1    11.8     3.2
-   10   0.0011726753474  -1.5855495526212    11.9    11.6     3.3
- MICROCYCLE DIIS UPDATE:                    10                     5
-   11   0.0001929862124  -1.5856170396579    11.9    11.7     3.3
-   12   0.0001457785698  -1.5856115226808    11.8    11.5     3.2
-   13   0.0000682633997  -1.5856095344002    12.0    11.8     3.3
-   14   0.0000718970325  -1.5856095996120    11.8    11.5     3.2
-   15   0.0000304650295  -1.5856082908170    11.9    11.6     3.2
- MICROCYCLE DIIS UPDATE:                    15                     5
-   16   0.0000123169336  -1.5856076892064    12.1    11.9     3.3
-   17   0.0000121833069  -1.5856075162478    11.9    11.7     3.2
-   18   0.0000060414763  -1.5856079695180    11.9    11.6     3.2
-   19   0.0000070384548  -1.5856081284106    12.0    11.8     3.2
-   20   0.0000038729168  -1.5856082649160    12.0    11.7     3.2
- MICROCYCLE DIIS UPDATE:                    20                     5
-   21   0.0000008465060  -1.5856086299940    11.9    11.7     3.2
-   22   0.0000004657732  -1.5856085275711    11.8    11.5     3.2
-   23   0.0000002969958  -1.5856085240153    11.7    11.4     3.2
-   24   0.0000002185079  -1.5856085159527    11.6    11.3     3.3
-   25   0.0000001503746  -1.5856085106841    11.1    10.8     3.3
- MICROCYCLE DIIS UPDATE:                    25                     5
-   26   0.0000000383506  -1.5856085022134    12.0    11.7     3.3
+ t2 file size   =         15187270
+ t2 file name   = /raid/jehammond/qa_ref/big_nw_adz3/scratch/tce_hyperpolar_ccsd_big.t2
+ t2 file handle =       -980
+CCSD iterations
+ ---------------------------------------------------------
+ Iter          Residuum       Correlation     Cpu    Wall 
+ ---------------------------------------------------------
+NEW TASK SCHEDULING
+CCSD_T1_NTS --- OK
+CCSD_T2_NTS --- OK
+    1   0.3164110895507  -1.5597279504699     6.5     6.5
+    2   0.0865142729977  -1.5393825617276     6.7     6.7
+    3   0.0310774697910  -1.5792639771295     6.4     6.4
+    4   0.0154597589393  -1.5777675933501     6.2     6.2
+    5   0.0073501842601  -1.5822031378070     6.5     6.5
+ MICROCYCLE DIIS UPDATE:                        5                        5
+    6   0.0040229872103  -1.5829468213244     6.4     6.4
+    7   0.0021555879055  -1.5829957882661     6.6     6.6
+    8   0.0019032931995  -1.5830104755083     6.8     6.8
+    9   0.0011649006691  -1.5830587939827     6.5     6.5
+   10   0.0011711341470  -1.5830918992379     6.6     6.6
+ MICROCYCLE DIIS UPDATE:                       10                        5
+   11   0.0001923959898  -1.5831594886839     6.3     6.3
+   12   0.0001454595128  -1.5831538481342     6.5     6.5
+   13   0.0000680100163  -1.5831519781556     6.9     6.9
+   14   0.0000717102771  -1.5831520430711     6.4     6.4
+   15   0.0000303428199  -1.5831507644076     7.0     7.0
+ MICROCYCLE DIIS UPDATE:                       15                        5
+   16   0.0000122651617  -1.5831501904994     6.7     6.7
+   17   0.0000120988304  -1.5831500102083     7.6     7.6
+   18   0.0000060084869  -1.5831504573590     8.2     8.2
+   19   0.0000069849852  -1.5831506168383     7.8     7.8
+   20   0.0000038485166  -1.5831507518160     7.7     7.7
+ MICROCYCLE DIIS UPDATE:                       20                        5
+   21   0.0000008419705  -1.5831511152542     7.5     7.5
+   22   0.0000004643213  -1.5831510134013     7.4     7.4
+   23   0.0000002960615  -1.5831510098777     7.5     7.5
+   24   0.0000002181130  -1.5831510020959     6.7     6.7
+   25   0.0000001500278  -1.5831509968700     6.3     6.3
+ MICROCYCLE DIIS UPDATE:                       25                        5
+   26   0.0000000380836  -1.5831509886934     7.3     7.3
+   27   0.0000000374470  -1.5831509916971     7.3     7.3
+   28   0.0000000162032  -1.5831509928616     6.5     6.5
+   29   0.0000000201610  -1.5831509933205     7.0     7.0
+   30   0.0000000086681  -1.5831509937107     6.8     6.8
+ MICROCYCLE DIIS UPDATE:                       30                        5
+   31   0.0000000023447  -1.5831509945116     6.7     6.7
+   32   0.0000000014950  -1.5831509944984     6.3     6.3
+   33   0.0000000009088  -1.5831509944356     6.8     6.8
  -----------------------------------------------------------------
  Iterations converged
- CCSD correlation energy / hartree =        -1.585608502213369
- CCSD total energy / hartree       =      -490.866686717948085
+ CCSD correlation energy / hartree =        -1.583150994435601
+ CCSD total energy / hartree       =      -490.862869721641857
 
  Singles contributions
 
@@ -1209,23 +1157,75 @@ File balance: exchanges=  6471  moved=  4403  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          5.1403795757418    27.4    25.4
-    2          0.1123658776090    27.0    24.9
-    3          0.0162302957113    26.9    24.8
-    4          0.0019681894511    26.6    24.5
-    5          0.0008068719085    26.7    24.6
- MICROCYCLE DIIS UPDATE:                     5                     5
-    6          0.0001275611119    27.4    25.3
-    7          0.0000345064139    26.6    24.5
-    8          0.0000129016601    26.8    24.7
-    9          0.0000059628433    26.8    24.7
-   10          0.0000027186793    27.1    24.9
- MICROCYCLE DIIS UPDATE:                    10                     5
-   11          0.0000002930653    26.5    24.4
-   12          0.0000001882090    26.5    24.5
-   13          0.0000000543241    26.3    24.2
+    1          2.2651233063366    18.3    18.3
+    2          0.3353771654083    19.0    19.0
+    3          0.1273965806784    17.8    17.8
+    4          0.0443614750707    18.3    18.3
+    5          0.0283851515408    18.8    18.8
+ MICROCYCLE DIIS UPDATE:                        5                        5
+    6          0.0113158482213    18.2    18.2
+    7          0.0058786375009    17.8    17.8
+    8          0.0036006900276    18.2    18.2
+    9          0.0024462851245    19.4    19.4
+   10          0.0016518243463    18.6    18.6
+ MICROCYCLE DIIS UPDATE:                       10                        5
+   11          0.0005422706178    18.3    18.3
+   12          0.0004347230100    19.2    19.2
+   13          0.0002332054906    19.4    19.4
+   14          0.0002251954360    19.8    19.8
+   15          0.0001257637127    20.7    20.7
+ MICROCYCLE DIIS UPDATE:                       15                        5
+   16          0.0000364558743    20.0    20.0
+   17          0.0000209695499    20.6    20.6
+   18          0.0000124937908    20.1    20.1
+   19          0.0000099940054    20.3    20.3
+   20          0.0000063746378    19.3    19.3
+ MICROCYCLE DIIS UPDATE:                       20                        5
+   21          0.0000021559522    19.7    19.7
+   22          0.0000017939239    19.7    19.7
+   23          0.0000009797383    19.5    19.5
+   24          0.0000009575819    19.1    19.1
+   25          0.0000005400024    18.9    18.9
+ MICROCYCLE DIIS UPDATE:                       25                        5
+   26          0.0000001408600    18.9    18.9
+   27          0.0000000755584    18.8    18.8
+   28          0.0000000428818    18.1    18.1
+   29          0.0000000351763    18.0    18.0
+   30          0.0000000216944    17.8    17.8
+ MICROCYCLE DIIS UPDATE:                       30                        5
+   31          0.0000000079281    18.7    18.7
+   32          0.0000000066802    19.1    19.1
+   33          0.0000000037076    18.7    18.7
+   34          0.0000000036174    18.3    18.3
+   35          0.0000000020683    18.5    18.5
+ MICROCYCLE DIIS UPDATE:                       35                        5
+   36          0.0000000004747    19.3    19.3
  ---------------------------------------------
  Iterations converged
+1-PDM CCSD : h-h block
+
+ 1PDM h-h block largest contributions
+
+
+1-PDM CCSD : p-p block
+
+ 1PDM p-p block largest contributions
+
+
+1-PDM CCSD : h-p block
+
+ 1PDM h-p block largest contributions
+
+
+1-PDM CCSD : p-h block
+
+ 1PDM p-h block largest contributions
+
+
+1-PDM CCSD : all done
+
+
+Lambda-CCSD leading excitations:
 
  Singles contributions
 
@@ -1234,9 +1234,9 @@ File balance: exchanges=  6471  moved=  4403  time=   0.0
  CCSD dipole moments / hartree & Debye
  ------------------------------------
    X         0.0000000      0.0000000
-   Y         0.0000000      0.0000000
-   Z        -2.7172375     -6.9065811
- Total       2.7172375      6.9065811
+   Y        -0.0000000     -0.0000000
+   Z        -2.7201727     -6.9140416
+ Total       2.7201727      6.9140416
  ------------------------------------
  
  X   axis ( b1  symmetry)
@@ -1247,45 +1247,55 @@ File balance: exchanges=  6471  moved=  4403  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          1.6801950772366    16.5    15.0
-    2          1.7908882797083    15.7    14.1
-    3          0.4672942830640    16.7    15.0
-    4          0.2974737401065    16.5    14.9
-    5          0.1259097421005    16.7    15.0
- MICROCYCLE DIIS UPDATE:                     5                     5
-    6          0.0530212788773    16.0    14.3
-    7          0.0309729100357    16.6    14.9
-    8          0.0198414631038    16.7    15.0
-    9          0.0130806148726    16.6    14.9
-   10          0.0096099479292    15.8    14.1
- MICROCYCLE DIIS UPDATE:                    10                     5
-   11          0.0033668832388    16.6    15.0
-   12          0.0024417191828    16.5    14.8
-   13          0.0016488660439    16.7    15.1
-   14          0.0012674511015    16.7    15.0
-   15          0.0009471502036    16.4    14.8
- MICROCYCLE DIIS UPDATE:                    15                     5
-   16          0.0002634374510    16.7    15.0
-   17          0.0001651889576    16.6    14.9
-   18          0.0001075210174    16.4    14.7
-   19          0.0000748756167    16.5    14.8
-   20          0.0000565506662    16.3    14.6
- MICROCYCLE DIIS UPDATE:                    20                     5
-   21          0.0000203943309    16.5    14.9
-   22          0.0000162739933    16.7    15.0
-   23          0.0000106107870    16.6    15.0
-   24          0.0000087441052    16.5    14.9
-   25          0.0000062303394    16.4    14.8
- MICROCYCLE DIIS UPDATE:                    25                     5
-   26          0.0000018564422    16.7    15.0
-   27          0.0000010561074    16.3    14.7
-   28          0.0000007250567    16.7    15.1
-   29          0.0000005088961    16.6    15.0
-   30          0.0000003978346    16.6    15.0
- MICROCYCLE DIIS UPDATE:                    30                     5
-   31          0.0000001392037    16.5    14.9
-   32          0.0000001147736    16.5    14.9
-   33          0.0000000734705    16.3    14.7
+    1          1.6784267165613    11.4    11.4
+    2          1.7719389086049    12.2    12.2
+    3          0.4591930537742    11.5    11.5
+    4          0.2902201080005    11.3    11.3
+    5          0.1233860048426    12.8    12.8
+ MICROCYCLE DIIS UPDATE:                        5                        5
+    6          0.0528372781455    11.0    11.0
+    7          0.0304977598791    11.4    11.4
+    8          0.0198248709500    11.2    11.2
+    9          0.0129658235787    10.6    10.6
+   10          0.0096069850231    10.6    10.6
+ MICROCYCLE DIIS UPDATE:                       10                        5
+   11          0.0033279926576    11.2    11.2
+   12          0.0024362967864    11.0    11.0
+   13          0.0016356984155    11.1    11.1
+   14          0.0012663878551    12.8    12.8
+   15          0.0009413760989    12.4    12.4
+ MICROCYCLE DIIS UPDATE:                       15                        5
+   16          0.0002480050574    12.0    12.0
+   17          0.0001496041339    11.7    11.7
+   18          0.0000948060414    11.4    11.4
+   19          0.0000609048407    11.7    11.7
+   20          0.0000449127901    11.8    11.8
+ MICROCYCLE DIIS UPDATE:                       20                        5
+   21          0.0000174406870    11.3    11.3
+   22          0.0000135010190    11.3    11.3
+   23          0.0000089492822    11.2    11.2
+   24          0.0000071898192    11.7    11.7
+   25          0.0000052146531    11.5    11.5
+ MICROCYCLE DIIS UPDATE:                       25                        5
+   26          0.0000014307250    11.8    11.8
+   27          0.0000008123312    11.6    11.6
+   28          0.0000004963121    12.5    12.5
+   29          0.0000003337301    12.6    12.6
+   30          0.0000002373728    12.3    12.3
+ MICROCYCLE DIIS UPDATE:                       30                        5
+   31          0.0000001033560    11.7    11.7
+   32          0.0000000816849    11.9    11.9
+   33          0.0000000539327    11.7    11.7
+   34          0.0000000434503    12.2    12.2
+   35          0.0000000316323    11.6    11.6
+ MICROCYCLE DIIS UPDATE:                       35                        5
+   36          0.0000000080123    11.7    11.7
+   37          0.0000000042560    11.9    11.9
+   38          0.0000000026553    11.8    11.8
+   39          0.0000000018080    12.1    12.1
+   40          0.0000000012842    11.9    11.9
+ MICROCYCLE DIIS UPDATE:                       40                        5
+   41          0.0000000005290    11.4    11.4
  ---------------------------------------------
  Iterations converged
  
@@ -1297,43 +1307,53 @@ File balance: exchanges=  6471  moved=  4403  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          1.9853850068023    17.5    15.9
-    2          3.3245648544338    17.2    15.6
-    3          0.8010851700984    17.1    15.5
-    4          0.9591498276525    17.3    15.6
-    5          0.2772283662076    17.5    15.9
- MICROCYCLE DIIS UPDATE:                     5                     5
-    6          0.1712087621871    17.5    15.9
-    7          0.1593820870069    17.8    16.1
-    8          0.0673463627291    17.1    15.5
-    9          0.0728143392423    17.5    15.8
-   10          0.0320452710628    17.5    15.9
- MICROCYCLE DIIS UPDATE:                    10                     5
-   11          0.0071105443418    17.6    15.9
-   12          0.0043511752531    17.5    15.9
-   13          0.0026158520035    17.3    15.7
-   14          0.0019190378876    17.5    15.8
-   15          0.0011559987831    17.2    15.6
- MICROCYCLE DIIS UPDATE:                    15                     5
-   16          0.0003318738421    17.4    15.7
-   17          0.0002556302416    17.4    15.7
-   18          0.0001288298420    17.1    15.4
-   19          0.0001219233743    17.5    15.9
-   20          0.0000681854887    16.8    15.2
- MICROCYCLE DIIS UPDATE:                    20                     5
-   21          0.0000151482336    17.7    16.0
-   22          0.0000098447620    17.0    15.3
-   23          0.0000055705808    17.3    15.6
-   24          0.0000039624261    17.5    15.8
-   25          0.0000027950632    17.7    16.0
- MICROCYCLE DIIS UPDATE:                    25                     5
-   26          0.0000009660731    17.2    15.6
-   27          0.0000005894558    17.3    15.6
-   28          0.0000003768676    17.3    15.6
-   29          0.0000002896510    17.5    15.8
-   30          0.0000001996305    17.2    15.5
- MICROCYCLE DIIS UPDATE:                    30                     5
-   31          0.0000000542835    17.5    15.8
+    1          1.9838265286600    12.6    12.6
+    2          3.3092900654939    14.0    14.0
+    3          0.7986068978382    14.0    14.0
+    4          0.9553098045892    12.3    12.3
+    5          0.2769774983993    14.0    14.0
+ MICROCYCLE DIIS UPDATE:                        5                        5
+    6          0.1710935824125    15.6    15.6
+    7          0.1589467962505    14.5    14.5
+    8          0.0671467812739    16.1    16.1
+    9          0.0725566053558    14.1    14.1
+   10          0.0319317850403    14.8    14.8
+ MICROCYCLE DIIS UPDATE:                       10                        5
+   11          0.0070687114060    13.0    13.0
+   12          0.0043126369908    14.4    14.4
+   13          0.0025957388397    13.7    13.7
+   14          0.0018991300744    13.3    13.3
+   15          0.0011455970056    13.1    13.1
+ MICROCYCLE DIIS UPDATE:                       15                        5
+   16          0.0003259054861    12.3    12.3
+   17          0.0002512525959    12.9    12.9
+   18          0.0001233596717    14.6    14.6
+   19          0.0001176491040    13.0    13.0
+   20          0.0000629446598    12.9    12.9
+ MICROCYCLE DIIS UPDATE:                       20                        5
+   21          0.0000146222967    11.8    11.8
+   22          0.0000093440005    12.5    12.5
+   23          0.0000053658582    12.8    12.8
+   24          0.0000037568665    13.0    13.0
+   25          0.0000026126671    13.4    13.4
+ MICROCYCLE DIIS UPDATE:                       25                        5
+   26          0.0000008817014    12.4    12.4
+   27          0.0000005359103    12.0    12.0
+   28          0.0000003318490    12.7    12.7
+   29          0.0000002529952    12.5    12.5
+   30          0.0000001710313    13.5    13.5
+ MICROCYCLE DIIS UPDATE:                       30                        5
+   31          0.0000000486773    14.6    14.6
+   32          0.0000000301905    13.8    13.8
+   33          0.0000000181149    12.6    12.6
+   34          0.0000000130342    13.2    13.2
+   35          0.0000000093741    12.9    12.9
+ MICROCYCLE DIIS UPDATE:                       35                        5
+   36          0.0000000033901    12.1    12.1
+   37          0.0000000020629    12.2    12.2
+   38          0.0000000013688    11.7    11.7
+   39          0.0000000010247    11.9    11.9
+   40          0.0000000007121    12.3    12.3
  ---------------------------------------------
  Iterations converged
  
@@ -1345,51 +1365,61 @@ File balance: exchanges=  6471  moved=  4403  time=   0.0
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          2.1126919452343    17.4    15.8
-    2          4.3902794103858    18.0    16.4
-    3          1.1274180875580    18.2    16.5
-    4          1.7161098034412    17.5    15.8
-    5          0.5303693231906    18.2    16.5
- MICROCYCLE DIIS UPDATE:                     5                     5
-    6          0.3713248124578    18.1    16.4
-    7          0.3981558311304    18.0    16.3
-    8          0.1817032594250    17.9    16.3
-    9          0.2348272662382    18.0    16.3
-   10          0.1168120432330    17.6    16.0
- MICROCYCLE DIIS UPDATE:                    10                     5
-   11          0.0149456985658    17.6    16.0
-   12          0.0097877254506    17.5    15.8
-   13          0.0053590279871    17.7    16.0
-   14          0.0040776019984    17.4    15.8
-   15          0.0027409628012    16.8    15.2
- MICROCYCLE DIIS UPDATE:                    15                     5
-   16          0.0007175137462    17.6    16.0
-   17          0.0005770035945    17.8    16.1
-   18          0.0002300206364    17.4    15.8
-   19          0.0003043267914    17.4    15.8
-   20          0.0001213260048    17.4    15.8
- MICROCYCLE DIIS UPDATE:                    20                     5
-   21          0.0000441775703    17.9    16.2
-   22          0.0000265569704    17.7    16.0
-   23          0.0000174472350    17.6    15.9
-   24          0.0000153376716    17.6    15.9
-   25          0.0000107934155    17.5    15.9
- MICROCYCLE DIIS UPDATE:                    25                     5
-   26          0.0000021817492    17.7    16.1
-   27          0.0000016674903    17.8    16.2
-   28          0.0000007464290    17.8    16.2
-   29          0.0000008394004    17.4    15.8
-   30          0.0000003822200    17.5    15.8
- MICROCYCLE DIIS UPDATE:                    30                     5
-   31          0.0000000823956    17.3    15.7
+    1          2.1115518997506    12.4    12.4
+    2          4.3714874436634    13.1    13.1
+    3          1.1233711581573    13.1    13.1
+    4          1.7085839147847    12.0    12.0
+    5          0.5283530764232    11.9    11.9
+ MICROCYCLE DIIS UPDATE:                        5                        5
+    6          0.3705241951813    11.6    11.6
+    7          0.3962328446247    11.9    11.9
+    8          0.1810520522037    12.0    12.0
+    9          0.2335883807939    12.0    12.0
+   10          0.1163889761997    12.4    12.4
+ MICROCYCLE DIIS UPDATE:                       10                        5
+   11          0.0148216589924    12.4    12.4
+   12          0.0096841847954    12.2    12.2
+   13          0.0053045696048    12.7    12.7
+   14          0.0040268748614    12.5    12.5
+   15          0.0027161166231    12.6    12.6
+ MICROCYCLE DIIS UPDATE:                       15                        5
+   16          0.0007084623389    12.5    12.5
+   17          0.0005719430290    12.7    12.7
+   18          0.0002270012616    12.0    12.0
+   19          0.0003017330173    12.2    12.2
+   20          0.0001199182033    12.0    12.0
+ MICROCYCLE DIIS UPDATE:                       20                        5
+   21          0.0000435268571    12.4    12.4
+   22          0.0000260780272    12.2    12.2
+   23          0.0000171788920    12.1    12.1
+   24          0.0000150665967    12.2    12.2
+   25          0.0000106245213    12.3    12.3
+ MICROCYCLE DIIS UPDATE:                       25                        5
+   26          0.0000021101354    13.1    13.1
+   27          0.0000016339524    14.2    14.2
+   28          0.0000007193436    13.9    13.9
+   29          0.0000008208599    14.3    14.3
+   30          0.0000003684940    12.0    12.0
+ MICROCYCLE DIIS UPDATE:                       30                        5
+   31          0.0000000765726    12.6    12.6
+   32          0.0000000415490    13.8    13.8
+   33          0.0000000238232    13.7    13.7
+   34          0.0000000178991    14.3    14.3
+   35          0.0000000125289    12.9    12.9
+ MICROCYCLE DIIS UPDATE:                       35                        5
+   36          0.0000000029065    12.8    12.8
+   37          0.0000000026500    13.9    13.9
+   38          0.0000000012245    13.2    13.2
+   39          0.0000000013757    13.5    13.5
+   40          0.0000000006373    13.0    13.0
  ---------------------------------------------
  Iterations converged
 
  CCSD-LR dipole moments / hartree & Debye
  --------------------------------
  X       0.0000000      0.0000000
- Y       0.0000000      0.0000000
- Z      -2.7154161     -6.9019515
+ Y      -0.0000000     -0.0000000
+ Z      -2.7201727     -6.9140416
  --------------------------------
 
  CCSD Linear Response polarizability / au 
@@ -1399,111 +1429,201 @@ File balance: exchanges=  6471  moved=  4403  time=   0.0
                      atomic units (bohr^3)              |                   angstroms^3           
                   X              Y              Z       |             X              Y              Z
  -------------------------------------------------------|-----------------------------------------------
- X           56.9072353      0.0000000      0.0000000   |      8.4327841      0.0000000      0.0000000
- Y            0.0000000    105.1093004      0.0000000   |      0.0000000     15.5755947      0.0000000
- Z            0.0000000      0.0000000    153.2093939   |      0.0000000      0.0000000     22.7032947
+ X           56.3033291     -0.0000000     -0.0000000   |      8.3432944     -0.0000000     -0.0000000
+ Y           -0.0000000    104.5520670     -0.0000000   |     -0.0000000     15.4930212     -0.0000000
+ Z           -0.0000000     -0.0000000    152.2446837   |     -0.0000000     -0.0000000     22.5603394
  -------------------------------------------------------|-----------------------------------------------
- Eigs =      56.9072353    105.1093004    153.2093939   |      8.4327841     15.5755947     22.7032947
- Isotropic   =             105.0753098                  |                    15.5705578
- Anisotropic =              83.4001313                  |                    12.3586271
+ Eigs =      56.3033291    104.5520670    152.2446837   |      8.3432944     15.4930212     22.5603394
+ Isotropic   =             104.3666933                  |                    15.4655517
+ Anisotropic =              83.0881157                  |                    12.3123911
  -------------------------------------------------------|-----------------------------------------------
- Cpu & wall time / sec          259.8          232.5
+ Cpu & wall time / sec          196.3          196.3
+
+ CCSD quadratic response: omega1 =    0.0000000, omega2 =    0.0000000, -omega_sigma =   -0.0000000
  
  X   axis ( b1  symmetry)
 
- Frequency =       0.0000000 / au
+ Frequency =      -0.0000000 / au
+ Reusing converged CCSD-LR T(1) amplitudes
  Forming RHS
- Cpu & wall time / sec           35.1           35.3
+ Initial guess y = b/Adiag
+ Cpu & wall time / sec           15.0           15.0
 
  CCSD-YR iterations
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          7.2328776999574    23.3    21.3
-    2          3.3837406309291    24.9    22.8
-    3          0.2185516630128    24.8    22.8
-    4          0.0927924914463    24.5    22.5
-    5          0.0162419495851    25.4    23.3
- MICROCYCLE DIIS UPDATE:                     5                     5
-    6          0.0028880131494    25.3    23.2
-    7          0.0010288272989    24.7    22.7
-    8          0.0004126031742    24.4    22.4
-    9          0.0001877050787    25.6    23.5
-   10          0.0000990403219    25.4    23.3
- MICROCYCLE DIIS UPDATE:                    10                     5
-   11          0.0000127562892    25.5    23.5
-   12          0.0000062234816    24.2    22.2
-   13          0.0000030108846    24.6    22.5
-   14          0.0000016898252    25.3    23.3
-   15          0.0000009777605    25.0    23.0
- MICROCYCLE DIIS UPDATE:                    15                     5
-   16          0.0000000746330    25.4    23.3
+    1          1.8261342519867    18.1    18.1
+    2          0.4603466046941    18.6    18.6
+    3          0.2980409239774    18.1    18.1
+    4          0.1252805822753    18.7    18.7
+    5          0.0763660960596    18.3    18.3
+ MICROCYCLE DIIS UPDATE:                        5                        5
+    6          0.0257171006231    18.0    18.0
+    7          0.0163097013271    17.8    17.8
+    8          0.0104829327464    19.5    19.5
+    9          0.0081402281214    19.5    19.5
+   10          0.0055541960727    20.7    20.7
+ MICROCYCLE DIIS UPDATE:                       10                        5
+   11          0.0018808849415    21.1    21.1
+   12          0.0012840706150    19.0    19.0
+   13          0.0008712782758    19.8    19.8
+   14          0.0006795340344    20.5    20.5
+   15          0.0004775077095    21.5    21.5
+ MICROCYCLE DIIS UPDATE:                       15                        5
+   16          0.0001300183908    19.9    19.9
+   17          0.0000847236429    20.3    20.3
+   18          0.0000550990489    19.5    19.5
+   19          0.0000423519054    20.5    20.5
+   20          0.0000294972271    20.2    20.2
+ MICROCYCLE DIIS UPDATE:                       20                        5
+   21          0.0000106485623    19.7    19.7
+   22          0.0000068594898    20.2    20.2
+   23          0.0000050103827    20.3    20.3
+   24          0.0000036373527    20.5    20.5
+   25          0.0000027357284    20.0    20.0
+ MICROCYCLE DIIS UPDATE:                       25                        5
+   26          0.0000007999968    19.9    19.9
+   27          0.0000004677437    19.6    19.6
+   28          0.0000003232284    19.4    19.4
+   29          0.0000002380527    20.0    20.0
+   30          0.0000001737523    19.0    19.0
+ MICROCYCLE DIIS UPDATE:                       30                        5
+   31          0.0000000651146    18.7    18.7
+   32          0.0000000434129    19.5    19.5
+   33          0.0000000314855    17.1    17.1
+   34          0.0000000229206    18.2    18.2
+   35          0.0000000171212    17.7    17.7
+ MICROCYCLE DIIS UPDATE:                       35                        5
+   36          0.0000000047085    18.1    18.1
+   37          0.0000000026617    18.2    18.2
+   38          0.0000000018167    18.8    18.8
+   39          0.0000000013214    22.0    22.0
+   40          0.0000000009632    21.8    21.8
  ---------------------------------------------
  Iterations converged
  
  Y   axis ( b2  symmetry)
 
- Frequency =       0.0000000 / au
+ Frequency =      -0.0000000 / au
+ Reusing converged CCSD-LR T(1) amplitudes
  Forming RHS
- Cpu & wall time / sec           37.9           38.1
+ Initial guess y = b/Adiag
+ Cpu & wall time / sec           21.0           21.0
 
  CCSD-YR iterations
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1          9.4562956795970    25.7    23.7
-    2          8.0741718316879    26.9    24.8
-    3          0.5528777681292    25.7    23.7
-    4          0.6091560976178    26.0    24.0
-    5          0.0594695675270    26.3    24.2
- MICROCYCLE DIIS UPDATE:                     5                     5
-    6          0.0191042997602    25.5    23.5
-    7          0.0190290097121    25.8    23.7
-    8          0.0030684485326    25.7    23.6
-    9          0.0039297168579    24.9    22.8
-   10          0.0007167273885    27.2    25.1
- MICROCYCLE DIIS UPDATE:                    10                     5
-   11          0.0000358599269    26.8    24.7
-   12          0.0000131575439    26.2    24.1
-   13          0.0000046697339    25.9    23.9
-   14          0.0000024298056    26.1    24.0
-   15          0.0000008696124    25.5    23.4
- MICROCYCLE DIIS UPDATE:                    15                     5
-   16          0.0000000752348    25.8    23.7
+    1          2.8329268668937    21.1    21.1
+    2          0.7423095666084    19.6    19.6
+    3          0.7786667493670    19.0    19.0
+    4          0.2442725833576    18.9    18.9
+    5          0.2848361265493    18.8    18.8
+ MICROCYCLE DIIS UPDATE:                        5                        5
+    6          0.0716406698442    19.4    19.4
+    7          0.0504472813259    18.8    18.8
+    8          0.0270320431279    18.2    18.2
+    9          0.0221635988223    18.2    18.2
+   10          0.0130723889739    18.7    18.7
+ MICROCYCLE DIIS UPDATE:                       10                        5
+   11          0.0028719887173    19.9    19.9
+   12          0.0014959956500    19.0    19.0
+   13          0.0009652137416    17.3    17.3
+   14          0.0005652927268    17.6    17.6
+   15          0.0004242792125    17.8    17.8
+ MICROCYCLE DIIS UPDATE:                       15                        5
+   16          0.0001590334110    18.0    18.0
+   17          0.0000743050410    17.8    17.8
+   18          0.0000573372242    17.8    17.8
+   19          0.0000346873000    17.7    17.7
+   20          0.0000279694448    17.9    17.9
+ MICROCYCLE DIIS UPDATE:                       20                        5
+   21          0.0000087241508    18.3    18.3
+   22          0.0000054954751    19.2    19.2
+   23          0.0000031905491    18.5    18.5
+   24          0.0000025876708    18.6    18.6
+   25          0.0000016738566    18.8    18.8
+ MICROCYCLE DIIS UPDATE:                       25                        5
+   26          0.0000006040401    19.3    19.3
+   27          0.0000003285980    18.5    18.5
+   28          0.0000002166505    21.5    21.5
+   29          0.0000001456181    21.1    21.1
+   30          0.0000001087986    20.0    20.0
+ MICROCYCLE DIIS UPDATE:                       30                        5
+   31          0.0000000343958    20.1    20.1
+   32          0.0000000237838    19.7    19.7
+   33          0.0000000137868    19.4    19.4
+   34          0.0000000108217    18.2    18.2
+   35          0.0000000069320    19.2    19.2
+ MICROCYCLE DIIS UPDATE:                       35                        5
+   36          0.0000000024369    18.9    18.9
+   37          0.0000000013292    19.2    19.2
+   38          0.0000000009284    18.6    18.6
  ---------------------------------------------
  Iterations converged
  
  Z   axis ( a1  symmetry)
 
- Frequency =       0.0000000 / au
+ Frequency =      -0.0000000 / au
+ Reusing converged CCSD-LR T(1) amplitudes
  Forming RHS
- Cpu & wall time / sec           41.9           42.1
+ Initial guess y = b/Adiag
+ Cpu & wall time / sec           16.9           16.9
 
  CCSD-YR iterations
  ---------------------------------------------
  Iter          Residuum            Cpu    Wall
  ---------------------------------------------
-    1         12.1408889555983    26.9    24.8
-    2         15.5363325640925    27.4    25.3
-    3          1.1793695186191    26.7    24.7
-    4          2.3377441293943    27.3    25.1
-    5          0.2429332190834    27.0    24.9
- MICROCYCLE DIIS UPDATE:                     5                     5
-    6          0.1112977360927    27.4    25.3
-    7          0.1345937560373    27.1    25.0
-    8          0.0272900541297    27.4    25.3
-    9          0.0470020880549    26.5    24.4
-   10          0.0113002521918    27.1    25.0
- MICROCYCLE DIIS UPDATE:                    10                     5
-   11          0.0001823683857    26.9    24.8
-   12          0.0000770874134    27.1    25.1
-   13          0.0000221364301    26.9    24.8
-   14          0.0000127704626    26.9    24.8
-   15          0.0000056947496    27.1    25.0
- MICROCYCLE DIIS UPDATE:                    15                     5
-   16          0.0000004619892    27.4    25.3
-   17          0.0000002861474    26.6    24.5
-   18          0.0000000499466    26.9    24.8
+    1          3.9326452709387    18.4    18.4
+    2          1.0836484239894    18.5    18.5
+    3          1.5254215757094    18.1    18.1
+    4          0.4917393326000    17.5    17.5
+    5          0.7578570813198    17.2    17.2
+ MICROCYCLE DIIS UPDATE:                        5                        5
+    6          0.1316844667543    17.3    17.3
+    7          0.1288065265246    17.5    17.5
+    8          0.0511587096108    17.7    17.7
+    9          0.0632047227394    17.8    17.8
+   10          0.0267259545534    17.6    17.6
+ MICROCYCLE DIIS UPDATE:                       10                        5
+   11          0.0107788549089    18.0    18.0
+   12          0.0059189105041    18.0    18.0
+   13          0.0042120161337    20.6    20.6
+   14          0.0030310500532    19.4    19.4
+   15          0.0022641432677    18.0    18.0
+ MICROCYCLE DIIS UPDATE:                       15                        5
+   16          0.0005922449377    18.5    18.5
+   17          0.0003149329241    17.9    17.9
+   18          0.0002641317039    18.7    18.7
+   19          0.0001442336107    20.3    20.3
+   20          0.0001526526898    19.4    19.4
+ MICROCYCLE DIIS UPDATE:                       20                        5
+   21          0.0000459384132    20.0    20.0
+   22          0.0000245461168    19.2    19.2
+   23          0.0000164644967    18.8    18.8
+   24          0.0000117296778    18.5    18.5
+   25          0.0000071758936    19.1    19.1
+ MICROCYCLE DIIS UPDATE:                       25                        5
+   26          0.0000018838223    19.4    19.4
+   27          0.0000020032333    19.0    19.0
+   28          0.0000007526016    18.8    18.8
+   29          0.0000010086258    18.6    18.6
+   30          0.0000004048831    18.9    18.9
+ MICROCYCLE DIIS UPDATE:                       30                        5
+   31          0.0000001461815    18.8    18.8
+   32          0.0000000911297    19.1    19.1
+   33          0.0000000508379    18.8    18.8
+   34          0.0000000429392    18.6    18.6
+   35          0.0000000258172    18.4    18.4
+ MICROCYCLE DIIS UPDATE:                       35                        5
+   36          0.0000000086060    18.2    18.2
+   37          0.0000000045598    18.6    18.6
+   38          0.0000000045104    18.9    18.9
+   39          0.0000000028192    18.3    18.3
+   40          0.0000000029751    18.7    18.7
+ MICROCYCLE DIIS UPDATE:                       40                        5
+   41          0.0000000004928    19.1    19.1
  ---------------------------------------------
  Iterations converged
 
@@ -1514,33 +1634,33 @@ File balance: exchanges=  6471  moved=  4403  time=   0.0
                      atomic units (bohr^3)              |                   angstroms^3           
                   X              Y              Z       |             X              Y              Z
  -------------------------------------------------------|-----------------------------------------------
- X           56.9066521      0.0000000      0.0000000   |      8.4326976      0.0000000      0.0000000
- Y            0.0000000    105.1087894      0.0000000   |      0.0000000     15.5755190      0.0000000
- Z            0.0000000      0.0000000    153.2078343   |      0.0000000      0.0000000     22.7030636
+ X           56.3033291     -0.0000000     -0.0000000   |      8.3432944     -0.0000000     -0.0000000
+ Y           -0.0000000    104.5520670     -0.0000000   |     -0.0000000     15.4930212     -0.0000000
+ Z           -0.0000000     -0.0000000    152.2446837   |     -0.0000000     -0.0000000     22.5603394
  -------------------------------------------------------|-----------------------------------------------
- Eigs =      56.9066521    105.1087894    153.2078343   |      8.4326976     15.5755190     22.7030636
- Isotropic   =             105.0744252                  |                    15.5704268
- Anisotropic =              83.3992861                  |                    12.3585018
+ Eigs =      56.3033291    104.5520670    152.2446837   |      8.3432944     15.4930212     22.5603394
+ Isotropic   =             104.3666933                  |                    15.4655517
+ Anisotropic =              83.0881157                  |                    12.3123911
  -------------------------------------------------------|-----------------------------------------------
- Cpu & wall time / sec           11.1           11.0
+ Cpu & wall time / sec            3.2            3.2
  
  CCSD Quadratic Response
  Static Hyperpolarizability
  -----------------------------------------------
- beta(X,X,Z) =      -58.934825907 / au
- beta(X,Z,X) =      -58.934825907 / au
- beta(Y,Y,Z) =     -113.990514183 / au
- beta(Y,Z,Y) =     -113.990514183 / au
- beta(Z,X,X) =      -58.934825907 / au
- beta(Z,Y,Y) =     -113.990514183 / au
- beta(Z,Z,Z) =     1782.792053476 / au
+ beta(X,X,Z) =      -62.132898976 / au
+ beta(X,Z,X) =      -62.132898976 / au
+ beta(Y,Y,Z) =     -113.393868740 / au
+ beta(Y,Z,Y) =     -113.393868740 / au
+ beta(Z,X,X) =      -62.132898976 / au
+ beta(Z,Y,Y) =     -113.393868740 / au
+ beta(Z,Z,Z) =     1818.940928012 / au
  -----------------------------------------------
- Cpu & wall time / sec          655.8          643.0
+ Cpu & wall time / sec         3287.4         3287.4
 
- Parallel integral file used   45941 records with       0 large values
+ Parallel integral file used   11298 records with       0 large values
 
 
- Task  times  cpu:     4828.4s     wall:     4490.0s
+ Task  times  cpu:     8779.8s     wall:     8779.8s
  
  
                                 NWChem Input Module
@@ -1549,25 +1669,9 @@ File balance: exchanges=  6471  moved=  4403  time=   0.0
  
  Summary of allocated global arrays
 -----------------------------------
-  array 0 => double precision /scratch/tce_hyperpolar_ccsd_b(36646,1),  handle: -998 
-  array 1 => double precision /scratch/tce_hyperpolar_ccsd_b(36646,1),  handle: -997 
-  array 2 => double precision /scratch/tce_hyperpolar_ccsd_b(36646,1),  handle: -996 
-  array 3 => double precision /scratch/tce_hyperpolar_ccsd_b(27486,1),  handle: -987 
-  array 4 => double precision /scratch/tce_hyperpolar_ccsd_b(28404,1),  handle: -986 
-  array 5 => double precision /scratch/tce_hyperpolar_ccsd_b(35628,1),  handle: -985 
+  No active global arrays
 
 
-
-                         GA Statistics for process    0
-                         ------------------------------
-
-       create   destroy   get      put      acc     scatter   gather  read&inc
-calls: 4.37e+04 4.37e+04 2.32e+06 3.48e+04 8.23e+04    0        0     4.99e+06 
-number of processes/call 4.55e+00 8.58e+00 9.76e+00 0.00e+00 0.00e+00
-bytes total:             7.57e+11 1.17e+10 1.56e+10 0.00e+00 0.00e+00 3.99e+07
-bytes remote:            7.18e+11 1.08e+10 1.31e+10 0.00e+00 0.00e+00 0.00e+00
-Max memory consumed for GA by this process: 369757616 bytes
- 
 MA_summarize_allocated_blocks: starting scan ...
 MA_summarize_allocated_blocks: scan completed: 0 heap blocks, 0 stack blocks
 MA usage statistics:
@@ -1576,11 +1680,11 @@ MA usage statistics:
 					      heap	     stack
 					      ----	     -----
 	current number of blocks	         0	         0
-	maximum number of blocks	        18	        59
+	maximum number of blocks	        18	        61
 	current total bytes		         0	         0
-	maximum total bytes		 799094056	  83420296
-	maximum total K-bytes		    799095	     83421
-	maximum total M-bytes		       800	        84
+	maximum total bytes		 799603584	 289941160
+	maximum total K-bytes		    799604	    289942
+	maximum total M-bytes		       800	       290
  
  
                                      CITATION
@@ -1588,31 +1692,53 @@ MA usage statistics:
                 Please cite the following reference when publishing
                            results obtained with NWChem:
  
-                 M. Valiev, E.J. Bylaska, N. Govind, K. Kowalski,
-              T.P. Straatsma, H.J.J. van Dam, D. Wang, J. Nieplocha,
-                        E. Apra, T.L. Windus, W.A. de Jong
-                 "NWChem: a comprehensive and scalable open-source
-                  solution for large scale molecular simulations"
-                      Comput. Phys. Commun. 181, 1477 (2010)
-                           doi:10.1016/j.cpc.2010.04.018
- 
-                              AUTHORS & CONTRIBUTORS
-                              ----------------------
           E. Apra, E. J. Bylaska, W. A. de Jong, N. Govind, K. Kowalski,
-       T. P. Straatsma, M. Valiev, H. J. J. van Dam, D. Wang, T. L. Windus,
-    J. Hammond, J. Autschbach, K. Bhaskaran-Nair, J. Brabec, K. Lopata, W. Ma,
-       M. Klemm, O. Villa, F. Aquino, S. Hirata, M. T. Hackler, T. Risthaus,
-       M. Malagoli, A. Marenich, A. Otero-de-la-Roza, J. Mullin, P. Nichols,
-      R. Peverati, J. Pittner, Y. Zhao, P.-D. Fan, A. Fonari, R. J. Harrison,
-      M. Dupuis, D. Silverstein, D. M. A. Smith, J. Nieplocha, V. Tipparaju,
-    M. Krishnan, B. E. Van Kuiken, A. Vazquez-Mayagoitia, L. Jensen, M. Swart,
-      Q. Wu, T. Van Voorhis, A. A. Auer, M. Nooijen, L. D. Crosby, E. Brown,
-      G. Cisneros, G. I. Fann, H. Fruchtl, J. Garza, K. Hirao, R. A. Kendall,
-      J. A. Nichols, K. Tsemekhman, K. Wolinski, J. Anchell, D. E. Bernholdt,
-      P. Borowski, T. Clark, D. Clerc, H. Dachsel, M. J. O. Deegan, K. Dyall,
-    D. Elwood, E. Glendening, M. Gutowski, A. C. Hess, J. Jaffe, B. G. Johnson,
-     J. Ju, R. Kobayashi, R. Kutteh, Z. Lin, R. Littlefield, X. Long, B. Meng,
-      T. Nakajima, S. Niu, L. Pollack, M. Rosing, K. Glaesemann, G. Sandrone,
-      M. Stave, H. Taylor, G. Thomas, J. H. van Lenthe, A. T. Wong, Z. Zhang.
+       T. P. Straatsma, M. Valiev, H. J. J. van Dam, Y. Alexeev, J. Anchell,
+       V. Anisimov, F. W. Aquino, R. Atta-Fynn, J. Autschbach, N. P. Bauman,
+     J. C. Becca, D. E. Bernholdt, K. Bhaskaran-Nair, S. Bogatko, P. Borowski,
+         J. Boschen, J. Brabec, A. Bruner, E. Cauet, Y. Chen, G. N. Chuev,
+      C. J. Cramer, J. Daily, M. J. O. Deegan, T. H. Dunning Jr., M. Dupuis,
+   K. G. Dyall, G. I. Fann, S. A. Fischer, A. Fonari, H. Fruchtl, L. Gagliardi,
+      J. Garza, N. Gawande, S. Ghosh, K. Glaesemann, A. W. Gotz, J. Hammond,
+       V. Helms, E. D. Hermes, K. Hirao, S. Hirata, M. Jacquelin, L. Jensen,
+   B. G. Johnson, H. Jonsson, R. A. Kendall, M. Klemm, R. Kobayashi, V. Konkov,
+      S. Krishnamoorthy, M. Krishnan, Z. Lin, R. D. Lins, R. J. Littlefield,
+      A. J. Logsdail, K. Lopata, W. Ma, A. V. Marenich, J. Martin del Campo,
+   D. Mejia-Rodriguez, J. E. Moore, J. M. Mullin, T. Nakajima, D. R. Nascimento,
+    J. A. Nichols, P. J. Nichols, J. Nieplocha, A. Otero-de-la-Roza, B. Palmer,
+    A. Panyala, T. Pirojsirikul, B. Peng, R. Peverati, J. Pittner, L. Pollack,
+   R. M. Richard, P. Sadayappan, G. C. Schatz, W. A. Shelton, D. W. Silverstein,
+   D. M. A. Smith, T. A. Soares, D. Song, M. Swart, H. L. Taylor, G. S. Thomas,
+            V. Tipparaju, D. G. Truhlar, K. Tsemekhman, T. Van Voorhis,
+      A. Vazquez-Mayagoitia, P. Verma, O. Villa, A. Vishnu, K. D. Vogiatzis,
+        D. Wang, J. H. Weare, M. J. Williamson, T. L. Windus, K. Wolinski,
+        A. T. Wong, Q. Wu, C. Yang, Q. Yu, M. Zacharias, Z. Zhang, Y. Zhao,
+                                and R. J. Harrison
+                        "NWChem: Past, present, and future
+                         J. Chem. Phys. 152, 184102 (2020)
+                               doi:10.1063/5.0004997
+ 
+                                      AUTHORS
+                                      -------
+        E. Apra, E. J. Bylaska, N. Govind, K. Kowalski, D. Mejia-Rodriguez,
+        N. P. Bauman, A. Panyala, R. J. Harrison, M. Valiev, W. A. de Jong,
+       T. P. Straatsma, H. J. J. van Dam, D. Wang, T. L. Windus, J. Hammond,
+     J. Autschbach, R. de P. Soares, A. Kunitsa, K. Bhaskaran-Nair, J. Brabec,
+      K. Lopata, S. A. Fischer, S. Krishnamoorthy, M. Jacquelin, R. Goswami,
+       A. Woods, W. Ma, M. Klemm, O. Villa, Y. Chen, V. Anisimov, F. Aquino,
+     S. Hirata, M. T. Hackler, E. Hermes, L. Jensen, J. E. Moore, J. C. Becca,
+      V. Konjkov, T. Risthaus, M. Malagoli, A. Marenich, A. Otero-de-la-Roza,
+        J. Mullin, P. Nichols, R. Peverati, J. Pittner, Y. Zhao, P.-D. Fan,
+        A. Fonari, M. J. Williamson, J. R. Rehr, M. Dupuis, D. Silverstein,
+    D. M. A. Smith, J. Nieplocha, V. Tipparaju, M. Krishnan, B. E. Van Kuiken,
+        A. Vazquez-Mayagoitia, M. Swart, Q. Wu, T. Van Voorhis, A. A. Auer,
+     M. Nooijen, L. D. Crosby, E. Brown, G. Cisneros, G. I. Fann, H. Fruchtl,
+   J. Garza, K. Hirao, R. A. Kendall, J. A. Nichols, K. Tsemekhman, K. Wolinski,
+     J. Anchell, D. E. Bernholdt, P. Borowski, T. Clark, D. Clerc, H. Dachsel,
+   M. J. O. Deegan, K. Dyall, D. Elwood, E. Glendening, M. Gutowski, A. C. Hess,
+         J. Jaffe, B. G. Johnson, J. Ju, R. Kobayashi, R. Kutteh, Z. Lin,
+   R. Littlefield, X. Long, B. Meng, T. Nakajima, S. Niu, L. Pollack, M. Rosing,
+   K. Glaesemann, G. Sandrone, M. Stave, H. Taylor, G. Thomas, J. H. van Lenthe,
+                               A. T. Wong, Z. Zhang.
 
- Total times  cpu:     4831.0s     wall:     4525.3s
+ Total times  cpu:     8779.9s     wall:     8779.9s

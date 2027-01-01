@@ -2,6 +2,26 @@ echo
 
 start tce_hyperpolar_ccsd_big
 
+# CCSD static first hyperpolarizability of a 16-atom C2v molecule (aug-cc-pVDZ, 284
+# functions, 10 frozen core orbitals).
+#
+# Reference: DALTON CCSD quadratic response (unrelaxed orbitals), C2v, frozen core 10,
+# SCF .THRESH 1.0D-10, CC .THRENR 1.0D-10, .THRLEQ 1.0D-9 (echoed in the output):
+#   SCF energy  -489.279718727201     CCSD total energy  -490.8628697219
+#   beta(X,X,Z)   -62.132899          beta(Y,Y,Z)   -113.39387
+#   beta(Z,Z,Z)  1818.9409            (DALTON prints 8 significant digits)
+# This file, run with the 1e-9 TCE thresholds below, gives -490.862869721642,
+# -62.132898976, -113.393868740 and 1818.940928012.
+#
+# "set lindep:tol" keeps all 284 functions in the calculation.  This basis has three
+# overlap eigenvalues of 2.6e-6 to 4.5e-6 (the smallest), so the default NWChem
+# cutoff of 1e-5 removes some of them, and DALTON's own default of 1e-6 removes a
+# different number; the two codes then correlate different orbital spaces and their
+# energies differ by about 1e-4.  With no function removed the SCF energies agree to 4e-10.
+# (d-aug-cc-pVDZ is not a usable cross-code basis here: DALTON generates its second
+# set of diffuse exponents by extrapolation, e.g. 0.01378201754 for C s, whereas the
+# NWChem library lists 0.0138.)
+
 #permanent_dir /scratch1/scratchdirs/jhammond/permanent
 #scratch_dir /scratch1/scratchdirs/jhammond/scratch
 
@@ -47,12 +67,12 @@ basis "datz" spherical noprint
   * library d-aug-cc-pvtz
 end
 
-set "ao basis" "dadz"
+set "ao basis" "adz"
 
 scf
   singlet
   rhf
-  thresh 1e-8
+  thresh 1e-10
   maxiter 1000
   print low
   semidirect memsize 100000000 filesize 0
@@ -64,7 +84,7 @@ tce
   scf
   ccsd
   maxiter 200
-  thresh 1.0e-7
+  thresh 1.0e-9
   io ga
   2eorb
   2emet 15
@@ -78,5 +98,7 @@ set tce:leftresp T     # Lambda response equations on
 set tce:respaxis T T T # turn off some axes if you don't need them due to symmetry
 set tce:afreq 0.0      # non-zero afreq will lead to incorrect results (for hyperpolarizabilities)!
 set tce:bfreq 0.0      # non-zero bfreq will lead to incorrect results!
+
+set lindep:tol 1.0d-7
 
 task tce energy
