@@ -32,6 +32,8 @@ c
       character*255 filename
       logical parallel
 c
+      if (size.le.0) return
+c
       cpusecs(4) = cpusecs(4) - util_cpusec()
       cpusecs(54) = cpusecs(54) - util_wallsec()
       parallel = (ga_nnodes().gt.1)

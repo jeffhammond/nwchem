@@ -20,8 +20,10 @@ c
       integer request
       integer i,j
       logical used
-      logical parallel
       character*255 filename
+      logical parallel
+c
+      if (size.le.0) return
 c
       cpusecs(5) = cpusecs(5) - util_cpusec()
       cpusecs(55) = cpusecs(55) - util_wallsec()
