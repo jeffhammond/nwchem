@@ -23,6 +23,8 @@ c
       character*255 filename
       logical parallel
 c
+      if (size.le.0) return
+c
       cpusecs(3) = cpusecs(3) - util_cpusec()
       cpusecs(53) = cpusecs(53) - util_wallsec()
       parallel = (ga_nnodes().gt.1)
@@ -40,7 +42,7 @@ c
           endif
         enddo
         if (.not.used) call errquit('put_block: invalid handle',d_file,
-     1  UNKNOWN_ERR)
+     1    UNKNOWN_ERR)
         if (parallel) then
           call ga_lock(0)
           open(d_file,file=filenames(j),access='direct',recl=bytes)

@@ -1,0 +1,46 @@
+# CCSD Casimir-Polder dispersion coefficient C6 of He-He from the dipole
+# polarizability at imaginary frequencies,
+#     C6 = (3/pi) Int_0^inf alpha(i*w)**2 dw,
+# integrated with the Gauss-Legendre map w = w0 (1+t)/(1-t) (16 points,
+# w0 = 0.2, the same grid as the .GSLEGN option of the Dalton *C6 module).
+# CCSD is exact (= full CI) for two electrons, so the numbers below are
+# exact full-CI results in the cc-pVDZ basis.
+#
+# Validation of the implementation (not reproduced by this test):
+#  * alpha(i*w) at the 16 grid points agrees with the Dalton MCSCF *C6
+#    response module (all-active CAS = FCI) to the 7 digits it prints;
+#  * C6 agrees with an independent CCSD implementation to 1e-10;
+#  * He aug-cc-pVQZ on the same grid: alpha(0) = 1.3841684 (Dalton 1.3841684)
+#    and C6 = 1.46345031 (integral of the Dalton table: 1.46345033);
+#    with 32 points and w0 = 0.5, aug-cc-pVQZ gives C6 = 1.46344818,
+#    in agreement with the independent implementation.  The exact
+#    basis-set-limit value is 1.4609778 (Yan et al., PRA 54, 2824 (1996)).
+echo
+start tce_ccsd_c6_he
+
+memory stack 500 mb heap 100 mb global 500 mb
+
+geometry units bohr noautoz nocenter
+  He 0 0 0
+end
+basis spherical
+  * library cc-pvdz
+end
+scf
+  rhf
+  singlet
+  thresh 1e-11
+  tol2e 1e-14
+  maxiter 200
+end
+tce
+  ccsd
+  thresh 1e-10
+  maxiter 500
+  io ga
+end
+set tce:c6 T
+set tce:c6npts 16
+set tce:c6w0 0.2
+set tce:respaxis T T T
+task tce energy

@@ -1,6 +1,14 @@
 echo
 start tce_hyperpolar_ccsdt_shg
 
+# HeH+ (charge +1, R = 1.4632 bohr, He at the origin, H on +z; 6-31G spherical,
+# RHF).  Two electrons, so CCSDT is exact (= full CI).  Reference, w = 0.0656:
+#   second-harmonic generation, beta(-2w;w,w)
+#   DALTON CCSD quadratic response, same geometry and basis:
+#     beta(Z,Z,Z) = -3.8203002
+#   DALTON full-CI (CAS with all 4 orbitals active) quadratic response,
+#   converged with THCLR = 1e-10: -3.82030020
+
 charge 1
 geometry units bohr noautoz nocenter noautosym
   symmetry c1

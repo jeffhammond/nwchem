@@ -1,14 +1,12 @@
 #$Id$
 
-OBJ_OPTIMIZE =  #tce_diis3.o tce_diis3c.o\
-      tce_jacobi_ir1.o tce_jacobi_ir2.o tce_jacobi_ir3.o tce_jacobi_ir4.o \
-      tce_jacobi2_ir1.o tce_jacobi2_ir2.o tce_jacobi2_ir3.o tce_jacobi2_ir4.o
+OBJ_OPTIMIZE =  tce_diis_cx.o tce_diis_cx2.o tce_jacobi_cx.o
 
 LIB_INCLUDES = -I../include
 
 LIBRARY = libtce.a
 
-USES_BLAS = #tce_diis3.F tce_diis3c.F
+USES_BLAS = tce_diis_cx.F tce_diis_cx2.F
 
 LIB_DEFINES = -DDEBUG_PRINT
 #

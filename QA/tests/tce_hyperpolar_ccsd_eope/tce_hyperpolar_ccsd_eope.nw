@@ -1,6 +1,14 @@
 echo
 start tce_hyperpolar_ccsd_eope
 
+# CCSD electro-optic Pockels effect, beta(-w;w,0), w = 0.0656, of HF (R = 1.7328795
+# bohr, H at the origin, F on +z; cc-pVDZ spherical, all electrons correlated).
+# Reference: DALTON CCSD quadratic response (orbital-unrelaxed), same geometry
+# and basis (a.u.):
+#   beta(X,X,Z) = beta(Y,Y,Z) =  2.4276770
+#   beta(X,Z,X) = beta(Y,Z,Y) = beta(Z,X,X) = beta(Z,Y,Y) = 2.3293545
+#   beta(Z,Z,Z)               = 13.587971
+
 geometry units bohr noautoz nocenter noautosym
   symmetry c1
   H 0.0 0.0 0.0

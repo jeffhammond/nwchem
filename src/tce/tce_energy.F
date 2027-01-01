@@ -22,6 +22,7 @@
 #include "tce_diis.fh"
 #include "tce_prop.fh"
 #include "tce_restart.fh"
+#include "tce_cc3.fh"
 !#include "paw_params.fh"
 !
 !     CI, CC, & MBPT
@@ -125,6 +126,10 @@
       integer k_e2_offset      ! Offset for e2 file
       integer size_e2          ! File size in doubles
       double precision ref     ! Ground state energy
+      double precision ffield(3)   ! finite electric field (a.u.), fixed orbitals
+      double precision dnuc_ff(3)  ! nuclear dipole (not used in the energy)
+      logical ffon                 ! finite field on
+      integer ffaxis
       double precision corr    ! Correlation energy
       double precision mbpt2   ! Correlation energy
       double precision mbpt3   ! Correlation energy
@@ -580,6 +585,7 @@ cducc
       logical excitedfragment
 !
       logical ccsdtleft
+      character*8 ccsdtname
       logical tce_skip_scf
       nodezero=ga_nodeid().eq.0
       ccsdtleft=.false.
@@ -643,6 +649,31 @@ cducc
 !     ==========
 !
       call tce_init(rtdb)
+      ccsdtname='CCSDT'
+      if (cc3_on) ccsdtname='CC3'
+!     Fixed-orbital finite electric field (validation of response code):
+!     H = H0 - F.mu with the zero-field SCF orbitals; the field enters the
+!     MO Fock matrix and the reference energy, the SCF is not redone.
+      ffield(1)=0.0d0
+      ffield(2)=0.0d0
+      ffield(3)=0.0d0
+      ffon=.false.
+      if (rtdb_get(rtdb,'tce:ffield',mt_dbl,3,ffield)) then
+        ffon=(ffield(1).ne.0.0d0.or.ffield(2).ne.0.0d0.or.
+     1        ffield(3).ne.0.0d0)
+      endif
+      if (ffon.and.cc3_on) then
+!       CC3 in a one-electron perturbation: the perturbation is dressed
+!       like the perturbation X of CC3 response theory, i.e. the terms
+!       f(ov)*T1*T3 and f(ov)*T2*T2 of the triples row are kept (f(ov)=0
+!       for the unperturbed HF orbitals, so only the field contributes)
+        cc3_fdress=.true.
+        cc3_ft2t2=.true.
+      endif
+      if (ffon) then
+        if (ioalg.ne.2) call errquit(
+     1    'tce_energy: tce:ffield requires io ga',0,INPUT_ERR)
+      endif
       if (.not.rtdb_get(rtdb,'tce:densmat',mt_log,1,idens))
      1   call errquit('tce_energy:rtdb_get densmat failed',0, RTDB_ERR)
       if (nodezero) call util_flush(LuOut)
@@ -967,7 +998,7 @@ c
 !     Parallel integral transformation
 !     ================================
 !
-      if (left) then
+      if (left.or.ffon) then
         cpu = - util_cpusec()
         wall = - util_wallsec()
         call tce_nud1(dipole_scf)
@@ -1049,6 +1080,10 @@ c
           call sym_irrepname(geom,irrep_d+1,irrepname)
           call tce_mod1_offset(l_d1_offset(axis),k_d1_offset(axis),
      1      size_d1(axis))
+          if (nodezero.and.size_d1(axis).le.0) then
+            write(LuOut,*)
+            write(LuOut,9455) axisname(axis),irrepname
+          endif
           call tce_filename(dfilename(axis),filename)
           call createfile(filename,d_d1(axis),size_d1(axis))
           if (nodezero.and.util_print('mod1',print_default)) then
@@ -1253,6 +1288,31 @@ c
           write(LuOut,*) 'Reading in 1-electron integrals now...'
         endif
         call f1_restart_read(d_f1,k_f1_offset,size_1e,handle_f1)
+      endif
+      if (ffon) then
+!       The TCE "dipole" integrals d_d1 are the electron position
+!       operator r (no charge): <i|r|j>.  H = H0 - F.mu with
+!       mu = sum_nuclei Z R - sum_electrons r, i.e. the electron term is
+!       +F.r and the nuclear dipole is a constant.
+        dnuc_ff(1)=0.0d0
+        dnuc_ff(2)=0.0d0
+        dnuc_ff(3)=0.0d0
+        call tce_nud1(dnuc_ff)
+        do ffaxis = 1, 3
+          if (ffield(ffaxis).ne.0.0d0) then
+            if (size_d1(ffaxis).ne.size_1e) call errquit(
+     1        'tce_energy: ffield needs dipole/Fock of equal layout'
+     2        //' (use C1 symmetry or a totally symmetric axis)',
+     3        ffaxis,INPUT_ERR)
+            call ga_add(1.0d0,d_f1,ffield(ffaxis),d_d1(ffaxis),d_f1)
+!           <0|V|0> = F <r_el> - F mu_nuc ; dipole_scf = mu_nuc + <r_el>
+            ref = ref + ffield(ffaxis)*(dipole_scf(ffaxis)
+     1                                 - dnuc_ff(ffaxis))
+     2                - ffield(ffaxis)*dnuc_ff(ffaxis)
+          endif
+        enddo
+        if (nodezero) write(LuOut,9459) ffield(1),ffield(2),ffield(3),
+     1    ref
       endif
       call gatoeaf(d_f1)
       cpu = cpu + util_cpusec()
@@ -3338,7 +3398,19 @@ c
 ! -------------
 ! CCSD-LR
 ! -------------
-        if (lineresp) then
+        if (lineresp.and.imagresp) then
+#if !defined(CCSDLR)
+        call errquit('CCSDLR not compiled (tce_energy.F)',0,CAPMIS_ERR)
+#else
+          call ccsd_ir_alpha(rtdb,d_a0,d_f1,d_v2,d_d1,
+     1         d_t1,d_t2,d_lambda1,d_lambda2,d_tr1,d_tr2,
+     2         k_a0_offset,
+     3         k_f1_offset,k_v2_offset,k_d1_offset,
+     4         k_t1_offset,k_t2_offset,k_l1_offset,k_l2_offset,
+     5         k_tr1_offset,k_tr2_offset,
+     6         size_tr1,size_tr2)
+#endif
+        elseif (lineresp) then
 #if !defined(CCSDLR)
         call errquit('CCSDLR not compiled (tce_energy.F)',0,CAPMIS_ERR)
 #else
@@ -3766,7 +3838,8 @@ c end of Tsource
           cpu=-util_cpusec()
           wall=-util_wallsec()
           if(.not.ucc4) then
-           if (nodezero.and.(iter.eq.1)) write(LuOut,9050) "CCSDT"
+           if (nodezero.and.(iter.eq.1))
+     1       write(LuOut,9050) trim(ccsdtname)
           else !ucc4
            if (nodezero.and.(iter.eq.1)) write(LuOut,9050) "UCC4"
           endif
@@ -3864,8 +3937,8 @@ c
             if (nodezero) then
              if(.not.ucc4) then
               write(LuOut,9060)
-              write(LuOut,9070) "CCSDT",corr
-              write(LuOut,9080) "CCSDT",ref + corr
+              write(LuOut,9070) trim(ccsdtname),corr
+              write(LuOut,9080) trim(ccsdtname),ref + corr
              else 
               write(LuOut,9060)
               write(LuOut,9070) "UCC(4)",corr
@@ -3883,6 +3956,15 @@ c
                 write(LuOut,9082) "T triples",r3
               endif
             endif
+#if defined(CCSDTLR)
+            if (rtdb_get(rtdb,'tce:cc3jactest',mt_log,1,ccsdtleft))
+     1      then
+              if (ccsdtleft) call cc3_jactest(d_f1,d_v2,d_t1,d_t2,d_t3,
+     1          k_f1_offset,k_v2_offset,k_t1_offset,k_t2_offset,
+     2          k_t3_offset,size_t1,size_t2,size_t3)
+              ccsdtleft=.false.
+            endif
+#endif
             call deletefile(d_r3)
             call deletefile(d_r2)
             call deletefile(d_r1)
@@ -4115,7 +4197,8 @@ c Tsource
         do iter=1,maxiter
           cpu=-util_cpusec()
           wall=-util_wallsec()
-          if (nodezero.and.(iter.eq.1)) write(LuOut,9400) "CCSDT Lambda"
+          if (nodezero.and.(iter.eq.1))
+     1      write(LuOut,9400) trim(ccsdtname)//" Lambda"
           call tce_filename('lr1',filename)
           call createfile(filename,d_lr1,size_l1)
           call ccsdt_lambda1(d_f1,d_lr1,d_t1,d_t2,d_t3,d_v2,d_lambda1,
@@ -4199,7 +4282,7 @@ c Tsource
             dipole_cor_t = dsqrt( dipole_cor(1)*dipole_cor(1) +
      1                            dipole_cor(2)*dipole_cor(2) +
      2                            dipole_cor(3)*dipole_cor(3) )
-            if (nodezero) write(LuOut,9430) "CCSDT",
+            if (nodezero) write(LuOut,9430) trim(ccsdtname),
      1                    dipole_cor(1),dipole_cor(1)*debye,
      2                    dipole_cor(2),dipole_cor(2)*debye,
      3                    dipole_cor(3),dipole_cor(3)*debye,
@@ -4268,7 +4351,20 @@ c Tsource
 ! -------------
 ! CCSDT-LR
 ! -------------
-        if (lineresp) then
+        if (lineresp.and.imagresp) then
+#if !defined(CCSDTLR)
+      CALL ERRQUIT('CCSDTLR not compiled (tce_energy.F)',0,CAPMIS_ERR)
+#else
+          call ccsdt_ir_alpha(rtdb,d_a0,d_f1,d_v2,d_d1,
+     1         d_t1,d_t2,d_t3,d_lambda1,d_lambda2,d_lambda3,
+     2         d_tr1,d_tr2,d_tr3,
+     3         k_a0_offset,k_f1_offset,k_v2_offset,k_d1_offset,
+     4         k_t1_offset,k_t2_offset,k_t3_offset,
+     5         k_l1_offset,k_l2_offset,k_l3_offset,
+     6         k_tr1_offset,k_tr2_offset,k_tr3_offset,
+     7         size_tr1,size_tr2,size_tr3)
+#endif
+        elseif (lineresp) then
 #if !defined(CCSDTLR)
       CALL ERRQUIT('CCSDTLR not compiled (tce_energy.F)',0,CAPMIS_ERR)
 #else
@@ -4327,7 +4423,7 @@ c
               cpu=-util_cpusec()
               wall=-util_wallsec()
               if (nodezero.and.(iter.eq.1))
-     &          write(LuOut,9400) "CCSDT-LR"
+     &          write(LuOut,9400) trim(ccsdtname)//"-LR"
 !
               call tce_filename(rr1filename(axis),filename)
               call createfile(filename,d_rr1(axis),size_tr1(axis))
@@ -4594,7 +4690,8 @@ c
           if ((.not.(respaxis(1).and.respaxis(2).and.respaxis(3)))
      1        .and.nodezero) write(LuOut,9911)
 !
-          if (nodezero) write(LuOut,9434) "CCSDT Linear Response",
+          if (nodezero) write(LuOut,9434)
+     &      trim(ccsdtname)//" Linear Response",
      1      afreq(omegacount),auXnm/afreq(omegacount),
      2      alpha(1,1),alpha(2,1),alpha(3,1),
      3      au2ang3*alpha(1,1),au2ang3*alpha(2,1),au2ang3*alpha(3,1),
@@ -4606,6 +4703,11 @@ c
      9      au2ang3*alphaevr(1),au2ang3*alphaevr(2),au2ang3*alphaevr(3),
      1      alphaiso,au2ang3*alphaiso,
      2      alphaani,au2ang3*alphaani
+          if (nodezero.and.cc3_on) then
+            write(LuOut,9438) alpha(1,1),alpha(2,2),alpha(3,3)
+          endif
+      call tce_alpha_debug(rtdb,trim(ccsdtname)//" Linear Response",
+     1  afreq(omegacount),alpha)
           if (nodezero) write(LuOut,9020) cpu, wall
           call util_flush(LuOut)
 !
@@ -5074,6 +5176,9 @@ c
 ! CCSDTQ-LR
 ! -------------
  2437   continue
+        if (lineresp.and.imagresp) call errquit(
+     1    'tce_energy: imaginary response not available for CCSDTQ',
+     2    0,INPUT_ERR)
         if (lineresp) then
 !
 !          if (nodezero) write(LuOut,*) "lineresp is go"
@@ -5443,6 +5548,8 @@ c
      9      au2ang3*alphaevr(1),au2ang3*alphaevr(2),au2ang3*alphaevr(3),
      1      alphaiso,au2ang3*alphaiso,
      2      alphaani,au2ang3*alphaani
+      call tce_alpha_debug(rtdb,"CCSDTQ Linear Response",
+     1  afreq(omegacount),alpha)
           if (nodezero) write(LuOut,9020) cpu, wall
           call util_flush(LuOut)
 !
@@ -10417,6 +10524,8 @@ c
             call deletefile(d_q1(axis))
           enddo
         endif
+      endif
+      if (left.or.ffon) then
         do axis=3,1,-1
           call deletefile(d_d1(axis))
         enddo
@@ -10618,6 +10727,8 @@ c
      1        call errquit("tce_energy: MA problem",3020+axis,MA_ERR)
           enddo
         endif
+      endif
+      if (left.or.ffon) then
         do axis=3,1,-1
           if (.not.ma_pop_stack(l_d1_offset(axis)))
      1      call errquit("tce_energy: MA problem",3010+axis,MA_ERR)
@@ -10791,6 +10902,7 @@ c
      1  1x,'YZZ ',2f15.7,/
      2  1x,'ZZZ ',2f15.7,/
      3  1x,'--------------------------------')
+ 9438 format(1x,'CC3 alpha diagonal (xx,yy,zz) ',3f20.12)
  9434 format(/,1x,A,' polarizability / au ',/
      1  1x,'Frequency  = ',f15.7,' / au',/
      1  1x,'Wavelength = ',f15.7,' / nm',/
@@ -10829,6 +10941,14 @@ c
      3            'the average and anisotropic polarizabilities ',
      4            'are surely wrong.',/)
  9440 format(1x,A3,' axis ( ',A4,'symmetry)')
+ 9455 format(1x,'WARNING: the dipole matrix for the ',A3,' axis (',A4,
+     1  ') is empty (no nonzero symmetry blocks).',/,
+     2  1x,'Dipole properties along this axis are identically zero, ',
+     3  'so linear response',/,1x,'along it is meaningless. The basis ',
+     4  'set probably lacks functions of the',/,1x,'required angular ',
+     5  'momentum (e.g. an s-only basis on hydrogen).')
+ 9459 format(/,1x,'Fixed-orbital finite field F = ',3f12.8,/,1x,
+     1  'reference energy <0|H0-F.mu|0> = ',f22.12)
  9450 format(1x,'(T) & [T] code has been provided by ',
      1  'A.A.Auer (Waterloo)')
  9460 format(/,1x,'Excited state root',i3,/

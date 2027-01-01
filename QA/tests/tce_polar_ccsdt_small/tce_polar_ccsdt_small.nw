@@ -2,6 +2,17 @@ echo
 
 start tce_polar_ccsdt_small
 
+# CCSDT dipole polarizability of the Ne atom (RHF, aug-cc-pVDZ spherical, all
+# electrons correlated).
+# Reference: MRCC CCSDT linear response (orbital-unrelaxed), same basis:
+#
+#   omega     alpha_zz
+#   0.0       1.9835198812
+#   0.1       2.0004498528
+#
+# The static value also agrees with a fixed-orbital finite-field CCSDT
+# calculation in NWChem (fourth-order fit): 1.983519881.
+
 geometry units au
  symmetry d2h
  Ne  0  0  0
@@ -12,10 +23,8 @@ basis spherical
 end
 
 tce
-  freeze core
   ccsdt
   io ga
-  2eorb
 end
 
 set tce:lineresp T

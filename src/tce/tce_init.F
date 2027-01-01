@@ -21,6 +21,7 @@ c
 #include "tce_diis.fh"
 #include "tce_prop.fh"
 #include "tce_restart.fh"
+#include "tce_cc3.fh"
 #include "dra.fh"
 
 #ifdef MRCC_METHODS
@@ -36,6 +37,7 @@ c
       character*255 basisname  ! Basis set name
       character*255 scftype    ! Type of SCF
       character*4 hftype
+      character*16 c6gname     ! C6 quadrature grid name
       character*3 onoff1,onoff2
       integer i,j,n
       integer nclosed, nopen
@@ -46,6 +48,7 @@ c
       logical nodezero
       logical dummy
       logical rohf
+      logical cc3_kw             ! 'cc3' given as the model in the tce block
       logical int_normalize
       external int_normalize
       logical movecs_read,movecs_read_header
@@ -525,6 +528,100 @@ c
         if (.not.rtdb_put(rtdb,'tce:bnumfreq',mt_int,1,bnumfreq))
      1    call errquit('tce_init: failed to write bnumfreq',0,RTDB_ERR)
       endif
+!     CC3 is selected like CCSD and CCSDT in the tce block ("cc3"); it
+!     runs the CCSDT code with the CC3 triples equation (see below)
+      cc3_kw = .false.
+      if (model.eq.'cc3') then
+        model = 'ccsdt'
+        cc3_kw = .true.
+      endif
+c
+c     CC3 (model cc3 in the tce block): the CCSDT code
+c     with the triples-row terms that are not in the CC3 equations switched off
+c     (ground state, Lambda, Jacobian, response).  set tce:cc3xdress T
+c     additionally keeps [X^,T3] with the T1-transformed perturbation.
+c
+      cc3_on = cc3_kw
+      if (.not.rtdb_get(rtdb,'tce:cc3xdress',mt_log,1,cc3_xdress)) then
+        cc3_xdress=.true.
+      endif
+      if (.not.rtdb_get(rtdb,'tce:cc3fdress',mt_log,1,cc3_fdress)) then
+        cc3_fdress=.false.
+      endif
+      if (.not.rtdb_get(rtdb,'tce:cc3omega',mt_log,1,cc3_omega)) then
+        cc3_omega=.false.
+      endif
+      if (.not.rtdb_get(rtdb,'tce:cc3ft2t2',mt_log,1,cc3_ft2t2)) then
+        cc3_ft2t2=.false.
+      endif
+c
+c     Polarizability at imaginary frequencies, alpha(i*omega).  The
+c     imaginary frequencies are given by tce:ifreq (real numbers, i*w).
+c     The response amplitudes reuse the storage of the real-frequency
+c     linear response: the "+omega" slot holds Re T(1) and the "-omega"
+c     slot holds Im T(1) (see ccsd_ir_alpha).  The real-frequency list
+c     is therefore replaced by the imaginary one.
+c
+      if (.not.rtdb_get(rtdb,'tce:imagresp',mt_log,1,imagresp)) then
+        imagresp=.false.
+      endif
+      if (.not.rtdb_get(rtdb,'tce:c6',mt_log,1,c6resp)) then
+        c6resp=.false.
+      endif
+      if (c6resp) imagresp = .true.
+      if (imagresp.and.c6resp) then
+c
+c       Casimir-Polder C6 = 3/pi Int alpha(iw)**2 dw: the imaginary
+c       frequencies are the nodes of a quadrature, preceded by w = 0
+c         tce:c6grid  gl | chebyshev     (default gl)
+c         tce:c6npts  number of nodes    (default 32)
+c         tce:c6w0    scale of the gl grid (default 0.5; the DALTON
+c                     16-point grid is  gl, 16, 0.2)
+c
+        c6grid = 1
+        if (rtdb_cget(rtdb,'tce:c6grid',1,c6gname)) then
+          if (c6gname(1:2).eq.'gl'.or.c6gname(1:2).eq.'GL') then
+            c6grid = 1
+          elseif (c6gname(1:3).eq.'che'.or.c6gname(1:3).eq.'CHE') then
+            c6grid = 2
+          else
+            call errquit('tce_init: unknown tce:c6grid (gl|chebyshev)',
+     1                   0,INPUT_ERR)
+          endif
+        endif
+        if (.not.rtdb_get(rtdb,'tce:c6npts',mt_int,1,c6npts))
+     1    c6npts = 32
+        if (.not.rtdb_get(rtdb,'tce:c6w0',mt_dbl,1,c6w0))
+     1    c6w0 = 0.5d0
+        if ((c6npts.lt.1).or.(c6npts+1.gt.maxnumfreq))
+     1    call errquit('tce_init: bad tce:c6npts',c6npts,INPUT_ERR)
+        inumfreq = c6npts + 1
+        imfreq(1) = 0.0d0
+        c6wt(1)   = 0.0d0
+        call tce_c6_grid(c6grid,c6npts,c6w0,imfreq(2),c6wt(2))
+      else if (imagresp) then
+        if (.not.rtdb_get_info(rtdb,'tce:ifreq',ma_type,inumfreq,
+     1    date)) then
+          call errquit('tce_init: imagresp requires tce:ifreq',0,
+     1                 INPUT_ERR)
+        endif
+        if (inumfreq.gt.maxnumfreq) then
+          call errquit('tce_init: too many tce:ifreq values',
+     1                 inumfreq,INPUT_ERR)
+        endif
+        if (.not.rtdb_get(rtdb,'tce:ifreq',mt_dbl,inumfreq,imfreq))
+     1    call errquit('tce_init: failed to read ifreq',0,RTDB_ERR)
+      endif
+      if (imagresp) then
+        anumfreq = inumfreq
+        do i = 1, inumfreq
+          afreq(i) = imfreq(i)
+        enddo
+        lineresp = .true.
+        left = .true.
+        if (.not.rtdb_put(rtdb,'tce:left',mt_log,1,left))
+     1  call errquit('tce_init: failed to write left',0,RTDB_ERR)
+      endif
 c
 c     frequency pairs (w1,w2) for the quadratic response function
 c     beta(-(w1+w2);w1,w2), from the process-specific keywords
@@ -815,6 +912,21 @@ c     ----------------------
 c
       intorb=.false.
       if (model2e.eq.'2eorb') intorb=.true.
+c
+c     2eorb does not work with CCSDT or CCSDTQ (the Lambda and response
+c     code stops late with "hashv2: key not found", see
+c     jeffhammond/nwchem#12), so it is ignored for them.
+c
+      if (intorb.and.((model.eq.'ccsdt').or.(model.eq.'ccsdtq'))) then
+        intorb=.false.
+        if (ga_nodeid().eq.0) then
+          write(LuOut,*)
+          write(LuOut,*) 'WARNING: 2eorb is ignored for ',
+     1      model(1:len_trim(model)),'; the standard 2-e integral ',
+     2      'storage is used.'
+          write(LuOut,*)
+        endif
+      endif
       if(intorb) then
         if(.not.((hftype.eq.'RHF').or.(hftype.eq.'ROHF'))) then
           call errquit('tce_init: 2eorb needs RHF/ROHF ref.',0,RTDB_ERR)

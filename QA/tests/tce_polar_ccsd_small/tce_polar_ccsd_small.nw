@@ -2,6 +2,20 @@ echo
 
 start tce_polar_ccsd_small
 
+# CCSD dipole polarizability of N2 (RHF, aug-cc-pVDZ spherical, R = 2.068 bohr,
+# all electrons correlated) at the frequencies below (INF, 514.5, 435.8, 351.1
+# and 300 nm).
+#
+# Reference: DALTON CCSD linear response (orbital-unrelaxed), same geometry and
+# basis, all electrons correlated, thresholds 1e-11 (energy) / 1e-9 (response):
+#
+#   omega         alpha_xx      alpha_zz
+#   0.00000000    10.003050     14.610344
+#   0.08855851    10.184629     14.917146
+#   0.104551063   10.258783     15.042510
+#   0.12977315    10.405153     15.290059
+#   0.15187784    10.566072     15.562344
+
 geometry units au
  symmetry d2h
  N  0  0 -1.034
